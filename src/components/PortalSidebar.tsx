@@ -5,7 +5,7 @@ import {
   Home, Building2, FileText, CreditCard, History,
   Award, CalendarDays, MessageSquareWarning, Wrench,
   ShieldCheck, SearchCheck, User as UserIcon, LogOut, Menu, X, TreePine,
-  HeartPulse, GraduationCap, Flame, FileSpreadsheet
+  HeartPulse, GraduationCap, Flame, FileSpreadsheet, BarChart3
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -52,6 +52,7 @@ const menuSections = [
     title: 'GESTIÓN MUNICIPAL',
     items: [
       { name: 'Trámites Alcaldía', icon: FileSpreadsheet, href: '/portal/tramites-municipales' },
+      { name: 'Encuestas Ciudadanas', icon: BarChart3, href: '/portal/encuestas' },
       { name: 'Citas Salud (FUSALUD)', icon: HeartPulse, href: '/portal/salud' },
       { name: 'Talleres y Deportes', icon: GraduationCap, href: '/portal/talleres-deportes' },
       { name: 'Bomberos y Permisos', icon: Flame, href: '/portal/bomberos-permisos' },

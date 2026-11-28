@@ -23,6 +23,7 @@ export interface PuntoAseo {
   tarifa_mensual?: number;
   lat: number;
   lng: number;
+  color_hex?: string;
   // Campos de escaneo QR por operadores
   escaneado?: boolean;
   operador?: string;
@@ -175,19 +176,20 @@ function AseoMapaBase({
             );
           }
 
-          // Puntos normales: Verde si solvente, Rojo si moroso
+          // Puntos con color específico por Dirección (ej. Azul Policía, Rojo Bomberos, Morado Desarrollo Social, etc.)
           const style = getPointStyle(p.solvente, p.deuda_total, isSelected);
+          const customFill = p.color_hex || style.fillColor;
 
           return (
             <CircleMarker
               key={p.id}
               center={[p.lat, p.lng]}
-              radius={style.radius}
+              radius={p.color_hex ? (isSelected ? 12 : 8) : style.radius}
               pathOptions={{
                 color: style.color,
-                fillColor: style.fillColor,
-                fillOpacity: style.fillOpacity,
-                weight: style.weight
+                fillColor: customFill,
+                fillOpacity: p.color_hex ? 0.95 : style.fillOpacity,
+                weight: p.color_hex ? (isSelected ? 3.5 : 2) : style.weight
               }}
               eventHandlers={{
                 click: () => onSelectPunto(p)

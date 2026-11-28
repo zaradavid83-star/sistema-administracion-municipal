@@ -141,6 +141,12 @@ export default function BotTelegramMunicipalPage() {
   useEffect(() => {
     const cargar = async () => {
       try {
+        // Sincronizar en tiempo real con el bot @Bsistemaprueba_bot
+        const syncRes = await fetch('/api/telegram-municipal?action=sync').then(r => r.json()).catch(() => null);
+        if (Array.isArray(syncRes?.tickets) && syncRes.tickets.length > 0) {
+          setTickets(syncRes.tickets);
+          return;
+        }
         const { data } = await supabase
           .from('sistema_config')
           .select('valor')
