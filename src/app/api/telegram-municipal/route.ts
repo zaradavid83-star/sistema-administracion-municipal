@@ -30,7 +30,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🚓 Policía Municipal: Seguridad, Orden Público o Tránsito',
     direccion_asignada: 'Policía Municipal (PM)',
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
-    color_hex: '#2563eb', // Azul
+    color_hex: '#2563eb',
     prioridad: 'CRÍTICA (Acción Inmediata)',
     instruccion: 'Describa el incidente de seguridad, choque vial o alteración del orden público e indique el sector.'
   },
@@ -39,7 +39,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '👮 Policía Municipal: Denuncia contra Funcionario Policial (ICAP)',
     direccion_asignada: 'Policía Municipal (PM) - Inspectoría ICAP',
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
-    color_hex: '#1d4ed8', // Azul Oscuro
+    color_hex: '#1d4ed8',
     prioridad: 'ALTA',
     instruccion: 'Indique número de patrulla/placa o nombre del funcionario involucrado, lugar y detalle de la actuación irregular.'
   },
@@ -48,7 +48,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🚒 Cuerpo de Bomberos: Incendio, Emergencia, Riesgo o Fumigación',
     direccion_asignada: 'Cuerpo de Bomberos SD',
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
-    color_hex: '#ef4444', // Rojo
+    color_hex: '#ef4444',
     prioridad: 'CRÍTICA (Acción Inmediata)',
     instruccion: 'Indique la dirección exacta de la emergencia, incendio, árbol caído de riesgo o solicitud de fumigación.'
   },
@@ -57,7 +57,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '♻️ Aseo Urbano / I.A.M.A.: Acumulación de Basura, Ruta o Quema Ilegal',
     direccion_asignada: 'I.A.M.A. (Ambiente y Aseo Urbano)',
     modulo_ruta: '/admin/denuncias',
-    color_hex: '#10b981', // Verde
+    color_hex: '#10b981',
     prioridad: 'ALTA',
     instruccion: 'Indique la calle/comunidad donde no pasó el camión recolector o donde existe un bote/quema ilegal de desechos.'
   },
@@ -66,7 +66,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🛣️ Vialidad y Servicios: Bote de Agua, Baches, Semáforos o Alumbrado',
     direccion_asignada: 'VIALSANDI / Obras y Servicios Públicos',
     modulo_ruta: '/admin/administracion/institutos',
-    color_hex: '#f97316', // Naranja
+    color_hex: '#f97316',
     prioridad: 'ALTA',
     instruccion: 'Indique la avenida o calle con baches, falla de semáforo o postes de alumbrado público apagados.'
   },
@@ -75,7 +75,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🌳 Conservación Urbana (IAMFUCOSANDI): Tala, Poda o Áreas Verdes',
     direccion_asignada: 'IAMFUCOSANDI (Ornato/Poda)',
     modulo_ruta: '/admin/administracion/institutos',
-    color_hex: '#22c55e', // Verde Lima
+    color_hex: '#22c55e',
     prioridad: 'NORMAL',
     instruccion: 'Indique el parque, plaza o árbol que requiere poda preventiva, desmalezado o visto bueno.'
   },
@@ -84,7 +84,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🟣 Desarrollo Social: Problemática Comunitaria, Ayuda o Comercio Informal',
     direccion_asignada: 'Desarrollo Social',
     modulo_ruta: '/admin/administracion/desarrollo-social',
-    color_hex: '#9333ea', // Morado
+    color_hex: '#9333ea',
     prioridad: 'ALTA',
     instruccion: 'Describa la problemática comunitaria, solicitud de ayuda social o ubicación de comercio informal no permitido.'
   },
@@ -93,7 +93,7 @@ export const TIPOS_DENUNCIA_BOT: Record<
     titulo: '🏗️ Control Urbano / Auditoría: Construcción Ilegal o Irregularidad',
     direccion_asignada: 'Control Urbano / Auditoría Interna',
     modulo_ruta: '/admin/administracion/obras-servicios',
-    color_hex: '#eab308', // Amarillo/Ámbar
+    color_hex: '#eab308',
     prioridad: 'ALTA',
     instruccion: 'Indique la ubicación de la construcción sin permiso municipal o la irregularidad administrativa a fiscalizar.'
   }
@@ -125,25 +125,17 @@ export function clasificarMensajePorTexto(texto: string) {
   return TIPOS_DENUNCIA_BOT.DEN_SOCIAL_INFORMAL;
 }
 
-// Menú Principal con Botones Interactivos en Telegram
 const TECLADO_MENU_PRINCIPAL = {
   inline_keyboard: [
-    [
-      { text: '📄 1. Consultar Estado de Cuenta / Saldo a Favor', callback_data: 'MENU_ESTADO_CUENTA' }
-    ],
-    [
-      { text: '💳 2. ¿Cómo Pagar mi Deuda? / Reportar Pago', callback_data: 'MENU_COMO_PAGAR' }
-    ],
-    [
-      { text: '🚨 3. Realizar una Denuncia (Elegir Tipo)', callback_data: 'MENU_DENUNCIAS' }
-    ],
-    [
-      { text: '🏥 4. Agendar Cita Salud (FUSALUD) / Encuestas', callback_data: 'MENU_SALUD_ENCUESTA' }
-    ]
+    [{ text: '📄 1. Ver mi Estado de Cuenta / Saldo a Favor', callback_data: 'MENU_ESTADO_CUENTA' }],
+    [{ text: '💳 2. ¿Cómo Pagar mi Deuda? / Reportar Pago', callback_data: 'MENU_COMO_PAGAR' }],
+    [{ text: '🚨 3. Realizar una Denuncia (Elegir Tipo)', callback_data: 'MENU_DENUNCIAS' }],
+    [{ text: '🎫 4. Consultar Estatus de Ticket de Denuncia', callback_data: 'MENU_CONSULTAR_TICKET' }],
+    [{ text: '🏥 5. Agendar Cita Salud (FUSALUD) / Encuestas', callback_data: 'MENU_SALUD_ENCUESTA' }],
+    [{ text: '🔄 Cambiar de Cédula / RIF', callback_data: 'CAMBIAR_CEDULA' }]
   ]
 };
 
-// Submenú de Tipos de Denuncia con Botones
 const TECLADO_TIPOS_DENUNCIA = {
   inline_keyboard: [
     [{ text: '🚓 Policía: Seguridad / Orden / Tránsito', callback_data: 'SET_DEN:DEN_POLICIA_ORDEN' }],
@@ -154,7 +146,8 @@ const TECLADO_TIPOS_DENUNCIA = {
     [{ text: '🌳 Ornato (IAMFUCOSANDI): Tala / Poda / Parques', callback_data: 'SET_DEN:DEN_ORNATO_PODA' }],
     [{ text: '🟣 Desarrollo Social: Ayudas / Comercio Informal', callback_data: 'SET_DEN:DEN_SOCIAL_INFORMAL' }],
     [{ text: '🏗️ Control Urbano: Construcción Ilegal', callback_data: 'SET_DEN:DEN_CONTROL_URBANO' }],
-    [{ text: '⬅️ Volver al Menú Principal', callback_data: 'MENU_PRINCIPAL' }]
+    [{ text: '🎫 Consultar Estatus de un Ticket Existente', callback_data: 'MENU_CONSULTAR_TICKET' }],
+    [{ text: '⬅️ Volver con Cheito al Menú Principal', callback_data: 'MENU_PRINCIPAL' }]
   ]
 };
 
@@ -178,7 +171,6 @@ async function enviarMensajeTelegram(chatId: string | number, text: string, repl
   }
 }
 
-// Consulta real en Supabase de Estado de Cuenta, Deuda Pendiente, Recibos y Saldo a Favor por Cédula o RIF
 export async function consultarEstadoCuentaPorDoc(docInput: string) {
   const limpio = docInput.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
   const soloNum = limpio.replace(/\D/g, '');
@@ -186,11 +178,10 @@ export async function consultarEstadoCuentaPorDoc(docInput: string) {
   const idSinGuion = `${letra}${soloNum}`;
   const idConGuion = `${letra}-${soloNum}`;
 
-  // Demo rápido si consultan V12345678
   if (idSinGuion === 'V12345678' || soloNum === '12345678') {
     return {
       encontrado: true,
-      contribuyente: 'CONTRIBUYENTE DE PRUEBA MUNICIPAL',
+      contribuyente: 'DAVID ZARA (CONTRIBUYENTE MUNICIPAL)',
       identidad: 'V-12345678',
       codigo: 'CONT-DEMO-001',
       cantidadInmuebles: 2,
@@ -250,28 +241,98 @@ export async function consultarEstadoCuentaPorDoc(docInput: string) {
   };
 }
 
-function construirMensajeMenuPrincipal(nombre: string) {
+function construirMensajePedirCedulaInicial() {
   return [
-    `🏛️ <b>ALCALDÍA DE SAN DIEGO — ASISTENTE VIRTUAL (@Bsistemaprueba_bot)</b>`,
-    `¡Hola <b>${nombre}</b>! 👋 Bienvenido al Sistema Integral Municipal.`,
+    `🤖 <b>¡Hola! Soy CHEITO, tu Asistente Virtual de la Alcaldía.</b>`,
     ``,
-    `🧭 <b>¿QUÉ DESEA GESTIONAR HOY?</b>`,
-    `<i>Puede tocar cualquiera de los botones de abajo o escribir directamente el comando:</i>`,
+    `Para atenderte de forma personalizada y buscarte en nuestra base de datos municipal, por favor escríbeme tu número de <b>Cédula o RIF</b>:`,
     ``,
-    `1️⃣ <b>Consultar Estado de Cuenta, Deuda y Saldo a Favor:</b>`,
-    `   👉 Toque el botón 1 o escriba su <b>Cédula o RIF</b> (Ejemplo: <code>J-299141879</code> o <code>V-12345678</code>).`,
-    ``,
-    `2️⃣ <b>¿Cómo Pagar mi Deuda o Reportar un Pago?:</b>`,
-    `   👉 Toque el botón 2 o escriba: <code>PAGAR</code> ( o para reportar transferencia escriba: <code>PAGO J-299141879 1450 987654 Banesco</code>).`,
-    ``,
-    `3️⃣ <b>Realizar una Denuncia por Tipo y Dirección:</b>`,
-    `   👉 Toque el botón 3 para elegir el <b>Tipo de Denuncia</b> (Policía, Funcionario, Bomberos, Aseo, Vialidad, Ornato, Social o Control Urbano).`
+    `💡 <i>Ejemplos que puedes escribir:</i>`,
+    `• <code>V-12345678</code>`,
+    `• <code>J-299141879</code> (Condominio Palma Marina)`,
+    `• <code>J-315073862</code> (Condominio Buonaventura Suites)`
   ].join('\n');
 }
 
-function construirMensajeComoPagar() {
+function construirSaludoPersonalizadoCheito(info: any) {
   return [
-    `💳 <b>¿CÓMO PAGAR SU DEUDA O APLICAR SU SALDO A FAVOR?</b>`,
+    `🎉 ¡Hola, <b>${info.contribuyente}</b>! (<code>${info.identidad}</code>)`,
+    `Qué gusto saludarte. Soy <b>Cheito</b> 🤖, tu Asistente Virtual Municipal.`,
+    ``,
+    `Te explico todo lo que puedo hacer por ti desde aquí:`,
+    ``,
+    `1️⃣ <b>Consultar tu Estado de Cuenta, Deuda y Saldo a Favor:</b>`,
+    `   👉 Si es para consulta, toca el botón <b>"📄 1. Ver mi Estado de Cuenta"</b> y te mostraré al instante tus recibos pendientes, tu deuda total y tu saldo a favor disponible.`,
+    ``,
+    `2️⃣ <b>¿Cómo Pagar tu Deuda o Reportar un Pago?:</b>`,
+    `   👉 Si es para pagar, toca el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> para darte las cuentas oficiales o registrar tu transferencia bancaria directamente por aquí.`,
+    ``,
+    `3️⃣ <b>Realizar una Denuncia según el Tipo de Denuncia:</b>`,
+    `   👉 Si es para denuncias, toca el botón <b>"🚨 3. Realizar una Denuncia"</b>, elige el tipo (Policía, Funcionario, Bomberos, Aseo Urbano, Vialidad, Ornato, Desarrollo Social o Control Urbano) y te generaré un <b>N° de Ticket</b> enviándola al módulo de esa dirección y al Mapa Master del Alcalde.`,
+    ``,
+    `4️⃣ <b>Consultar cómo va tu Denuncia por Número de Ticket:</b>`,
+    `   👉 Si quieres saber cómo va tu denuncia, toca el botón <b>"🎫 4. Consultar Estatus de Ticket"</b>, indícame tu número de ticket (Ej: <code>TG-204</code>) y te diré en qué estatus se encuentra y qué dirección la está atendiendo.`,
+    ``,
+    `5️⃣ <b>Citas Médicas FUSALUD y Encuestas Municipales:</b>`,
+    `   👉 Toca el botón 5 para agendar atención médica o participar en encuestas ciudadanas.`,
+    ``,
+    `👇 <i>Selecciona una opción en los botones de abajo:</i>`
+  ].join('\n');
+}
+
+function construirMensajeDetalleTicket(t: any) {
+  const estatusActual = t.estatus || 'Enrutado por Cheito en Tiempo Real';
+  const respuesta = t.respuesta_oficial || `Ticket asignado a la mesa operativa de ${t.direccion_asignada}. Inspector / unidad en seguimiento.`;
+  return [
+    `🎫 <b>ESTATUS DE TU DENUNCIA — CONSULTA CON CHEITO</b>`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `🔢 <b>Número de Ticket:</b> <code>${t.id}</code>`,
+    `📊 <b>Estatus Actual:</b> 🟢 <b>${estatusActual.toUpperCase()}</b>`,
+    `📂 <b>Tipo de Denuncia:</b> ${t.tipo_mensaje}`,
+    `🏢 <b>Dirección Responsable:</b> ${t.direccion_asignada}`,
+    `🚨 <b>Nivel de Prioridad:</b> ${t.prioridad || 'ALTA'}`,
+    `📅 <b>Fecha de Registro:</b> ${t.fecha_hora || 'Reciente'}`,
+    `📍 <b>Ubicación / Sector:</b> ${t.sector || 'Municipio San Diego'}`,
+    ``,
+    `📝 <b>Detalle reportado:</b>`,
+    `<i>"${t.mensaje}"</i>`,
+    ``,
+    `🏛️ <b>Reporte de Avance Municipal:</b>`,
+    `👉 ${respuesta}`
+  ].join('\n');
+}
+
+function construirDetalleEstadoCuenta(info: any) {
+  const listaRecibos = (info.recibosPendientes || []).length > 0
+    ? info.recibosPendientes.map((r: any) => `   • <code>${r.referencia}</code> (${r.periodo}): <b>${fmtBs(r.monto)}</b>`).join('\n')
+    : `   • <i>No posee recibos pendientes. ¡Estás solvente!</i>`;
+
+  return [
+    `📄 <b>ESTADO DE CUENTA OFICIAL — CHEITO ALCALDÍA</b>`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `👤 <b>Contribuyente (BD):</b> ${info.contribuyente}`,
+    `🆔 <b>Documento:</b> <code>${info.identidad}</code> | <b>Código:</b> <code>${info.codigo}</code>`,
+    `🏢 <b>Inmuebles Asociados:</b> ${info.cantidadInmuebles}`,
+    ``,
+    `💰 <b>RESUMEN FINANCIERO:</b>`,
+    `🔴 <b>Deuda Total Pendiente:</b> ${fmtBs(info.deudaTotalBs)}`,
+    `🟢 <b>Saldo a Favor Disponible:</b> ${fmtBs(info.saldoFavorBs)}`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `💳 <b>NETO A PAGAR (Deuda - Saldo a Favor): ${fmtBs(info.netoPagarBs)}</b>`,
+    ...(info.pagosEnVerificacion ? [`⏳ <i>Pagos en verificación en Caja: ${info.pagosEnVerificacion}</i>`] : []),
+    ``,
+    `📋 <b>Detalle de Recibos Pendientes:</b>`,
+    listaRecibos,
+    ``,
+    `👉 <i>Si deseas ver las cuentas bancarias o reportar tu pago, toca el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> aquí abajo.</i>`
+  ].join('\n');
+}
+
+function construirMensajeComoPagar(identidadSesion?: string, netoSesion?: number) {
+  const docEj = identidadSesion || 'V-12345678';
+  const montoEj = netoSesion && netoSesion > 0 ? netoSesion.toFixed(2) : '1129.50';
+  return [
+    `💳 <b>CHEITO TE EXPLICA: ¿CÓMO PAGAR TU DEUDA O USAR TU SALDO A FAVOR?</b>`,
     ``,
     `🏦 <b>1. Cuentas Recaudadoras Oficiales:</b>`,
     `• <b>Banco:</b> BANESCO (0134)`,
@@ -279,14 +340,12 @@ function construirMensajeComoPagar() {
     `• <b>Titular:</b> Instituto Municipal / Alcaldía`,
     `• <b>RIF:</b> <code>G-200076739</code>`,
     ``,
-    `✳️ <b>2. ¿Cómo funciona su Saldo a Favor?:</b>`,
-    `Si usted realizó un pago por un monto superior a su recibo, el excedente queda abonado automáticamente en su cuenta como <b>Saldo a Favor (Bs.)</b> y se descuenta de forma automática de su próxima facturación o al reportar un pago.`,
+    `✳️ <b>2. ¿Cómo funciona tu Saldo a Favor?:</b>`,
+    `Si realizaste un pago por un monto superior a tu recibo, el excedente queda abonado automáticamente en tu cuenta como <b>Saldo a Favor (Bs.)</b> y se descuenta de tu deuda.`,
     ``,
-    `📲 <b>3. Reportar su Pago directamente por aquí (Bot Telegram):</b>`,
-    `Envíe un mensaje con la palabra <b>PAGO</b> seguida de su RIF/Cédula, Monto, Referencia y Banco. Ejemplo:`,
-    `<code>PAGO V-12345678 1129.50 884920 Banesco</code>`,
-    ``,
-    `<i>Su pago entrará inmediatamente al módulo de Conciliación Bancaria de Caja y actualizará su Estado de Cuenta.</i>`
+    `📲 <b>3. Reporta tu Pago directamente conmigo (Cheito):</b>`,
+    `Envíame un mensaje con la palabra <b>PAGO</b> seguida de tu RIF/Cédula, Monto, Referencia y Banco. Ejemplo para tu cuenta:`,
+    `<code>PAGO ${docEj} ${montoEj} 884920 Banesco</code>`
   ].join('\n');
 }
 
@@ -295,23 +354,47 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const action = url.searchParams.get('action') || 'sync';
 
-    // Consulta rápida de estado de cuenta desde el simulador web (?action=estadoCuenta&doc=J-299141879)
     if (action === 'estadoCuenta') {
       const doc = url.searchParams.get('doc') || 'V-12345678';
       const info = await consultarEstadoCuentaPorDoc(doc);
-      return NextResponse.json({ ok: true, estadoCuenta: info });
+      return NextResponse.json({
+        ok: true,
+        estadoCuenta: info,
+        saludoCheito: info.encontrado ? construirSaludoPersonalizadoCheito(info) : null
+      });
+    }
+
+    if (action === 'consultarTicket') {
+      const ticketParam = (url.searchParams.get('ticket') || '').trim().toUpperCase();
+      const soloDig = ticketParam.replace(/\D/g, '');
+      const { data: cfgT } = await supabase
+        .from('sistema_config')
+        .select('valor')
+        .eq('id', 'municipal_bot_telegram_tickets')
+        .maybeSingle();
+      const listaT: any[] = Array.isArray(cfgT?.valor) ? cfgT.valor : [];
+      const hallado = listaT.find((t) => {
+        const idT = String(t.id || '').toUpperCase();
+        return idT === ticketParam || idT === `TG-${soloDig}` || (soloDig.length >= 2 && idT.endsWith(soloDig));
+      });
+      return NextResponse.json({
+        ok: true,
+        encontrado: Boolean(hallado),
+        ticket: hallado || null,
+        ticketsRecientes: listaT.slice(0, 6)
+      });
     }
 
     const meRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`).then(r => r.json()).catch(() => ({}));
     if (action === 'info') {
       return NextResponse.json({
         ok: true,
+        botName: 'Cheito - Asistente Municipal',
         bot: meRes.result,
         botLink: 'https://t.me/Bsistemaprueba_bot'
       });
     }
 
-    // Leer mensajes y clics de botones (callback_query) en @Bsistemaprueba_bot
     const updatesRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?limit=40`).then(r => r.json());
     const updates = Array.isArray(updatesRes?.result) ? updatesRes.result : [];
 
@@ -333,73 +416,87 @@ export async function GET(request: Request) {
       if (procesadosIds.includes(uidKey)) continue;
       procesadosIds.push(uidKey);
 
-      // CASO A: El ciudadano presionó un botón interactivo del menú en Telegram
       if (u.callback_query) {
         const cb = u.callback_query;
         const chatId = cb.message?.chat?.id;
         const data = cb.data || '';
-        const nombre = cb.from?.first_name || 'Contribuyente';
-
         if (!chatId) continue;
 
-        if (data === 'MENU_PRINCIPAL') {
-          sesiones[chatId] = { modo: 'IDLE' };
-          await enviarMensajeTelegram(chatId, construirMensajeMenuPrincipal(nombre), TECLADO_MENU_PRINCIPAL);
+        const sesion = sesiones[chatId] || {};
+
+        if (data === 'CAMBIAR_CEDULA') {
+          sesiones[chatId] = { modo: 'ESPERANDO_IDENTIFICACION_INICIAL' };
+          await enviarMensajeTelegram(chatId, construirMensajePedirCedulaInicial());
+        } else if (data === 'MENU_PRINCIPAL') {
+          if (!sesion.identidad) {
+            sesiones[chatId] = { modo: 'ESPERANDO_IDENTIFICACION_INICIAL' };
+            await enviarMensajeTelegram(chatId, construirMensajePedirCedulaInicial());
+          } else {
+            sesiones[chatId] = { ...sesion, modo: 'IDENTIFICADO' };
+            const info = await consultarEstadoCuentaPorDoc(sesion.identidad);
+            await enviarMensajeTelegram(chatId, construirSaludoPersonalizadoCheito(info), TECLADO_MENU_PRINCIPAL);
+          }
         } else if (data === 'MENU_ESTADO_CUENTA') {
-          sesiones[chatId] = { modo: 'ESPERANDO_CEDULA' };
+          if (sesion.identidad) {
+            const info = await consultarEstadoCuentaPorDoc(sesion.identidad);
+            if (info.encontrado) {
+              await enviarMensajeTelegram(chatId, construirDetalleEstadoCuenta(info), TECLADO_MENU_PRINCIPAL);
+              continue;
+            }
+          }
+          sesiones[chatId] = { ...sesion, modo: 'ESPERANDO_CEDULA_CONSULTA' };
           await enviarMensajeTelegram(
             chatId,
-            [
-              `📄 <b>CONSULTA DE ESTADO DE CUENTA, DEUDA Y SALDO A FAVOR</b>`,
-              ``,
-              `Por favor, escriba a continuación su número de <b>Cédula o RIF</b>:`,
-              `• Ejemplo persona natural: <code>V-12345678</code>`,
-              `• Ejemplo condominio/empresa: <code>J-299141879</code> o <code>J-315073862</code>`
-            ].join('\n')
+            `📄 <b>CONSULTA DE ESTADO DE CUENTA CON CHEITO</b>\n\nPor favor, escríbeme tu número de <b>Cédula o RIF</b> (Ej: <code>V-12345678</code> o <code>J-299141879</code>):`
           );
         } else if (data === 'MENU_COMO_PAGAR') {
-          sesiones[chatId] = { modo: 'ESPERANDO_PAGO' };
-          await enviarMensajeTelegram(chatId, construirMensajeComoPagar(), TECLADO_MENU_PRINCIPAL);
+          sesiones[chatId] = { ...sesion, modo: 'ESPERANDO_PAGO' };
+          await enviarMensajeTelegram(chatId, construirMensajeComoPagar(sesion.identidad, sesion.netoPagarBs), TECLADO_MENU_PRINCIPAL);
         } else if (data === 'MENU_DENUNCIAS') {
           await enviarMensajeTelegram(
             chatId,
-            [
-              `🚨 <b>CENTRAL DE DENUNCIAS POR TIPO Y DIRECCIÓN MUNICIPAL</b>`,
-              ``,
-              `Seleccione a continuación el <b>Tipo de Denuncia</b> que desea realizar para dirigirla automáticamente al departamento correspondiente:`
-            ].join('\n'),
+            `🚨 <b>CENTRAL DE DENUNCIAS DE CHEITO POR TIPO Y DIRECCIÓN</b>\n\nSeleccione el <b>Tipo de Denuncia</b> que desea realizar:`,
             TECLADO_TIPOS_DENUNCIA
+          );
+        } else if (data === 'MENU_CONSULTAR_TICKET') {
+          sesiones[chatId] = { ...sesion, modo: 'ESPERANDO_NUMERO_TICKET' };
+          const listaGuia = tickets
+            .slice(0, 4)
+            .map((t: any) => `• <code>${t.id}</code> — ${t.direccion_asignada} (<b>${t.estatus || 'Enrutado'}</b>)`)
+            .join('\n');
+          await enviarMensajeTelegram(
+            chatId,
+            [
+              `🎫 <b>CONSULTA DE ESTATUS DE DENUNCIA CON CHEITO</b>`,
+              ``,
+              `Por favor, escríbeme el <b>Número de Ticket</b> de tu denuncia para decirte cómo va y qué dirección la está atendiendo (Ejemplo: <code>TG-201</code>):`,
+              ...(listaGuia ? [``, `📋 <i>Tickets recientes registrados:</i>`, listaGuia] : [])
+            ].join('\n')
           );
         } else if (data.startsWith('SET_DEN:')) {
           const cod = data.replace('SET_DEN:', '');
           const tipoObj = TIPOS_DENUNCIA_BOT[cod] || TIPOS_DENUNCIA_BOT.DEN_SOCIAL_INFORMAL;
-          sesiones[chatId] = { modo: 'ESPERANDO_TEXTO_DENUNCIA', tipo_codigo: cod };
+          sesiones[chatId] = { ...sesion, modo: 'ESPERANDO_TEXTO_DENUNCIA', tipo_codigo: cod };
           await enviarMensajeTelegram(
             chatId,
             [
               `📌 <b>Ha seleccionado:</b> ${tipoObj.titulo}`,
               `🏢 <b>Será enviado a:</b> ${tipoObj.direccion_asignada}`,
               ``,
-              `✍️ <b>Instrucción:</b> ${tipoObj.instruccion}`,
-              `<i>Escriba su denuncia en el siguiente mensaje (puede adjuntar también su ubicación GPS).</i>`
+              `✍️ <b>Instrucción de Cheito:</b> ${tipoObj.instruccion}`,
+              `<i>Escriba su denuncia en el siguiente mensaje:</i>`
             ].join('\n')
           );
         } else if (data === 'MENU_SALUD_ENCUESTA') {
           await enviarMensajeTelegram(
             chatId,
-            [
-              `🏥 <b>CITAS MÉDICAS FUSALUD Y ENCUESTAS COMUNITARIAS</b>`,
-              ``,
-              `• Para solicitar una <b>Cita Médica en FUSALUD</b> escriba: <code>CITA [Especialidad] [Nombre y Cédula]</code>`,
-              `• Para participar en las <b>Encuestas Municipales</b> escriba: <code>ENCUESTA [Su opinión sobre Aseo, Vialidad o Seguridad]</code>`
-            ].join('\n'),
+            `🏥 <b>CITAS MÉDICAS FUSALUD Y ENCUESTAS CON CHEITO</b>\n\n• Para solicitar una <b>Cita Médica en FUSALUD</b> escriba: <code>CITA [Especialidad] [Motivo]</code>\n• Para participar en las <b>Encuestas Municipales</b> escriba: <code>ENCUESTA [Su opinión]</code>`,
             TECLADO_MENU_PRINCIPAL
           );
         }
         continue;
       }
 
-      // CASO B: El ciudadano envió un mensaje de texto o ubicación
       const msg = u.message || u.edited_message;
       if (!msg || !msg.chat?.id) continue;
 
@@ -410,30 +507,103 @@ export async function GET(request: Request) {
       const userStr = msg.from?.username
         ? `@${msg.from.username}`
         : [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || `Chat-${chatId}`;
-      const nombreCorto = msg.from?.first_name || 'Vecino';
       const textoUpper = texto.toUpperCase();
-      const sesionActual = sesiones[chatId] || { modo: 'IDLE' };
+      const sesionActual = sesiones[chatId] || { modo: 'SIN_IDENTIFICAR' };
+      const matchDoc = texto.match(/^(?:ESTADO\s+|CUENTA\s+|SALDO\s+|DEUDA\s+)?([VJGEP][-]?\d{5,10}|\d{6,10})$/i);
+      const matchTicketDirecto = texto.match(/^(?:TICKET\s+)?(TG[-]\d+|DEN[-]\d+)$/i);
 
-      // 1. Comando de inicio / menú / ayuda
-      if (texto === '/start' || textoUpper === 'HOLA' || textoUpper === 'MENU' || textoUpper === 'MENÚ' || texto === '/menu') {
-        sesiones[chatId] = { modo: 'IDLE' };
-        await enviarMensajeTelegram(chatId, construirMensajeMenuPrincipal(nombreCorto), TECLADO_MENU_PRINCIPAL);
+      if (sesionActual.modo === 'ESPERANDO_NUMERO_TICKET' || matchTicketDirecto) {
+        const codBuscado = (matchTicketDirecto ? matchTicketDirecto[1] : texto).trim().toUpperCase();
+        const soloDig = codBuscado.replace(/\D/g, '');
+        sesiones[chatId] = { ...sesionActual, modo: sesionActual.identidad ? 'IDENTIFICADO' : 'SIN_IDENTIFICAR' };
+
+        const hallado = tickets.find((t: any) => {
+          const idT = String(t.id || '').toUpperCase();
+          return idT === codBuscado || idT === `TG-${soloDig}` || (soloDig.length >= 2 && idT.endsWith(soloDig));
+        });
+
+        if (!hallado) {
+          const guia = tickets.slice(0, 4).map((t: any) => `• <code>${t.id}</code> (${t.direccion_asignada})`).join('\n');
+          await enviarMensajeTelegram(
+            chatId,
+            `⚠️ Hola, soy <b>Cheito</b>. No encontré ninguna denuncia con el número de ticket <code>${codBuscado}</code>.\n\n${guia ? `💡 <i>Tickets activos:</i>\n${guia}` : ''}`,
+            TECLADO_MENU_PRINCIPAL
+          );
+        } else {
+          await enviarMensajeTelegram(chatId, construirMensajeDetalleTicket(hallado), TECLADO_MENU_PRINCIPAL);
+        }
         continue;
       }
 
-      // 2. Instrucciones de Cómo Pagar
+      if (texto === '/ticket' || textoUpper === 'TICKET' || textoUpper === '4') {
+        sesiones[chatId] = { ...sesionActual, modo: 'ESPERANDO_NUMERO_TICKET' };
+        const guia = tickets.slice(0, 4).map((t: any) => `• <code>${t.id}</code> — ${t.direccion_asignada} (<b>${t.estatus || 'Enrutado'}</b>)`).join('\n');
+        await enviarMensajeTelegram(
+          chatId,
+          `🎫 <b>CONSULTA DE ESTATUS DE DENUNCIA CON CHEITO</b>\n\nPor favor escríbeme el <b>Número de Ticket</b> de tu denuncia para informarte cómo va (Ej: <code>TG-201</code>):\n\n${guia ? `📋 <i>Tickets recientes:</i>\n${guia}` : ''}`
+        );
+        continue;
+      }
+
+      if (texto.startsWith('/start') || textoUpper === 'HOLA' || textoUpper === 'CHEITO') {
+        sesiones[chatId] = { modo: 'ESPERANDO_IDENTIFICACION_INICIAL' };
+        await enviarMensajeTelegram(chatId, construirMensajePedirCedulaInicial());
+        continue;
+      }
+
+      if (
+        sesionActual.modo === 'ESPERANDO_IDENTIFICACION_INICIAL' ||
+        sesionActual.modo === 'SIN_IDENTIFICAR' ||
+        sesionActual.modo === 'ESPERANDO_CEDULA_CONSULTA' ||
+        matchDoc
+      ) {
+        if (!matchDoc && (sesionActual.modo === 'ESPERANDO_IDENTIFICACION_INICIAL' || sesionActual.modo === 'SIN_IDENTIFICAR')) {
+          await enviarMensajeTelegram(
+            chatId,
+            `🤖 Soy <b>Cheito</b>. Antes de continuar, por favor escríbeme tu número de <b>Cédula o RIF</b> (por ejemplo: <code>V-12345678</code> o <code>J-299141879</code>) para buscarte en la base de datos y saludarte por tu nombre:`
+          );
+          continue;
+        }
+
+        const docExtraido = matchDoc ? matchDoc[1] : texto;
+        const info = await consultarEstadoCuentaPorDoc(docExtraido);
+
+        if (!info.encontrado) {
+          await enviarMensajeTelegram(
+            chatId,
+            `⚠️ Hola, soy <b>Cheito</b>. No encontré inmuebles registrados bajo el documento <code>${info.identidadBuscada}</code>.\n\nPrueba escribiendo: <code>V-12345678</code> o <code>J-299141879</code>`
+          );
+          continue;
+        }
+
+        const veniaDeConsulta = sesionActual.modo === 'ESPERANDO_CEDULA_CONSULTA';
+        sesiones[chatId] = {
+          modo: 'IDENTIFICADO',
+          identidad: info.identidad,
+          contribuyente: info.contribuyente,
+          codigo: info.codigo,
+          netoPagarBs: info.netoPagarBs
+        };
+
+        if (veniaDeConsulta) {
+          await enviarMensajeTelegram(chatId, construirDetalleEstadoCuenta(info), TECLADO_MENU_PRINCIPAL);
+        } else {
+          await enviarMensajeTelegram(chatId, construirSaludoPersonalizadoCheito(info), TECLADO_MENU_PRINCIPAL);
+        }
+        continue;
+      }
+
       if (textoUpper === 'PAGAR' || textoUpper === '2' || textoUpper === '/PAGAR' || textoUpper.includes('COMO PAGAR') || textoUpper.includes('CÓMO PAGAR')) {
-        await enviarMensajeTelegram(chatId, construirMensajeComoPagar(), TECLADO_MENU_PRINCIPAL);
+        await enviarMensajeTelegram(chatId, construirMensajeComoPagar(sesionActual.identidad, sesionActual.netoPagarBs), TECLADO_MENU_PRINCIPAL);
         continue;
       }
 
-      // 3. Reporte de Pago por el Bot: "PAGO V-12345678 1450 987654 Banesco"
       if (textoUpper.startsWith('PAGO ')) {
         const partes = texto.split(/\s+/);
-        const docPago = partes[1] || 'V-12345678';
+        const docPago = partes[1] || sesionActual.identidad || 'V-12345678';
         const montoPago = parseFloat(partes[2] || '0') || 0;
         const refPago = partes[3] || `TG-${Date.now().toString().slice(-6)}`;
-        const bancoPago = partes.slice(4).join(' ') || 'Banesco (Vía Bot Telegram)';
+        const bancoPago = partes.slice(4).join(' ') || 'Banesco (Vía Bot Cheito)';
 
         await supabase.from('pagos_reportados').insert([{
           identidad: docPago.toUpperCase(),
@@ -443,7 +613,8 @@ export async function GET(request: Request) {
           referencia: refPago,
           estado: 'Por Verificar',
           detalles: JSON.stringify({
-            canal: 'Bot Telegram @Bsistemaprueba_bot',
+            canal: 'Bot Cheito @Bsistemaprueba_bot',
+            contribuyente: sesionActual.contribuyente || userStr,
             usuario_telegram: userStr,
             fecha_registro: new Date().toISOString()
           })
@@ -452,100 +623,47 @@ export async function GET(request: Request) {
         await enviarMensajeTelegram(
           chatId,
           [
-            `✅ <b>¡PAGO REPORTADO CON ÉXITO EN EL SISTEMA!</b>`,
-            ``,
-            `👤 <b>Contribuyente (RIF/CI):</b> <code>${docPago.toUpperCase()}</code>`,
+            `✅ <b>¡CHEITO REGISTRÓ TU PAGO CON ÉXITO!</b>`,
+            `👤 <b>Contribuyente:</b> ${sesionActual.contribuyente || userStr} (<code>${docPago.toUpperCase()}</code>)`,
             `💰 <b>Monto Reportado:</b> ${fmtBs(montoPago)}`,
-            `🔢 <b>Referencia:</b> <code>${refPago}</code>`,
-            `🏦 <b>Banco:</b> ${bancoPago}`,
-            `⏳ <b>Estatus:</b> En Conciliación Bancaria (Caja Municipal)`,
-            ``,
-            `<i>Si el monto transferido supera su deuda, la diferencia quedará acreditada automáticamente en su <b>Saldo a Favor</b>.</i>`
+            `🔢 <b>Referencia:</b> <code>${refPago}</code> (${bancoPago})`,
+            `⏳ <b>Estatus:</b> En Conciliación Bancaria (Caja Municipal)`
           ].join('\n'),
           TECLADO_MENU_PRINCIPAL
         );
         continue;
       }
 
-      // 4. Consulta de Estado de Cuenta, Deuda y Saldo a Favor (si está en modo ESPERANDO_CEDULA o si escribió un RIF/Cédula como V-12345678, J-299141879, ESTADO V-...)
-      const matchDoc = texto.match(/^(?:ESTADO\s+|CUENTA\s+|SALDO\s+|DEUDA\s+)?([VJGEP][-]?\d{5,10}|\d{6,10})$/i);
-      if (sesionActual.modo === 'ESPERANDO_CEDULA' || matchDoc) {
-        const docExtraido = matchDoc ? matchDoc[1] : texto;
-        sesiones[chatId] = { modo: 'IDLE' };
-        const info = await consultarEstadoCuentaPorDoc(docExtraido);
-
-        if (!info.encontrado) {
-          await enviarMensajeTelegram(
-            chatId,
-            [
-              `⚠️ <b>No encontramos inmuebles registrados bajo el documento:</b> <code>${info.identidadBuscada}</code>`,
-              ``,
-              `Verifique que haya escrito el prefijo y los números correctamente.`,
-              `💡 <i>Para probar ahora mismo puede escribir:</i>`,
-              `• <code>V-12345678</code> (Contribuyente Demo con Deuda y Saldo a Favor)`,
-              `• <code>J-299141879</code> (Condominio Palma Marina)`,
-              `• <code>J-315073862</code> (Condominio Buonaventura Suites)`
-            ].join('\n'),
-            TECLADO_MENU_PRINCIPAL
-          );
-        } else {
-          const listaRecibos = (info.recibosPendientes || []).length > 0
-            ? info.recibosPendientes!.map((r: any) => `   • <code>${r.referencia}</code> (${r.periodo}): <b>${fmtBs(r.monto)}</b>`).join('\n')
-            : `   • <i>No posee recibos vencidos pendientes.</i>`;
-
-          await enviarMensajeTelegram(
-            chatId,
-            [
-              `📄 <b>ESTADO DE CUENTA OFICIAL — ALCALDÍA DE SAN DIEGO</b>`,
-              `━━━━━━━━━━━━━━━━━━━━━━`,
-              `👤 <b>Contribuyente:</b> ${info.contribuyente}`,
-              `🆔 <b>Documento:</b> <code>${info.identidad}</code> | <b>Código:</b> <code>${info.codigo}</code>`,
-              `🏢 <b>Inmuebles Asociados:</b> ${info.cantidadInmuebles}`,
-              ``,
-              `💰 <b>RESUMEN FINANCIERO:</b>`,
-              `🔴 <b>Deuda Total Pendiente:</b> ${fmtBs(info.deudaTotalBs)}`,
-              `🟢 <b>Saldo a Favor Disponible:</b> ${fmtBs(info.saldoFavorBs)}`,
-              `━━━━━━━━━━━━━━━━━━━━━━`,
-              `💳 <b>NETO A PAGAR (Deuda - Saldo a Favor): ${fmtBs(info.netoPagarBs)}</b>`,
-              ...(info.pagosEnVerificacion ? [`⏳ <i>Pagos en proceso de verificación en Caja: ${info.pagosEnVerificacion}</i>`] : []),
-              ``,
-              `📋 <b>Detalle de Recibos Pendientes:</b>`,
-              listaRecibos,
-              ``,
-              `👉 <i>Para pagar o reportar una transferencia toque el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> aquí abajo.</i>`
-            ].join('\n'),
-            TECLADO_MENU_PRINCIPAL
-          );
-        }
-        continue;
-      }
-
-      // 5. Si escribió "3" o "DENUNCIA", mostrar el menú de Tipos de Denuncia
       if (textoUpper === '3' || textoUpper === 'DENUNCIA' || textoUpper === 'DENUNCIAS' || textoUpper === '/DENUNCIA') {
         await enviarMensajeTelegram(
           chatId,
-          `🚨 <b>Seleccione el Tipo de Denuncia</b> que desea registrar para enviarla a la Dirección correspondiente:`,
+          `🚨 <b>Seleccione el Tipo de Denuncia</b> que desea registrar con Cheito:`,
           TECLADO_TIPOS_DENUNCIA
         );
         continue;
       }
 
-      // 6. Registro de Denuncia (ya sea con el Tipo seleccionado previamente en el botón o clasificada inteligentemente por su texto)
       const tipoDenunciaObj =
         sesionActual.modo === 'ESPERANDO_TEXTO_DENUNCIA' && sesionActual.tipo_codigo && TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo]
           ? TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo]
           : clasificarMensajePorTexto(texto);
 
-      sesiones[chatId] = { modo: 'IDLE' };
+      sesiones[chatId] = { ...sesionActual, modo: 'IDENTIFICADO' };
 
       const lat = msg.location?.latitude || Number((10.258 + (Math.random() * 0.025 - 0.012)).toFixed(4));
       const lng = msg.location?.longitude || Number((-67.955 + (Math.random() * 0.018 - 0.009)).toFixed(4));
       const updateIdStr = `TG-${u.update_id}`;
 
+      const etiquetaUsuario = sesionActual.contribuyente
+        ? `${sesionActual.contribuyente} (${sesionActual.identidad}) · ${userStr}`
+        : userStr;
+
       const nuevoTicket = {
         id: updateIdStr,
         chat_id: chatId,
-        usuario_telegram: userStr,
+        usuario_telegram: etiquetaUsuario,
+        identidad_contribuyente: sesionActual.identidad || null,
+        nombre_contribuyente: sesionActual.contribuyente || null,
         tipo_codigo: tipoDenunciaObj.codigo,
         tipo_mensaje: tipoDenunciaObj.titulo,
         direccion_asignada: tipoDenunciaObj.direccion_asignada,
@@ -557,7 +675,7 @@ export async function GET(request: Request) {
         lat,
         lng,
         fecha_hora: new Date((msg.date || Date.now() / 1000) * 1000).toISOString().slice(0, 16).replace('T', ' '),
-        estatus: 'Enrutado en Tiempo Real'
+        estatus: 'Enrutado por Cheito en Tiempo Real'
       };
 
       tickets = [nuevoTicket, ...tickets];
@@ -566,15 +684,16 @@ export async function GET(request: Request) {
       await enviarMensajeTelegram(
         chatId,
         [
-          `✅ <b>¡DENUNCIA REGISTRADA Y ENRUTADA EN TIEMPO REAL!</b>`,
+          `✅ <b>¡CHEITO REGISTRÓ Y ENRUTÓ TU DENUNCIA EN TIEMPO REAL!</b>`,
           `━━━━━━━━━━━━━━━━━━━━━━`,
+          `👤 <b>Contribuyente:</b> ${sesionActual.contribuyente || userStr}`,
           `🎫 <b>N° de Ticket:</b> <code>${updateIdStr}</code>`,
           `📂 <b>Tipo de Denuncia:</b> ${tipoDenunciaObj.titulo}`,
           `🏢 <b>Dirección Asignada:</b> ${tipoDenunciaObj.direccion_asignada}`,
           `🚨 <b>Prioridad:</b> ${tipoDenunciaObj.prioridad}`,
           `📍 <b>Punto en el Mapa Master:</b> ${lat}, ${lng}`,
           ``,
-          `<i>Su denuncia ya se generó en el Mapa Master del Alcalde y en la bandeja de <b>${tipoDenunciaObj.direccion_asignada}</b> para su atención inmediata.</i>`
+          `<i>Su denuncia ya se generó en el Mapa Master del Alcalde y en la bandeja de <b>${tipoDenunciaObj.direccion_asignada}</b>.</i>`
         ].join('\n'),
         TECLADO_MENU_PRINCIPAL
       );
@@ -600,6 +719,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       ok: true,
+      botName: 'Cheito - Asistente Municipal',
       bot: meRes?.result,
       botLink: 'https://t.me/Bsistemaprueba_bot',
       nuevosProcesados,
@@ -615,7 +735,6 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    // Crear denuncia tipificada desde el simulador del sistema y opcionalmente notificar al bot
     if (body.action === 'crearDenunciaTipificada') {
       const tipoObj = TIPOS_DENUNCIA_BOT[body.tipo_codigo] || TIPOS_DENUNCIA_BOT.DEN_SOCIAL_INFORMAL;
       const { data: cfg } = await supabase
@@ -639,7 +758,7 @@ export async function POST(request: Request) {
         lat: Number(body.lat) || 10.2585,
         lng: Number(body.lng) || -67.9545,
         fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        estatus: 'Enrutado en Tiempo Real'
+        estatus: 'Enrutado por Cheito en Tiempo Real'
       };
 
       const actualizados = [nuevo, ...tickets];
@@ -650,6 +769,49 @@ export async function POST(request: Request) {
       });
 
       return NextResponse.json({ ok: true, ticket: nuevo, tickets: actualizados });
+    }
+
+    if (body.action === 'actualizarEstatusTicket' && body.id) {
+      const { data: cfg } = await supabase
+        .from('sistema_config')
+        .select('valor')
+        .eq('id', 'municipal_bot_telegram_tickets')
+        .maybeSingle();
+      const tickets: any[] = Array.isArray(cfg?.valor) ? cfg.valor : [];
+      let ticketModificado: any = null;
+
+      const actualizados = tickets.map((t) => {
+        if (String(t.id).toUpperCase() === String(body.id).toUpperCase()) {
+          ticketModificado = {
+            ...t,
+            estatus: body.estatus || t.estatus,
+            respuesta_oficial: body.respuesta_oficial || t.respuesta_oficial
+          };
+          return ticketModificado;
+        }
+        return t;
+      });
+
+      await supabase.from('sistema_config').upsert({
+        id: 'municipal_bot_telegram_tickets',
+        valor: actualizados,
+        updated_at: new Date().toISOString()
+      });
+
+      // Si el ticket tiene chat_id de Telegram, Cheito le notifica al ciudadano el cambio de estatus automáticamente
+      if (ticketModificado?.chat_id) {
+        await enviarMensajeTelegram(
+          ticketModificado.chat_id,
+          [
+            `🔔 <b>¡CHEITO TE INFORMA UNA ACTUALIZACIÓN DE TU DENUNCIA!</b>`,
+            ``,
+            construirMensajeDetalleTicket(ticketModificado)
+          ].join('\n'),
+          TECLADO_MENU_PRINCIPAL
+        );
+      }
+
+      return NextResponse.json({ ok: true, ticket: ticketModificado, tickets: actualizados });
     }
 
     if (body.action === 'sendMessage' && body.chat_id && body.text) {
@@ -670,11 +832,11 @@ export async function POST(request: Request) {
         const res = await enviarMensajeTelegram(
           cid,
           [
-            `📊 <b>ENCUESTA MUNICIPAL — ALCALDÍA DE SAN DIEGO</b>`,
+            `📊 <b>ENCUESTA MUNICIPAL DE CHEITO — ALCALDÍA DE SAN DIEGO</b>`,
             `<b>${body.titulo}</b>`,
             `Categoría: ${body.categoria || 'Gestión Municipal'}`,
             ``,
-            `Responda a este mensaje con su opinión o calificación para registrarla con su punto en el mapa estadístico.`
+            `Responde a este mensaje con tu opinión o calificación para registrarla con tu punto en el mapa estadístico.`
           ].join('\n')
         );
         if (res?.ok) enviados++;

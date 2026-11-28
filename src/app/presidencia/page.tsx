@@ -304,6 +304,53 @@ export default function PresidenciaDashboard() {
       </div>
 
       <div style={{ padding: '16px 14px' }}>
+        {/* ACCESO DIRECTO AL LOGIN MASTER ALCALDE Y BOT CHEITO */}
+        <div style={{
+          background: 'linear-gradient(135deg, rgba(79,70,229,0.35), rgba(16,185,129,0.25))',
+          border: '1px solid rgba(184,205,41,0.45)',
+          borderRadius: 18,
+          padding: '14px',
+          marginBottom: 16
+        }}>
+          <p style={{ margin: 0, fontSize: 10, fontWeight: 800, color: '#B8CD29', textTransform: 'uppercase', letterSpacing: 1 }}>
+            👑 Gobierno Municipal & Bot Cheito
+          </p>
+          <p style={{ margin: '4px 0 10px', fontSize: 12, color: '#e2e8f0', lineHeight: 1.35 }}>
+            Acceda al <b>Login Master del Alcalde / Director General</b> (Mapa con colores por dirección, POA, Auditoría, Obras, Calendario de Eventos, Policía, Bomberos, Desarrollo Social y Bot <b>Cheito</b>).
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <a
+              href="/admin/administracion"
+              style={{
+                background: '#B8CD29',
+                color: '#06120e',
+                padding: '8px 12px',
+                borderRadius: 12,
+                fontSize: 11,
+                fontWeight: 800,
+                textDecoration: 'none'
+              }}
+            >
+              👑 Abrir Master Alcalde →
+            </a>
+            <a
+              href="/admin/administracion/bot-telegram"
+              style={{
+                background: 'rgba(14,165,233,0.3)',
+                border: '1px solid rgba(56,189,248,0.5)',
+                color: '#bae6fd',
+                padding: '8px 12px',
+                borderRadius: 12,
+                fontSize: 11,
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              🤖 Central Bot Cheito →
+            </a>
+          </div>
+        </div>
+
         {/* Period selector */}
         <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginBottom: 16 }}>
           {(['hoy','semana','mes','mes_pasado'] as Periodo[]).map(p => <BtnPeriodo key={p} p={p} />)}

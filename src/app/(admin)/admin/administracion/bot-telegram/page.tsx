@@ -106,12 +106,18 @@ export default function BotTelegramMunicipalPage() {
   const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
   const [showSimuladorDenuncia, setShowSimuladorDenuncia] = useState(false);
   const [showSimuladorCuenta, setShowSimuladorCuenta] = useState(false);
+  const [showSimuladorTicket, setShowSimuladorTicket] = useState(false);
   const [syncing, setSyncing] = useState(false);
 
   // Estado para probar consulta de Estado de Cuenta / Saldo a Favor del Bot
   const [docConsulta, setDocConsulta] = useState('V-12345678');
   const [resultadoCuenta, setResultadoCuenta] = useState<any>(null);
   const [consultandoCuenta, setConsultandoCuenta] = useState(false);
+
+  // Estado para probar consulta de Número de Ticket de Denuncia en Cheito
+  const [ticketConsulta, setTicketConsulta] = useState('');
+  const [resultadoTicket, setResultadoTicket] = useState<any>(null);
+  const [consultandoTicket, setConsultandoTicket] = useState(false);
 
   const [formMsg, setFormMsg] = useState({
     usuario_telegram: '@ciudadano_sandiego',
@@ -151,6 +157,32 @@ export default function BotTelegramMunicipalPage() {
       setResultadoCuenta(res?.estadoCuenta || null);
     } catch {}
     setConsultandoCuenta(false);
+  };
+
+  const handleConsultarTicketBot = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setConsultandoTicket(true);
+    try {
+      const res = await fetch(`/api/telegram-municipal?action=consultarTicket&ticket=${encodeURIComponent(ticketConsulta)}`).then(r => r.json());
+      setResultadoTicket(res || null);
+    } catch {}
+    setConsultandoTicket(false);
+  };
+
+  const handleCambiarEstatusTicket = async (id: string, nuevoEstatus: string) => {
+    const res = await fetch('/api/telegram-municipal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'actualizarEstatusTicket',
+        id,
+        estatus: nuevoEstatus,
+        respuesta_oficial: `Estatus actualizado a "${nuevoEstatus}" por la Dirección receptora.`
+      })
+    }).then(r => r.json());
+    if (Array.isArray(res?.tickets)) {
+      setTickets(res.tickets);
+    }
   };
 
   const handleCrearDenunciaTipificada = async (e: React.FormEvent) => {
@@ -197,7 +229,7 @@ export default function BotTelegramMunicipalPage() {
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-black bg-lime-400 text-slate-950 flex items-center gap-1.5">
                 <Radio className="w-3.5 h-3.5 animate-pulse" />
-                BOT ACTIVO EN VIVO: @Bsistemaprueba_bot
+                BOT CHEITO ACTIVO EN VIVO: @Bsistemaprueba_bot
               </span>
               <a
                 href="https://t.me/Bsistemaprueba_bot"
@@ -205,14 +237,14 @@ export default function BotTelegramMunicipalPage() {
                 rel="noreferrer"
                 className="text-xs font-bold text-sky-300 underline hover:text-white"
               >
-                Abrir en Telegram →
+                Hablar con Cheito en Telegram →
               </a>
             </div>
             <h1 className="text-2xl font-black mt-2">
-              Estructura del Bot: Consulta de Estado de Cuenta / Saldo a Favor, Pagos y Central de Denuncias por Tipo
+              Asistente Virtual &ldquo;Cheito&rdquo;: Identificación por Cédula/RIF, Saludo por Nombre en BD, Estado de Cuenta y Denuncias por Tipo
             </h1>
             <p className="text-sky-200 text-xs mt-1">
-              El bot guía paso a paso al ciudadano: <b>1) Consultar Estado de Cuenta, Deuda y Saldo a Favor</b>, <b>2) Cómo Pagar o Reportar Transferencia</b>, y <b>3) Elegir el Tipo de Denuncia</b> para enviarla directamente al módulo donde se visualiza y atiende.
+              Cuando un vecino le escribe a <b>Cheito (@Bsistemaprueba_bot)</b>, Cheito primero le solicita su <b>Cédula o RIF</b>, lo busca en la base de datos de Supabase, <b>lo saluda por su nombre registrado</b> y después le explica cómo consultar su Estado de Cuenta/Saldo a Favor, Cómo Pagar y cómo registrar Denuncias según su Tipo.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -221,14 +253,24 @@ export default function BotTelegramMunicipalPage() {
               className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
             >
               <CreditCard className="w-4 h-4" />
-              Probar Consulta Estado de Cuenta / Saldo a Favor
+              1. Probar Cédula/RIF y Estado de Cuenta
+            </button>
+            <button
+              onClick={() => {
+                if (tickets[0]?.id && !ticketConsulta) setTicketConsulta(tickets[0].id);
+                setShowSimuladorTicket(true);
+              }}
+              className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
+            >
+              <Search className="w-4 h-4" />
+              2. Consultar N° de Ticket de Denuncia
             </button>
             <button
               onClick={() => setShowSimuladorDenuncia(true)}
               className="px-4 py-2.5 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
             >
               <Plus className="w-4 h-4" />
-              Registrar Denuncia por Tipo
+              3. Registrar Denuncia por Tipo
             </button>
             <button
               onClick={cargarTickets}
@@ -354,7 +396,17 @@ export default function BotTelegramMunicipalPage() {
                   <span><b>Fecha:</b> {t.fecha_hora}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <select
+                  value={t.estatus || 'En Revisión Operativa por Dirección'}
+                  onChange={(e) => handleCambiarEstatusTicket(t.id, e.target.value)}
+                  className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 bg-white"
+                >
+                  <option value="Enrutado por Cheito en Tiempo Real">🟢 Enrutado en Tiempo Real</option>
+                  <option value="En Revisión Operativa por Dirección">🟡 En Revisión por Dirección</option>
+                  <option value="Cuadrilla / Patrulla en el Sitio">🔵 Cuadrilla / Patrulla en el Sitio</option>
+                  <option value="Atendido / Resuelto">✅ Atendido / Resuelto</option>
+                </select>
                 <Link
                   href={t.modulo_ruta || '/admin/administracion'}
                   className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold flex items-center gap-1.5"
@@ -406,6 +458,73 @@ export default function BotTelegramMunicipalPage() {
                       <p className="text-emerald-400 font-bold">🟢 Saldo a Favor Disponible: Bs. {Number(resultadoCuenta.saldoFavorBs).toLocaleString('es-VE', { minimumFractionDigits: 2 })}</p>
                       <p className="text-sky-300 font-bold border-t border-slate-700 pt-1">
                         💳 NETO A PAGAR: Bs. {Number(resultadoCuenta.netoPagarBs).toLocaleString('es-VE', { minimumFractionDigits: 2 })}
+                      </p>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL 1B: PROBAR CONSULTA DE ESTATUS POR NÚMERO DE TICKET DE DENUNCIA EN CHEITO */}
+      {showSimuladorTicket && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
+            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="font-bold text-slate-800 text-lg">🎫 Consultar Estatus por N° de Ticket en Cheito</h3>
+              <button onClick={() => setShowSimuladorTicket(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="p-5 space-y-4 text-sm">
+              <p className="text-xs text-slate-500">
+                Cuando el ciudadano toca <b>&ldquo;🎫 4. Consultar Estatus de Ticket de Denuncia&rdquo;</b> en <b>Cheito (@Bsistemaprueba_bot)</b>, el bot le solicita su número de ticket y le muestra en tiempo real cómo va su denuncia:
+              </p>
+              <form onSubmit={handleConsultarTicketBot} className="flex gap-2">
+                <input
+                  required
+                  type="text"
+                  value={ticketConsulta}
+                  onChange={e => setTicketConsulta(e.target.value)}
+                  placeholder="Ej. TG-201"
+                  className="flex-1 border border-slate-300 rounded-xl px-3 py-2 font-bold"
+                />
+                <button type="submit" className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl">
+                  {consultandoTicket ? 'Buscando...' : 'Consultar Ticket'}
+                </button>
+              </form>
+
+              {tickets.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 items-center text-xs">
+                  <span className="text-slate-500 font-semibold">Tickets disponibles:</span>
+                  {tickets.slice(0, 5).map(t => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setTicketConsulta(t.id)}
+                      className="px-2 py-0.5 bg-slate-100 hover:bg-indigo-100 text-slate-800 rounded font-mono font-bold"
+                    >
+                      {t.id}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {resultadoTicket && (
+                <div className="bg-slate-900 text-white p-4 rounded-xl text-xs space-y-2 font-mono">
+                  {!resultadoTicket.encontrado || !resultadoTicket.ticket ? (
+                    <p className="text-amber-300">⚠️ Cheito: No se encontró ninguna denuncia con ese número de ticket.</p>
+                  ) : (
+                    <>
+                      <p className="text-lime-400 font-bold">🎫 ESTATUS DE TU DENUNCIA — CONSULTA CON CHEITO</p>
+                      <p>🔢 Número de Ticket: <b>{resultadoTicket.ticket.id}</b></p>
+                      <p className="text-emerald-400 font-bold">📊 Estatus Actual: {(resultadoTicket.ticket.estatus || 'Enrutado por Cheito').toUpperCase()}</p>
+                      <p>📂 Tipo: {resultadoTicket.ticket.tipo_mensaje}</p>
+                      <p>🏢 Dirección Responsable: {resultadoTicket.ticket.direccion_asignada}</p>
+                      <p>🚨 Prioridad: {resultadoTicket.ticket.prioridad}</p>
+                      <p>📝 Detalle: &ldquo;{resultadoTicket.ticket.mensaje}&rdquo;</p>
+                      <p className="text-sky-300 border-t border-slate-700 pt-1">
+                        🏛️ Avance: {resultadoTicket.ticket.respuesta_oficial || `Asignado a la mesa operativa de ${resultadoTicket.ticket.direccion_asignada}.`}
                       </p>
                     </>
                   )}

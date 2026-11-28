@@ -82,6 +82,49 @@ export default async function AdminHome() {
       </div>
 
       <div className="grid grid-cols-1 gap-6">
+        {/* Acceso Directo a Login Master Alcalde / Gobierno Municipal y Bot Cheito */}
+        <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-emerald-950 rounded-2xl shadow-xl border border-indigo-500/30 p-6 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-lime-400 text-slate-950 uppercase">
+                Nuevo Sistema Integral Municipal Activo
+              </span>
+              <h2 className="text-xl font-black mt-2">
+                Login Master ALCALDE, Director General, Direcciones y Bot &ldquo;Cheito&rdquo;
+              </h2>
+              <p className="text-slate-300 text-xs mt-1 max-w-2xl">
+                Accede al Mapa Master en tiempo real con filtros de colores por dirección, POA, Auditoría Interna, Sindicatura, Desarrollo Social, Bomberos, Policía Municipal y la Central del Bot <b>Cheito (@Bsistemaprueba_bot)</b>.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href="/admin/administracion"
+                className="px-4 py-2.5 bg-lime-400 hover:bg-lime-300 text-slate-950 font-black text-xs rounded-xl shadow-md transition-all"
+              >
+                👑 Abrir Login Master Alcalde / Alcaldía →
+              </a>
+              <a
+                href="/admin/administracion/bot-telegram"
+                className="px-4 py-2.5 bg-sky-500 hover:bg-sky-400 text-white font-black text-xs rounded-xl shadow-md transition-all"
+              >
+                🤖 Central Bot Cheito (@Bsistemaprueba_bot) →
+              </a>
+              <a
+                href="/admin/administracion/seguridad-ciudadana"
+                className="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all"
+              >
+                🚓🚒 Policía y Bomberos
+              </a>
+              <a
+                href="/admin/administracion/desarrollo-social"
+                className="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all"
+              >
+                🟣 Desarrollo Social
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Cobro Móvil Card */}
         <a href="/cobro-movil" className="block">
           <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-xl shadow-lg border border-emerald-500/30 p-6 flex items-center gap-5 hover:from-emerald-500 hover:to-emerald-600 transition-all cursor-pointer group">
