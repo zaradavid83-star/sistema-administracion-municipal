@@ -171,7 +171,7 @@ export default function DesarrolloSocialPromotoresPage() {
       if (Array.isArray(res?.tickets)) {
         setBuzonTelegram(res.tickets);
       }
-    } catch {}
+    } catch { }
     setSyncingBot(false);
   };
 
@@ -181,7 +181,7 @@ export default function DesarrolloSocialPromotoresPage() {
       try {
         const { data } = await supabase.from('sistema_config').select('valor').eq('id', 'municipal_encuestas_activas').maybeSingle();
         if (Array.isArray(data?.valor) && data.valor.length > 0) setEncuestas(data.valor);
-      } catch {}
+      } catch { }
     };
     cargarConfig();
   }, []);
@@ -194,7 +194,7 @@ export default function DesarrolloSocialPromotoresPage() {
         valor: nuevas,
         updated_at: new Date().toISOString()
       });
-    } catch {}
+    } catch { }
   };
 
   const enviarEncuestaAlBotTelegram = async (enc: any) => {
@@ -248,9 +248,8 @@ export default function DesarrolloSocialPromotoresPage() {
             <button
               key={t.id}
               onClick={() => setTab(t.id as TabSocial)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${
-                tab === t.id ? 'bg-lime-400 text-slate-950 shadow-md' : 'bg-white/10 text-white hover:bg-white/20'
-              }`}
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${tab === t.id ? 'bg-lime-400 text-slate-950 shadow-md' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
             >
               {t.label}
             </button>
@@ -365,7 +364,7 @@ export default function DesarrolloSocialPromotoresPage() {
                 facturas_pendientes: 0
               }))}
               focusedPoint={null}
-              onSelectPunto={() => {}}
+              onSelectPunto={() => { }}
             />
           </div>
 
@@ -373,9 +372,8 @@ export default function DesarrolloSocialPromotoresPage() {
             {comerciosInformales.map(c => (
               <div key={c.id} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                    c.condicion === 'Permisado y Censado' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
-                  }`}>
+                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${c.condicion === 'Permisado y Censado' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                    }`}>
                     {c.condicion}
                   </span>
                   <h4 className="font-bold text-slate-900 text-sm mt-1">{c.comerciante} ({c.cedula}) — {c.rubro}</h4>
@@ -459,7 +457,7 @@ export default function DesarrolloSocialPromotoresPage() {
                 facturas_pendientes: 0
               })))}
               focusedPoint={null}
-              onSelectPunto={() => {}}
+              onSelectPunto={() => { }}
             />
           </div>
         </div>
@@ -615,9 +613,8 @@ export default function DesarrolloSocialPromotoresPage() {
                   <h4 className="font-bold text-slate-900 text-sm mt-1">{r.concepto}</h4>
                   <p className="text-xs text-slate-500">Monto Estimado: <b>€ {r.monto_eur.toLocaleString('es-VE')}</b> · Enviado a: {r.destino}</p>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-xs font-bold w-max ${
-                  r.respuesta_admin.includes('APROBADO') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                }`}>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold w-max ${r.respuesta_admin.includes('APROBADO') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  }`}>
                   {r.respuesta_admin}
                 </span>
               </div>

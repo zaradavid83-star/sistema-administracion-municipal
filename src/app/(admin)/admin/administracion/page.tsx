@@ -348,7 +348,7 @@ export default function DespachoAlcaldeMasterPage() {
             <AseoMapaContribuyentes
               puntos={puntosFiltrados}
               focusedPoint={puntosFiltrados[0] || null}
-              onSelectPunto={() => {}}
+              onSelectPunto={() => { }}
             />
           </div>
 

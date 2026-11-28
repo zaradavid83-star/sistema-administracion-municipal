@@ -1,82 +1,163 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { DataTable } from '@/components/DataTable';
-import { AlertTriangle, Eye, CheckCircle, XCircle } from 'lucide-react';
+import { AlertTriangle, Eye, CheckCircle, XCircle, Bot, RefreshCw } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+
+const DENUNCIAS_BASE = [
+  { id: 'DEN-001', fecha: '28/11/2026', usuario: 'Maria Perez', tipo: 'Acumulación de basura', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Casco Central', detalle: 'Solicitud de recolección en calle principal.', estado: 'Abierto' },
+  { id: 'DEN-002', fecha: '27/11/2026', usuario: 'Juan Gomez', tipo: 'Camión no pasó', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Urb. El Morro', detalle: 'Ruta matutina pendiente de paso.', estado: 'Cerrado' },
+  { id: 'DEN-003', fecha: '26/11/2026', usuario: 'Condominio El Sol', tipo: 'Bote ilegal de escombros', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Av. Principal', detalle: 'Bote de desechos vegetales en terreno adyacente.', estado: 'En Revisión' }
+];
 
 export default function DenunciasPage() {
-  const [denuncias] = useState([
-    { id: 'DEN-001', fecha: '18/08/2026', usuario: 'Maria Perez', tipo: 'Acumulación de basura', sector: 'Casco Central', estado: 'Abierto' },
-    { id: 'DEN-002', fecha: '17/08/2026', usuario: 'Juan Gomez', tipo: 'Camión no pasó', sector: 'Las Salinas', estado: 'Cerrado' },
-    { id: 'DEN-003', fecha: '16/08/2026', usuario: 'Condominio El Sol', tipo: 'Bote ilegal', sector: 'Av. Principal', estado: 'En Revisión' }
-  ]);
-
+  const [denuncias, setDenuncias] = useState<any[]>(DENUNCIAS_BASE);
   const [selectedDenuncia, setSelectedDenuncia] = useState<any>(null);
+  const [filtroDireccion, setFiltroDireccion] = useState<string>('TODAS');
+  const [loading, setLoading] = useState(false);
+
+  const cargarDenuncias = async () => {
+    setLoading(true);
+    try {
+      const { data } = await supabase
+        .from('sistema_config')
+        .select('valor')
+        .eq('id', 'municipal_bot_telegram_tickets')
+        .maybeSingle();
+
+      if (Array.isArray(data?.valor)) {
+        const desdeBot = data.valor.map((t: any) => ({
+          id: t.id,
+          fecha: t.fecha_hora || 'Hoy',
+          usuario: t.usuario_telegram || 'Ciudadano Telegram',
+          tipo: t.tipo_mensaje || 'Denuncia Ciudadana',
+          direccion: t.direccion_asignada || 'I.A.M.A. (Ambiente y Aseo Urbano)',
+          sector: `${t.sector || 'San Diego'} (${t.lat}, ${t.lng})`,
+          detalle: t.mensaje,
+          estado: t.estatus === 'Atendido / Cerrado' ? 'Cerrado' : 'Abierto'
+        }));
+        setDenuncias([...desdeBot, ...DENUNCIAS_BASE]);
+      }
+    } catch {}
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    cargarDenuncias();
+  }, []);
+
+  const filtradas = filtroDireccion === 'TODAS'
+    ? denuncias
+    : denuncias.filter(d => (d.direccion || '').toLowerCase().includes(filtroDireccion.toLowerCase()));
 
   const columns = [
     { key: 'id', header: 'Ticket' },
-    { key: 'fecha', header: 'Fecha' },
+    { key: 'fecha', header: 'Fecha / Hora' },
     { key: 'usuario', header: 'Reportado por' },
-    { key: 'tipo', header: 'Motivo / Tipo' },
-    { key: 'sector', header: 'Sector' },
-    { key: 'estado', header: 'Estado', render: (row: any) => (
-      <span className={`px-2 py-1 rounded text-xs font-semibold ${
-        row.estado === 'Abierto' ? 'bg-red-100 text-red-700' : 
-        row.estado === 'En Revisión' ? 'bg-yellow-100 text-yellow-700' : 
-        'bg-emerald-100 text-emerald-700'
-      }`}>{row.estado}</span>
-    ) },
-    { key: 'acciones', header: 'Atención', render: (row: any) => (
-      <div className="flex gap-2">
-        <button 
-          onClick={() => setSelectedDenuncia(row)}
-          className="bg-blue-50 text-blue-600 hover:bg-blue-100 p-1.5 rounded transition-colors" 
-          title="Ver Detalles / Responder"
-        >
-          <Eye className="w-4 h-4" />
-        </button>
-        {row.estado !== 'Cerrado' && (
-          <button className="bg-emerald-50 text-emerald-600 hover:bg-emerald-100 p-1.5 rounded transition-colors" title="Marcar como Resuelto">
-            <CheckCircle className="w-4 h-4" />
+    { key: 'tipo', header: 'Tipo de Denuncia' },
+    { key: 'direccion', header: 'Dirección Asignada' },
+    { key: 'sector', header: 'Sector / GPS' },
+    {
+      key: 'estado',
+      header: 'Estado',
+      render: (row: any) => (
+        <span className={`px-2 py-1 rounded text-xs font-semibold ${
+          row.estado === 'Abierto' ? 'bg-red-100 text-red-700' :
+          row.estado === 'En Revisión' ? 'bg-yellow-100 text-yellow-700' :
+          'bg-emerald-100 text-emerald-700'
+        }`}>{row.estado}</span>
+      )
+    },
+    {
+      key: 'acciones',
+      header: 'Atención',
+      render: (row: any) => (
+        <div className="flex gap-2">
+          <button
+            onClick={() => setSelectedDenuncia(row)}
+            className="bg-blue-50 text-blue-600 hover:bg-blue-100 p-1.5 rounded transition-colors"
+            title="Ver Detalles"
+          >
+            <Eye className="w-4 h-4" />
           </button>
-        )}
-      </div>
-    ) }
+          {row.estado !== 'Cerrado' && (
+            <button
+              onClick={() => setDenuncias(denuncias.map(d => d.id === row.id ? { ...d, estado: 'Cerrado' } : d))}
+              className="bg-emerald-50 text-emerald-600 hover:bg-emerald-100 p-1.5 rounded transition-colors"
+              title="Marcar como Resuelto"
+            >
+              <CheckCircle className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      )
+    }
   ];
 
   return (
     <div className="space-y-6 max-w-[1600px] mx-auto p-6 relative">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 text-slate-700" />
+            <h1 className="text-lg font-bold text-slate-800 uppercase tracking-wide">
+              Central de Denuncias Ciudadanas (Portal Web + Bot @Bsistemaprueba_bot)
+            </h1>
+          </div>
+          <p className="text-xs text-slate-500 mt-1">
+            Visualización de todas las denuncias clasificadas según su Tipo y Dirección Municipal asignada.
+          </p>
+        </div>
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-slate-700" />
-          <h1 className="text-lg font-semibold text-slate-800 uppercase tracking-wide">
-            Gestión de Denuncias Ciudadanas
-          </h1>
+          <select
+            value={filtroDireccion}
+            onChange={e => setFiltroDireccion(e.target.value)}
+            className="border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold bg-white"
+          >
+            <option value="TODAS">Todos los Tipos y Direcciones ({denuncias.length})</option>
+            <option value="I.A.M.A.">♻️ Aseo Urbano / I.A.M.A.</option>
+            <option value="Policía">🚓 Policía Municipal / ICAP</option>
+            <option value="Bomberos">🚒 Cuerpo de Bomberos SD</option>
+            <option value="VIALSANDI">🛣️ Vialidad y Servicios</option>
+            <option value="IAMFUCOSANDI">🌳 Ornato y Poda</option>
+            <option value="Desarrollo Social">🟣 Desarrollo Social</option>
+            <option value="Control Urbano">🏗️ Control Urbano</option>
+          </select>
+          <button
+            onClick={cargarDenuncias}
+            className="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Sincronizar Bot
+          </button>
         </div>
       </div>
-      <DataTable data={denuncias} columns={columns} itemsPerPage={10} />
+
+      <DataTable data={filtradas} columns={columns} itemsPerPage={10} />
 
       {selectedDenuncia && (
         <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-lg p-6">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg p-6">
             <div className="flex justify-between items-center mb-4 border-b pb-2">
-              <h3 className="font-bold text-slate-800">Detalle de Denuncia - {selectedDenuncia.id}</h3>
+              <h3 className="font-bold text-slate-800">Detalle de Denuncia — {selectedDenuncia.id}</h3>
               <button onClick={() => setSelectedDenuncia(null)} className="text-slate-400 hover:text-slate-600">
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
-            <div className="space-y-3 text-sm">
-              <p><strong>Fecha:</strong> {selectedDenuncia.fecha}</p>
+            <div className="space-y-2.5 text-sm">
+              <p><strong>Fecha y Hora:</strong> {selectedDenuncia.fecha}</p>
               <p><strong>Reportado por:</strong> {selectedDenuncia.usuario}</p>
-              <p><strong>Tipo:</strong> {selectedDenuncia.tipo}</p>
-              <p><strong>Sector:</strong> {selectedDenuncia.sector}</p>
+              <p><strong>Tipo de Denuncia:</strong> {selectedDenuncia.tipo}</p>
+              <p><strong>Dirección Asignada:</strong> {selectedDenuncia.direccion}</p>
+              <p><strong>Sector / Coordenada:</strong> {selectedDenuncia.sector}</p>
               <p><strong>Estado:</strong> {selectedDenuncia.estado}</p>
-              <div className="mt-4 p-3 bg-slate-50 rounded border border-slate-200">
-                <p className="font-semibold mb-1">Descripción:</p>
-                <p className="text-slate-600 italic">No se adjuntaron detalles adicionales para esta denuncia de prueba.</p>
+              <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <p className="font-semibold mb-1">Descripción enviada por el ciudadano:</p>
+                <p className="text-slate-700">{selectedDenuncia.detalle}</p>
               </div>
             </div>
             <div className="mt-6 flex justify-end">
-              <button onClick={() => setSelectedDenuncia(null)} className="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded text-sm font-medium">
+              <button onClick={() => setSelectedDenuncia(null)} className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">
                 Cerrar
               </button>
             </div>

@@ -1,9 +1,11 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {
   Bot, Send, MapPin, Shield, Flame, Truck, TreePine, HeartPulse, CheckCircle2,
-  AlertTriangle, Radio, Plus, X
+  AlertTriangle, Radio, Plus, X, CreditCard, FileText, ExternalLink, RefreshCw,
+  Search
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -11,243 +13,304 @@ const AseoMapaContribuyentes = dynamic(() => import('@/components/AseoMapaContri
   ssr: false,
   loading: () => (
     <div className="h-[340px] flex items-center justify-center bg-slate-900 text-sky-400 text-sm rounded-xl">
-      Cargando Mapa de Enrutamiento en Tiempo Real del Bot de Telegram...
+      Cargando Mapa de Denuncias por Tipo y Dirección del Bot @Bsistemaprueba_bot...
     </div>
   )
 });
 
-interface TicketTelegram {
-  id: string;
-  usuario_telegram: string;
-  tipo_mensaje: 'Emergencia / Denuncia Crítica' | 'Problema de Servicios / Vialidad' | 'Solicitud de Cita / Trámite' | 'Agradecimiento / Felicitación';
-  direccion_asignada: 'Policía Municipal (PM)' | 'Cuerpo de Bomberos SD' | 'VIALSANDI (Vialidad)' | 'IAMFUCOSANDI (Ornato/Poda)' | 'FUSALUD (Citas Médicas)' | 'I.A.M.A. (Ambiente/Aseo)' | 'Desarrollo Social';
-  prioridad: 'CRÍTICA (Acción Inmediata)' | 'ALTA' | 'NORMAL';
-  mensaje: string;
-  sector: string;
-  lat: number;
-  lng: number;
-  fecha_hora: string;
-  estatus: 'Enrutado en Tiempo Real' | 'Unidad en Sitio' | 'Atendido / Cerrado';
-}
-
-const TICKETS_INICIALES: TicketTelegram[] = [
+const CATALOGO_TIPOS_DENUNCIA = [
   {
-    id: 'TG-901',
-    usuario_telegram: '@vecino_sandiego_norte',
-    tipo_mensaje: 'Emergencia / Denuncia Crítica',
-    direccion_asignada: 'Cuerpo de Bomberos SD',
-    prioridad: 'CRÍTICA (Acción Inmediata)',
-    mensaje: 'Conato de incendio de vegetación cerca de zona residencial El Morro I. Se envía ubicación GPS en vivo.',
-    sector: 'Urb. El Morro I',
-    lat: 10.2768,
-    lng: -67.9504,
-    fecha_hora: '2026-11-28 12:48',
-    estatus: 'Unidad en Sitio'
-  },
-  {
-    id: 'TG-902',
-    usuario_telegram: '@carlos_vial',
-    tipo_mensaje: 'Emergencia / Denuncia Crítica',
+    codigo: 'DEN_POLICIA_ORDEN',
+    titulo: '🚓 Policía Municipal: Seguridad, Orden Público o Tránsito',
     direccion_asignada: 'Policía Municipal (PM)',
-    prioridad: 'ALTA',
-    mensaje: 'Vehículo obstaculizando vía y alteración del orden en semáforo de la Av. Intercomunal.',
-    sector: 'Av. Intercomunal Don Julio Centeno',
-    lat: 10.2615,
-    lng: -67.9552,
-    fecha_hora: '2026-11-28 12:55',
-    estatus: 'Unidad en Sitio'
+    modulo_ruta: '/admin/administracion/seguridad-ciudadana',
+    modulo_nombre: 'Módulo Policía Municipal → Buzón Bot Telegram',
+    color_hex: '#2563eb',
+    badge: 'bg-blue-600 text-white',
+    prioridad: 'CRÍTICA (Acción Inmediata)'
   },
   {
-    id: 'TG-903',
-    usuario_telegram: '@condominio_esmeralda',
-    tipo_mensaje: 'Problema de Servicios / Vialidad',
-    direccion_asignada: 'VIALSANDI (Vialidad)',
-    prioridad: 'ALTA',
-    mensaje: 'Hundimiento en capa asfáltica y solicitud de demarcación peatonal frente al colegio.',
-    sector: 'La Esmeralda, Av. Principal',
-    lat: 10.2385,
-    lng: -67.9612,
-    fecha_hora: '2026-11-28 11:30',
-    estatus: 'Enrutado en Tiempo Real'
+    codigo: 'DEN_POLICIA_FUNCIONARIO',
+    titulo: '👮 Policía Municipal: Denuncia contra Funcionario Policial (ICAP)',
+    direccion_asignada: 'Policía Municipal (PM) - Inspectoría ICAP',
+    modulo_ruta: '/admin/administracion/seguridad-ciudadana',
+    modulo_nombre: 'Módulo Policía Municipal → Denuncias a Funcionarios',
+    color_hex: '#1d4ed8',
+    badge: 'bg-indigo-700 text-white',
+    prioridad: 'ALTA'
   },
   {
-    id: 'TG-904',
-    usuario_telegram: '@maria_monteserino',
-    tipo_mensaje: 'Problema de Servicios / Vialidad',
+    codigo: 'DEN_BOMBEROS',
+    titulo: '🚒 Cuerpo de Bomberos: Incendio, Emergencia, Riesgo o Fumigación',
+    direccion_asignada: 'Cuerpo de Bomberos SD',
+    modulo_ruta: '/admin/administracion/seguridad-ciudadana',
+    modulo_nombre: 'Módulo Bomberos SD → Buzón Bot Telegram',
+    color_hex: '#ef4444',
+    badge: 'bg-red-600 text-white',
+    prioridad: 'CRÍTICA (Acción Inmediata)'
+  },
+  {
+    codigo: 'DEN_ASEO_AMBIENTE',
+    titulo: '♻️ Aseo Urbano / I.A.M.A.: Acumulación de Basura, Ruta o Quema Ilegal',
+    direccion_asignada: 'I.A.M.A. (Ambiente y Aseo Urbano)',
+    modulo_ruta: '/admin/denuncias',
+    modulo_nombre: 'Aseo Urbano → Denuncias Ciudadanas (/admin/denuncias)',
+    color_hex: '#10b981',
+    badge: 'bg-emerald-600 text-white',
+    prioridad: 'ALTA'
+  },
+  {
+    codigo: 'DEN_VIALIDAD_OBRAS',
+    titulo: '🛣️ Vialidad y Servicios: Bote de Agua, Baches, Semáforos o Alumbrado',
+    direccion_asignada: 'VIALSANDI / Obras y Servicios Públicos',
+    modulo_ruta: '/admin/administracion/institutos',
+    modulo_nombre: 'Módulo Institutos (VIALSANDI) y Obras Públicas',
+    color_hex: '#f97316',
+    badge: 'bg-orange-600 text-white',
+    prioridad: 'ALTA'
+  },
+  {
+    codigo: 'DEN_ORNATO_PODA',
+    titulo: '🌳 Conservación Urbana (IAMFUCOSANDI): Tala, Poda o Áreas Verdes',
     direccion_asignada: 'IAMFUCOSANDI (Ornato/Poda)',
-    prioridad: 'NORMAL',
-    mensaje: 'Solicitud de poda preventiva de árbol cuyas ramas tocan el alumbrado del parque.',
-    sector: 'Parque Monteserino',
-    lat: 10.2495,
-    lng: -67.9535,
-    fecha_hora: '2026-11-28 10:20',
-    estatus: 'Enrutado en Tiempo Real'
+    modulo_ruta: '/admin/administracion/institutos',
+    modulo_nombre: 'Módulo Institutos (IAMFUCOSANDI - Ornato)',
+    color_hex: '#22c55e',
+    badge: 'bg-lime-600 text-white',
+    prioridad: 'NORMAL'
   },
   {
-    id: 'TG-905',
-    usuario_telegram: '@elena_vecina',
-    tipo_mensaje: 'Agradecimiento / Felicitación',
-    direccion_asignada: 'FUSALUD (Citas Médicas)',
-    prioridad: 'NORMAL',
-    mensaje: 'Agradecimiento al equipo médico de FUSALUD y a IAMFUCOSANDI por la jornada de salud y limpieza de nuestra plaza.',
-    sector: 'Pueblo de San Diego',
-    lat: 10.2602,
-    lng: -67.9532,
-    fecha_hora: '2026-11-28 09:15',
-    estatus: 'Atendido / Cerrado'
+    codigo: 'DEN_SOCIAL_INFORMAL',
+    titulo: '🟣 Desarrollo Social: Problemática Comunitaria, Ayuda o Comercio Informal',
+    direccion_asignada: 'Desarrollo Social',
+    modulo_ruta: '/admin/administracion/desarrollo-social',
+    modulo_nombre: 'Módulo Desarrollo Social → Buzón Solicitudes Bot',
+    color_hex: '#9333ea',
+    badge: 'bg-purple-600 text-white',
+    prioridad: 'ALTA'
+  },
+  {
+    codigo: 'DEN_CONTROL_URBANO',
+    titulo: '🏗️ Control Urbano / Auditoría: Construcción Ilegal o Irregularidad',
+    direccion_asignada: 'Control Urbano / Auditoría Interna',
+    modulo_ruta: '/admin/administracion/obras-servicios',
+    modulo_nombre: 'Módulo Control Urbano y Auditoría Interna',
+    color_hex: '#eab308',
+    badge: 'bg-amber-500 text-slate-950',
+    prioridad: 'ALTA'
   }
 ];
 
-function clasificarAutomaticamenteMensaje(texto: string): {
-  direccion_asignada: TicketTelegram['direccion_asignada'];
-  prioridad: TicketTelegram['prioridad'];
-  tipo_mensaje: TicketTelegram['tipo_mensaje'];
-} {
-  const t = texto.toLowerCase();
-  if (t.includes('incendio') || t.includes('fuego') || t.includes('humo') || t.includes('ambulancia') || t.includes('herido') || t.includes('bombero')) {
-    return { direccion_asignada: 'Cuerpo de Bomberos SD', prioridad: 'CRÍTICA (Acción Inmediata)', tipo_mensaje: 'Emergencia / Denuncia Crítica' };
-  }
-  if (t.includes('policia') || t.includes('policía') || t.includes('robo') || t.includes('choque') || t.includes('patrulla') || t.includes('orden')) {
-    return { direccion_asignada: 'Policía Municipal (PM)', prioridad: 'CRÍTICA (Acción Inmediata)', tipo_mensaje: 'Emergencia / Denuncia Crítica' };
-  }
-  if (t.includes('hueco') || t.includes('bache') || t.includes('asfalto') || t.includes('semaforo') || t.includes('semáforo') || t.includes('calle')) {
-    return { direccion_asignada: 'VIALSANDI (Vialidad)', prioridad: 'ALTA', tipo_mensaje: 'Problema de Servicios / Vialidad' };
-  }
-  if (t.includes('poda') || t.includes('tala') || t.includes('arbol') || t.includes('árbol') || t.includes('parque') || t.includes('maleza')) {
-    return { direccion_asignada: 'IAMFUCOSANDI (Ornato/Poda)', prioridad: 'NORMAL', tipo_mensaje: 'Problema de Servicios / Vialidad' };
-  }
-  if (t.includes('cita') || t.includes('medico') || t.includes('médico') || t.includes('consulta') || t.includes('salud') || t.includes('laboratorio')) {
-    return { direccion_asignada: 'FUSALUD (Citas Médicas)', prioridad: 'NORMAL', tipo_mensaje: 'Solicitud de Cita / Trámite' };
-  }
-  if (t.includes('gracias') || t.includes('agradecimiento') || t.includes('felicita') || t.includes('excelente')) {
-    return { direccion_asignada: 'Desarrollo Social', prioridad: 'NORMAL', tipo_mensaje: 'Agradecimiento / Felicitación' };
-  }
-  return { direccion_asignada: 'Desarrollo Social', prioridad: 'NORMAL', tipo_mensaje: 'Problema de Servicios / Vialidad' };
-}
-
 export default function BotTelegramMunicipalPage() {
-  const [tickets, setTickets] = useState<TicketTelegram[]>(TICKETS_INICIALES);
-  const [showSimulador, setShowSimulador] = useState(false);
-  const [filtroDir, setFiltroDir] = useState<string>('TODAS');
+  const [tickets, setTickets] = useState<any[]>([]);
+  const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
+  const [showSimuladorDenuncia, setShowSimuladorDenuncia] = useState(false);
+  const [showSimuladorCuenta, setShowSimuladorCuenta] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+
+  // Estado para probar consulta de Estado de Cuenta / Saldo a Favor del Bot
+  const [docConsulta, setDocConsulta] = useState('V-12345678');
+  const [resultadoCuenta, setResultadoCuenta] = useState<any>(null);
+  const [consultandoCuenta, setConsultandoCuenta] = useState(false);
 
   const [formMsg, setFormMsg] = useState({
     usuario_telegram: '@ciudadano_sandiego',
+    tipo_codigo: CATALOGO_TIPOS_DENUNCIA[0].codigo,
     mensaje: '',
     sector: 'Av. Intercomunal San Diego',
     lat: 10.2580,
     lng: -67.9550
   });
 
-  useEffect(() => {
-    const cargar = async () => {
-      try {
-        // Sincronizar en tiempo real con el bot @Bsistemaprueba_bot
-        const syncRes = await fetch('/api/telegram-municipal?action=sync').then(r => r.json()).catch(() => null);
-        if (Array.isArray(syncRes?.tickets) && syncRes.tickets.length > 0) {
-          setTickets(syncRes.tickets);
-          return;
-        }
-        const { data } = await supabase
-          .from('sistema_config')
-          .select('valor')
-          .eq('id', 'municipal_bot_telegram_tickets')
-          .maybeSingle();
-        if (Array.isArray(data?.valor) && data.valor.length > 0) {
-          setTickets(data.valor);
-        }
-      } catch {}
-    };
-    cargar();
-  }, []);
-
-  const guardar = async (nuevos: TicketTelegram[]) => {
-    setTickets(nuevos);
+  const cargarTickets = async () => {
+    setSyncing(true);
     try {
-      await supabase.from('sistema_config').upsert({
-        id: 'municipal_bot_telegram_tickets',
-        valor: nuevos,
-        updated_at: new Date().toISOString()
-      });
+      const { data } = await supabase
+        .from('sistema_config')
+        .select('valor')
+        .eq('id', 'municipal_bot_telegram_tickets')
+        .maybeSingle();
+      if (Array.isArray(data?.valor) && data.valor.length > 0) {
+        setTickets(data.valor);
+      }
     } catch {}
+    setSyncing(false);
   };
 
-  const handleSimularRecepcionBot = async (e: React.FormEvent) => {
+  useEffect(() => {
+    cargarTickets();
+    const interval = setInterval(cargarTickets, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleConsultarCuentaBot = async (e: React.FormEvent) => {
     e.preventDefault();
-    const clasificacion = clasificarAutomaticamenteMensaje(formMsg.mensaje);
-    const nuevo: TicketTelegram = {
-      id: `TG-${Date.now().toString().slice(-4)}`,
-      usuario_telegram: formMsg.usuario_telegram,
-      mensaje: formMsg.mensaje,
-      sector: formMsg.sector,
-      lat: formMsg.lat,
-      lng: formMsg.lng,
-      fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      estatus: 'Enrutado en Tiempo Real',
-      ...clasificacion
-    };
-    await guardar([nuevo, ...tickets]);
-    setShowSimulador(false);
+    setConsultandoCuenta(true);
+    try {
+      const res = await fetch(`/api/telegram-municipal?action=estadoCuenta&doc=${encodeURIComponent(docConsulta)}`).then(r => r.json());
+      setResultadoCuenta(res?.estadoCuenta || null);
+    } catch {}
+    setConsultandoCuenta(false);
+  };
+
+  const handleCrearDenunciaTipificada = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await fetch('/api/telegram-municipal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'crearDenunciaTipificada',
+        ...formMsg
+      })
+    }).then(r => r.json());
+    if (Array.isArray(res?.tickets)) {
+      setTickets(res.tickets);
+    }
+    setShowSimuladorDenuncia(false);
     setFormMsg({ ...formMsg, mensaje: '' });
   };
 
-  const filtrados = filtroDir === 'TODAS'
+  const filtrados = filtroTipo === 'TODOS'
     ? tickets
-    : tickets.filter(t => t.direccion_asignada === filtroDir);
+    : tickets.filter(t => t.tipo_codigo === filtroTipo || t.direccion_asignada?.includes(filtroTipo));
 
   const puntosMapa = filtrados.map(t => ({
     id: t.id,
     identidad: t.usuario_telegram,
-    contribuyente: `[${t.direccion_asignada}] ${t.mensaje.slice(0, 55)}...`,
+    contribuyente: `[${t.direccion_asignada}] ${t.mensaje}`,
     tipo: t.tipo_mensaje,
     clasificacion: t.prioridad,
     solvente: t.prioridad !== 'CRÍTICA (Acción Inmediata)',
-    lat: t.lat,
-    lng: t.lng,
+    color_hex: t.color_hex || '#2563eb',
+    lat: Number(t.lat) || 10.258,
+    lng: Number(t.lng) || -67.955,
     deuda_total: 0,
     facturas_pendientes: 0
   }));
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Bot className="w-7 h-7 text-sky-600" />
-            Central del Bot de Telegram Municipal — Enrutamiento Inteligente en Tiempo Real
-          </h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Recibe denuncias, emergencias, problemas viales, solicitudes de poda, citas médicas FUSALUD y agradecimientos, ubicándolos en tiempo real en la dirección correspondiente.
-          </p>
+      {/* CABECERA DEL BOT @Bsistemaprueba_bot */}
+      <div className="bg-gradient-to-r from-sky-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full text-xs font-black bg-lime-400 text-slate-950 flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
+                BOT ACTIVO EN VIVO: @Bsistemaprueba_bot
+              </span>
+              <a
+                href="https://t.me/Bsistemaprueba_bot"
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-bold text-sky-300 underline hover:text-white"
+              >
+                Abrir en Telegram →
+              </a>
+            </div>
+            <h1 className="text-2xl font-black mt-2">
+              Estructura del Bot: Consulta de Estado de Cuenta / Saldo a Favor, Pagos y Central de Denuncias por Tipo
+            </h1>
+            <p className="text-sky-200 text-xs mt-1">
+              El bot guía paso a paso al ciudadano: <b>1) Consultar Estado de Cuenta, Deuda y Saldo a Favor</b>, <b>2) Cómo Pagar o Reportar Transferencia</b>, y <b>3) Elegir el Tipo de Denuncia</b> para enviarla directamente al módulo donde se visualiza y atiende.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setShowSimuladorCuenta(true)}
+              className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
+            >
+              <CreditCard className="w-4 h-4" />
+              Probar Consulta Estado de Cuenta / Saldo a Favor
+            </button>
+            <button
+              onClick={() => setShowSimuladorDenuncia(true)}
+              className="px-4 py-2.5 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
+            >
+              <Plus className="w-4 h-4" />
+              Registrar Denuncia por Tipo
+            </button>
+            <button
+              onClick={cargarTickets}
+              className="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-xs flex items-center gap-1.5"
+            >
+              <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
+              Actualizar
+            </button>
+          </div>
         </div>
-        <button
-          onClick={() => setShowSimulador(true)}
-          className="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm"
-        >
-          <Send className="w-4 h-4" />
-          Simular Reporte Entrante desde Bot Telegram
-        </button>
       </div>
 
-      {/* MAPA DE REPORTES ENRUTADOS POR EL BOT */}
+      {/* ESTRUCTURA VISUAL DEL FLUJO DEL BOT Y DÓNDE SE VE CADA TIPO DE DENUNCIA EN EL SISTEMA */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <h2 className="text-base font-bold text-slate-800">
+            Estructura de Enrutamiento del Bot: ¿Qué hace cada opción y en qué módulo del sistema se ve cada Tipo de Denuncia?
+          </h2>
+          <p className="text-xs text-slate-500">
+            Haz clic en cualquier categoría para filtrar las denuncias recibidas o haz clic en <b>&ldquo;Ir al Módulo Receptor&rdquo;</b> para abrir la pantalla donde esa dirección las gestiona.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          {CATALOGO_TIPOS_DENUNCIA.map((cat) => {
+            const count = tickets.filter(t => t.tipo_codigo === cat.codigo || t.direccion_asignada === cat.direccion_asignada).length;
+            return (
+              <div
+                key={cat.codigo}
+                onClick={() => setFiltroTipo(filtroTipo === cat.codigo ? 'TODOS' : cat.codigo)}
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
+                  filtroTipo === cat.codigo ? 'ring-2 ring-indigo-500 bg-indigo-50/40 border-indigo-400' : 'border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="w-3.5 h-3.5 rounded-full border border-white shadow-xs" style={{ backgroundColor: cat.color_hex }} />
+                    <span className="text-xs font-black bg-slate-100 text-slate-800 px-2 py-0.5 rounded-full">
+                      {count} denuncia(s)
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-slate-900 text-xs">{cat.titulo}</h3>
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    <b>Se genera en:</b> {cat.modulo_nombre}
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-slate-400">{cat.prioridad}</span>
+                  <Link
+                    href={cat.modulo_ruta}
+                    onClick={e => e.stopPropagation()}
+                    className="text-[11px] font-bold text-indigo-600 hover:underline flex items-center gap-1"
+                  >
+                    Ir al Módulo <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* MAPA DE DENUNCIAS CON COLOR SEGÚN SU TIPO Y DIRECCIÓN */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
-            <Radio className="w-5 h-5 text-sky-600 animate-pulse" />
-            Mapa de Tickets Ciudadanos Geolocalizados vía Bot de Telegram
-          </h2>
-          <select
-            value={filtroDir}
-            onChange={e => setFiltroDir(e.target.value)}
-            className="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50"
-          >
-            <option value="TODAS">Todas las Direcciones Receptoras ({tickets.length})</option>
-            <option value="Policía Municipal (PM)">🚓 Policía Municipal (PM)</option>
-            <option value="Cuerpo de Bomberos SD">🚒 Cuerpo de Bomberos SD</option>
-            <option value="VIALSANDI (Vialidad)">🛣️ VIALSANDI (Vialidad)</option>
-            <option value="IAMFUCOSANDI (Ornato/Poda)">🌳 IAMFUCOSANDI (Ornato/Poda)</option>
-            <option value="FUSALUD (Citas Médicas)">🏥 FUSALUD (Citas Médicas)</option>
-            <option value="Desarrollo Social">🤝 Desarrollo Social / Agradecimientos</option>
-          </select>
+          <div>
+            <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-sky-600" />
+              Mapa en Tiempo Real de Denuncias Recibidas por @Bsistemaprueba_bot (Color según Dirección)
+            </h2>
+            <p className="text-xs text-slate-500">
+              🔵 Azul = Policía Municipal · 🔴 Rojo = Bomberos · 🟢 Verde = Aseo/Ornato · 🟠 Naranja = Vialidad/Obras · 🟣 Morado = Desarrollo Social · 🟡 Ámbar = Control Urbano.
+            </p>
+          </div>
+          {filtroTipo !== 'TODOS' && (
+            <button
+              onClick={() => setFiltroTipo('TODOS')}
+              className="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-bold"
+            >
+              Ver Todos los Tipos ({tickets.length})
+            </button>
+          )}
         </div>
 
         <div className="rounded-xl overflow-hidden border border-slate-200 h-[340px]">
@@ -259,70 +322,123 @@ export default function BotTelegramMunicipalPage() {
         </div>
       </div>
 
-      {/* BANDEJA DE TICKETS ENRUTADOS */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">
-        {filtrados.map((t) => (
-          <div key={t.id} className="p-5 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2.5 py-0.5 rounded border border-sky-200">
-                  {t.id} · {t.usuario_telegram}
-                </span>
-                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                  t.prioridad === 'CRÍTICA (Acción Inmediata)'
-                    ? 'bg-red-600 text-white'
-                    : t.prioridad === 'ALTA'
-                    ? 'bg-amber-100 text-amber-800'
-                    : 'bg-slate-100 text-slate-700'
-                }`}>
-                  {t.prioridad}
-                </span>
-                <span className="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
-                  Enrutado a: {t.direccion_asignada}
-                </span>
-                <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
-                  {t.tipo_mensaje}
-                </span>
+      {/* BANDEJA CENTRAL DE DENUNCIAS CON ENLACE DIRECTO AL MÓDULO DONDE SE GESTIONA CADA UNA */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
+            Bandeja General de Denuncias Recibidas por Tipo ({filtrados.length})
+          </h3>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {filtrados.map((t) => (
+            <div key={t.id} className="p-5 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1.5 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: t.color_hex || '#2563eb' }} />
+                  <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2.5 py-0.5 rounded border border-sky-200">
+                    {t.id} · {t.usuario_telegram}
+                  </span>
+                  <span className="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
+                    {t.tipo_mensaje}
+                  </span>
+                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                    (t.prioridad || '').includes('CRÍTICA') ? 'bg-red-600 text-white' : 'bg-amber-100 text-amber-800'
+                  }`}>
+                    {t.prioridad}
+                  </span>
+                </div>
+                <p className="text-sm font-bold text-slate-900">{t.mensaje}</p>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                  <span><b>Dirección Asignada:</b> {t.direccion_asignada}</span>
+                  <span><b>GPS:</b> {t.lat}, {t.lng}</span>
+                  <span><b>Fecha:</b> {t.fecha_hora}</span>
+                </div>
               </div>
-              <p className="text-sm font-bold text-slate-900">{t.mensaje}</p>
-              <p className="text-xs text-slate-500">
-                <b>Sector:</b> {t.sector} · <b>GPS:</b> {t.lat}, {t.lng} · <b>Hora:</b> {t.fecha_hora}
-              </p>
+              <div className="flex items-center gap-2 shrink-0">
+                <Link
+                  href={t.modulo_ruta || '/admin/administracion'}
+                  className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                >
+                  Ver en {t.direccion_asignada} <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
-            <div>
-              <select
-                value={t.estatus}
-                onChange={e => {
-                  const act = tickets.map(x => x.id === t.id ? { ...x, estatus: e.target.value as TicketTelegram['estatus'] } : x);
-                  guardar(act);
-                }}
-                className="text-xs font-bold border border-slate-200 rounded-lg px-3 py-1.5 bg-white"
-              >
-                <option value="Enrutado en Tiempo Real">Enrutado en Tiempo Real</option>
-                <option value="Unidad en Sitio">Unidad en Sitio</option>
-                <option value="Atendido / Cerrado">Atendido / Cerrado</option>
-              </select>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
-      {/* MODAL SIMULADOR DE MENSAJE ENTRANTE DEL BOT */}
-      {showSimulador && (
+      {/* MODAL 1: PROBAR CONSULTA DE ESTADO DE CUENTA, DEUDA Y SALDO A FAVOR DEL BOT */}
+      {showSimuladorCuenta && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="font-bold text-slate-800 text-lg">Probar Enrutador Automático del Bot de Telegram</h3>
-              <button onClick={() => setShowSimulador(false)} className="text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
-              </button>
+              <h3 className="font-bold text-slate-800 text-lg">Consulta de Estado de Cuenta y Saldo a Favor en el Bot</h3>
+              <button onClick={() => setShowSimuladorCuenta(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
-            <form onSubmit={handleSimularRecepcionBot} className="p-5 space-y-4 text-sm">
+            <div className="p-5 space-y-4 text-sm">
               <p className="text-xs text-slate-500">
-                Escribe un mensaje tal como lo envía un ciudadano por Telegram (ej. &ldquo;Hay un incendio en...&rdquo;, &ldquo;Choque frente al semáforo...&rdquo;, &ldquo;Hueco en la avenida...&rdquo;, &ldquo;Solicito poda de árbol...&rdquo;, &ldquo;Quiero agendar cita médica...&rdquo; o &ldquo;Gracias por la jornada...&rdquo;) y el sistema detectará la importancia y lo ubicará en tiempo real en la dirección correspondiente.
+                Cuando el contribuyente escribe su Cédula o RIF en <b>@Bsistemaprueba_bot</b>, el bot consulta Supabase y le devuelve su Deuda Total, su Saldo a Favor, el Neto a Pagar y cómo reportar el pago:
               </p>
+              <form onSubmit={handleConsultarCuentaBot} className="flex gap-2">
+                <input
+                  required
+                  type="text"
+                  value={docConsulta}
+                  onChange={e => setDocConsulta(e.target.value)}
+                  placeholder="Ej. V-12345678 o J-299141879"
+                  className="flex-1 border border-slate-300 rounded-xl px-3 py-2 font-bold"
+                />
+                <button type="submit" className="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl">
+                  {consultandoCuenta ? 'Consultando...' : 'Consultar'}
+                </button>
+              </form>
+
+              {resultadoCuenta && (
+                <div className="bg-slate-900 text-white p-4 rounded-xl text-xs space-y-2 font-mono">
+                  {!resultadoCuenta.encontrado ? (
+                    <p className="text-amber-300">No se encontró contribuyente con documento {resultadoCuenta.identidadBuscada}</p>
+                  ) : (
+                    <>
+                      <p className="text-lime-400 font-bold">📄 ESTADO DE CUENTA — ALCALDÍA DE SAN DIEGO</p>
+                      <p>👤 Contribuyente: {resultadoCuenta.contribuyente}</p>
+                      <p>🆔 Documento: {resultadoCuenta.identidad} | Código: {resultadoCuenta.codigo}</p>
+                      <p className="text-rose-400 font-bold">🔴 Deuda Total Pendiente: Bs. {Number(resultadoCuenta.deudaTotalBs).toLocaleString('es-VE', { minimumFractionDigits: 2 })}</p>
+                      <p className="text-emerald-400 font-bold">🟢 Saldo a Favor Disponible: Bs. {Number(resultadoCuenta.saldoFavorBs).toLocaleString('es-VE', { minimumFractionDigits: 2 })}</p>
+                      <p className="text-sky-300 font-bold border-t border-slate-700 pt-1">
+                        💳 NETO A PAGAR: Bs. {Number(resultadoCuenta.netoPagarBs).toLocaleString('es-VE', { minimumFractionDigits: 2 })}
+                      </p>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL 2: REGISTRAR DENUNCIA ELIGIENDO EL TIPO DE DENUNCIA */}
+      {showSimuladorDenuncia && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
+            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="font-bold text-slate-800 text-lg">Registrar Denuncia por Tipo y Dirección</h3>
+              <button onClick={() => setShowSimuladorDenuncia(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
+            </div>
+            <form onSubmit={handleCrearDenunciaTipificada} className="p-5 space-y-4 text-sm">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Usuario de Telegram</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1">1. Seleccione el Tipo de Denuncia</label>
+                <select
+                  value={formMsg.tipo_codigo}
+                  onChange={e => setFormMsg({ ...formMsg, tipo_codigo: e.target.value })}
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 font-semibold"
+                >
+                  {CATALOGO_TIPOS_DENUNCIA.map(c => (
+                    <option key={c.codigo} value={c.codigo}>{c.titulo}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">2. Usuario Ciudadano</label>
                 <input
                   required
                   type="text"
@@ -332,18 +448,18 @@ export default function BotTelegramMunicipalPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Mensaje / Denuncia / Solicitud / Agradecimiento</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1">3. Descripción de la Denuncia</label>
                 <textarea
                   required
                   rows={3}
                   value={formMsg.mensaje}
                   onChange={e => setFormMsg({ ...formMsg, mensaje: e.target.value })}
-                  placeholder="Ej. Reporto choque en el semáforo de La Esmeralda, se requiere patrulla y grúa..."
+                  placeholder="Escriba los detalles de la denuncia..."
                   className="w-full border border-slate-300 rounded-lg px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Sector / Ubicación</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1">4. Sector / Comunidad</label>
                 <input
                   required
                   type="text"
@@ -353,11 +469,9 @@ export default function BotTelegramMunicipalPage() {
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowSimulador(false)} className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">
-                  Cancelar
-                </button>
+                <button type="button" onClick={() => setShowSimuladorDenuncia(false)} className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                 <button type="submit" className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-lg">
-                  Clasificar y Enrutar en Tiempo Real
+                  Enviar Denuncia al Módulo Correspondiente
                 </button>
               </div>
             </form>
