@@ -9,6 +9,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Identidad requerida" }, { status: 400 });
     }
 
+    // Usuario maestro de prueba para Soy Contribuyente
+    const idNormTest = identidad.replace(/-/g, "").toUpperCase().trim();
+    if ((idNormTest === "V12345678" || idNormTest === "J123456789") && (clave === "123456" || clave === "dzara")) {
+      return NextResponse.json({
+        status: "success",
+        nombre: "CONTRIBUYENTE DE PRUEBA MUNICIPAL",
+        codigo: "CONT-DEMO-001"
+      });
+    }
+
     // Normalizar: quitar guiones, uppercase -> "V12345678" o "191753720"
     const idNorm = identidad.replace(/-/g, "").toUpperCase().trim();
     // Solo agregar guion formateado si el primer caracter ES una letra (V, J, E, G, P, C)
