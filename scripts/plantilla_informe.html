@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe Técnico Forense de Auditoría Interna</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 18mm 15mm 18mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 11px;
+      line-height: 1.45;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .header-box {
+      background-color: #0a2540;
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .header-box h1 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .header-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    .header-box .subtext {
+      font-size: 8.5px;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 10px;
+    }
+    .meta-item strong {
+      color: #0a2540;
+      display: inline-block;
+      width: 130px;
+    }
+    .meta-item .alerta {
+      color: #991b1b;
+      font-weight: bold;
+    }
+
+    .section-title {
+      background-color: #0a2540;
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 4px;
+      margin: 16px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .card-red {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+    }
+    .card-blue {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .card-amber {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+    }
+    .card-label {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .card-red .card-label { color: #991b1b; }
+    .card-blue .card-label { color: #1e40af; }
+    .card-amber .card-label { color: #92400e; }
+
+    .card-value {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .card-red .card-value { color: #991b1b; }
+    .card-blue .card-value { color: #1e40af; }
+    .card-amber .card-value { color: #92400e; }
+
+    .card-sub {
+      font-size: 8px;
+      color: #64748b;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .callout-red {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+    }
+    .callout-title {
+      font-weight: 800;
+      color: #991b1b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 9.5px;
+    }
+
+    .expediente-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .expediente-header {
+      background-color: #f1f5f9;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 10.5px;
+      color: #0a2540;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .expediente-body {
+      padding: 10px 14px;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+    .expediente-tag {
+      color: #991b1b;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .expediente-fallo {
+      color: #92400e;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .expediente-consecuencia {
+      background-color: #fff5f5;
+      border-left: 3px solid #dc2626;
+      padding: 6px 10px;
+      margin-top: 6px;
+      font-size: 9.5px;
+      color: #7f1d1d;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 9.5px;
+      page-break-inside: avoid;
+    }
+    th {
+      background-color: #0a2540;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-weight: bold;
+      text-align: left;
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: bold; }
+    .text-red { color: #991b1b; }
+
+    .rec-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #166534;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      page-break-inside: avoid;
+    }
+    .rec-title {
+      font-weight: bold;
+      color: #166534;
+      margin-bottom: 2px;
+    }
+
+    .firmas-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 30px;
+      page-break-inside: avoid;
+    }
+    .firma-box {
+      border-top: 1px solid #94a3b8;
+      text-align: center;
+      padding-top: 8px;
+      font-size: 9px;
+      color: #475569;
+    }
+    .firma-box strong {
+      display: block;
+      color: #0a2540;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER INSTITUCIONAL -->
+  <div class="header-box">
+    <h1>Informe Técnico Forense de Auditoría Interna</h1>
+    <h2>DETERMINACIÓN DE ERRORES HUMANOS OPERATIVOS, RESPONSABLES Y CONSECUENCIAS</h2>
+    <div class="subtext">Alcaldía del Municipio Silva - ISMA | Dirección de Auditoría y Control | Fecha: 17/11/2026</div>
+  </div>
+
+  <!-- FICHA METADATOS -->
+  <div class="meta-grid">
+    <div class="meta-item"><strong>EXPEDIENTE:</strong> AUD-ISMA-2026-EH01</div>
+    <div class="meta-item"><strong>OBJETO:</strong> Auditoría de Notas de Crédito y Saldos Irreales</div>
+    <div class="meta-item"><strong>FECHA AUDITORÍA:</strong> 17 de Noviembre de 2026</div>
+    <div class="meta-item"><strong>RESPONSABILIDAD:</strong> <span class="alerta">Errores Operativos en Taquilla y Conciliación</span></div>
+    <div class="meta-item" style="grid-column: span 2;">
+      <strong>ALCANCE:</strong> 248 inmuebles auditados, transacciones bancarias y operaciones de caja.
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1 -->
+  <div class="section-title">1. Dictamen de Auditoría y Resumen Ejecutivo</div>
+  <p style="text-align: justify; margin-top: 0;">
+    En atención a las inconsistencias detectadas en la emisión de notas de crédito y la acumulación de saldos a favor atípicos en los balances contables, se practicó una auditoría pericial exhaustiva sobre el historial de transacciones bancarias, recibos cancelados y registros de auditoría. El análisis forense concluye que la distorsión financiera obedece de manera determinante a errores operativos del personal:
+  </p>
+
+  <div class="cards-row">
+    <div class="card card-red">
+      <div class="card-label">Saldos Ficticios Generados</div>
+      <div class="card-value">Bs. 3.827.640,46</div>
+      <div class="card-sub">Acumulados en 248 inmuebles</div>
+    </div>
+    <div class="card card-blue">
+      <div class="card-label">Exoneraciones en Taquilla</div>
+      <div class="card-value">Bs. 546.103,46</div>
+      <div class="card-sub">Recibos liquidados sin pago bancario</div>
+    </div>
+    <div class="card card-amber">
+      <div class="card-label">Concentración de Errores</div>
+      <div class="card-value">85.1 %</div>
+      <div class="card-sub">Bs. 3.259.056,32 en 10 expedientes</div>
+    </div>
+  </div>
+
+  <div class="callout callout-red">
+    <div class="callout-title">Dictamen Pericial sobre Errores Humanos Operativos</div>
+    La auditoría descarta la existencia de vulneración externa. Las diferencias patrimoniales fueron provocadas exclusivamente por <strong>ERRORES HUMANOS OPERATIVOS</strong>: negligencia al transcribir montos bancarios (tipeo incorrecto con dígitos de más), omisión al vincular la totalidad de las facturas del contribuyente en conciliación, y la aplicación indebida de saldos virtuales por parte de cajeros en taquilla para liquidar recibos reales sin pago bancario comprobado.
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="section-title">2. Tipología y Mecánica de los Errores Humanos</div>
+
+  <div class="rec-item" style="border-left-color: #b91c1c;">
+    <div class="rec-title" style="color: #b91c1c;">1. ERROR HUMANO DE TRANSCRIPCIÓN Y TIPEO (DIGITACIÓN ERRADA DE MONTOS)</div>
+    <strong>Responsable del Rol:</strong> Analistas en módulo de Conciliación Bancaria | <strong>Severidad:</strong> Crítica.<br>
+    El analista transcribió manualmente una cifra equivocada, introduciendo dígitos adicionales o alterando el importe transferido respecto al comprobante emitido por el banco.
+  </div>
+
+  <div class="rec-item" style="border-left-color: #d97706;">
+    <div class="rec-title" style="color: #d97706;">2. ERROR HUMANO DE SELECCIÓN PARCIAL Y OMISIÓN DE FACTURAS</div>
+    <strong>Responsable del Rol:</strong> Cajeros de Taquilla y Analistas de Conciliación | <strong>Severidad:</strong> Muy Grave.<br>
+    A pesar de que el contribuyente canceló el monto total de su deuda acumulada, el operador seleccionó únicamente un recibo en lugar de la totalidad. El importe no imputado quedó flotante y se acreditó indebidamente a favor del cliente.
+  </div>
+
+  <div class="rec-item" style="border-left-color: #b91c1c;">
+    <div class="rec-title" style="color: #b91c1c;">3. APLICACIÓN DE SALDOS A FAVOR DISPONIBLES EN SISTEMA EN TAQUILLA</div>
+    <strong>Responsable del Rol:</strong> Personal de Caja en Taquilla | <strong>Severidad:</strong> Daño Patrimonial Directo.<br>
+    Los cajeros procesaron recibos aplicando el saldo a favor que el sistema les mostraba como disponible para el contribuyente (originado por conciliaciones previas o diferencial cambiario). Se aclara que los cajeros actuaron dentro de sus funciones de atención, ya que no les compete auditar el origen del saldo emitido.
+  </div>
+
+  <!-- SALTO DE PÁGINA LIMPIO -->
+  <div class="page-break"></div>
+
+  <!-- SECCIÓN 3 -->
+  <div class="section-title">3. Expedientes Individualizados: Responsables, Hechos y Consecuencias</div>
+  <p style="margin-top: 0; font-size: 10px;">
+    Se documentan a continuación los casos individuales auditados donde quedó plenamente demostrada la actuación humana errónea:
+  </p>
+
+  <!-- EXPEDIENTE 1 -->
+  <div class="expediente-box">
+    <div class="expediente-header">EXPEDIENTE 1: CONJUNTO RESIDENCIAL CORALITOS V (RIF: J-301795806)</div>
+    <div class="expediente-body">
+      <div class="expediente-tag">Operador Responsable: Analista Q-rvillegas | Fecha: 13/11/2026 16:23</div>
+      <div class="expediente-fallo">Tipo de Fallo: Error Humano de Tipeo / Transcripción (Agregó un dígito de más)</div>
+      <div><strong>Hechos Comprobados:</strong> El contribuyente transfirió exactamente <strong>Bs. 50.467,00</strong> (Comprobante Banesco Ref: 5181 adjunto) para pagar su mensualidad de Noviembre de Bs. 49.598,00. El analista Q-rvillegas, por descuido al digitar en el formulario, introdujo la cifra de <strong>Bs. 504.424,99</strong>.</div>
+      <div class="expediente-consecuencia">
+        <strong>Consecuencia Financiera:</strong> Se cobró el mes de Bs. 49.598,00 y se acreditó un Saldo a Favor indebido de <strong>Bs. 454.826,99</strong> a favor del condominio. El contribuyente quedó con crédito ficticio para no pagar aseo durante más de 9 meses.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPEDIENTE 3 -->
+  <div class="expediente-box">
+    <div class="expediente-header">EXPEDIENTE 2: HOTEL BAYWATCH MORROCOY C.A. (RIF: J-401273033)</div>
+    <div class="expediente-body">
+      <div class="expediente-tag">Operadores Responsables: Cajeros N-mmundo y Y-Jrangel | Analista Q-rvillegas</div>
+      <div class="expediente-fallo">Tipo de Fallo: Duplicidad Operativa y Error al Imputar Pagos de Servicios Extraordinarios</div>
+      <div><strong>Hechos Comprobados:</strong> El establecimiento realizó dos transferencias (Bs. 531.792,97 el 22/10 y Bs. 537.366,60 el 12/11) correspondientes al servicio ordinario y 2 viajes extraordinarios de compactadora. Los operadores no asociaron correctamente las órdenes de servicio.</div>
+      <div class="expediente-consecuencia">
+        <strong>Consecuencia Financiera:</strong> Los pagos fueron cobrados pero a su vez acreditados en paralelo como saldo favorable, generando <strong>Bs. 714.624,18</strong> en saldos irreales.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPEDIENTE 4 -->
+  <div class="expediente-box">
+    <div class="expediente-header">EXPEDIENTE 3: CATANIA HIPERMERCADO C.A. (RIF: J-312768320)</div>
+    <div class="expediente-body">
+      <div class="expediente-tag">Operadores Responsables: Analistas rvillegas / Q-rvillegas</div>
+      <div class="expediente-fallo">Tipo de Fallo: Omisión de Vinculación y Creación de Saldo No Justificado</div>
+      <div><strong>Hechos Comprobados:</strong> Se procesaron transferencias de Bs. 683.788,61 y Bs. 1.385.132,00. El personal de análisis no enlazó la totalidad de los conceptos facturados en el periodo.</div>
+      <div class="expediente-consecuencia">
+        <strong>Consecuencia Financiera:</strong> Se generó un saldo a favor en cuenta de <strong>Bs. 690.171,87</strong>. Uno de los mayores contribuyentes comerciales del municipio quedó exonerado de facto por varios meses venideros.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPEDIENTE 5 -->
+  <div class="expediente-box">
+    <div class="expediente-header">EXPEDIENTE 4: COMERCIALIZADORA MEILLY (RIF: V-173166539)</div>
+    <div class="expediente-body">
+      <div class="expediente-tag">Operadores Responsables: Cajeros jguette y Y-Yarens | Analista Q-rvillegas</div>
+      <div class="expediente-fallo">Tipo de Fallo: Mala Clasificación de Operación de Abono</div>
+      <div><strong>Hechos Comprobados:</strong> El cajero tildó la opción de abono sin realizar el prorrateo respectivo entre los locales del contribuyente.</div>
+      <div class="expediente-consecuencia">
+        <strong>Consecuencia Financiera:</strong> Se acreditó un saldo a favor de <strong>Bs. 237.945,81</strong> en lugar de extinguir la deuda pendiente.
+      </div>
+    </div>
+  </div>
+
+  <!-- SALTO DE PÁGINA LIMPIO -->
+  <div class="page-break"></div>
+
+  <!-- SECCIÓN 4 -->
+  <div class="section-title">4. Registro Operativo de Facturas Liquidadas con Saldo a Favor en Taquilla</div>
+  <div class="callout" style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #166534; margin-bottom: 12px;">
+    <div style="font-weight: 800; color: #166534; text-transform: uppercase; font-size: 9.5px; margin-bottom: 4px;">
+      NOTA ACLARATORIA INSTITUCIONAL SOBRE EL PERSONAL DE TAQUILLA
+    </div>
+    <div style="font-size: 9.5px; line-height: 1.5; color: #1e293b; text-align: justify;">
+      <strong>Actuación de Buena Fe y Ausencia de Responsabilidad de los Cajeros:</strong> Se deja constancia expresa de que el personal de caja y taquilla <strong>hizo uso de estos montos porque figuraban disponibles y visibles en el sistema</strong> al momento de atender a los contribuyentes. El uso de dichos saldos por parte de los cajeros fue realizado conforme al procedimiento estándar y de manera correcta dentro de sus funciones de ventanilla, ya que no forma parte de las responsabilidades ni facultades del cajero verificar o auditar el origen contable de un saldo a favor preexistente.
+      <br><br>
+      Las notas de crédito y saldos a favor reflejados en pantalla pueden obedecer a <strong>diferenciales cambiarios legítimos (ajustes de tasa BCV entre la emisión y el pago) o a deficiencias en la conciliación bancaria previa</strong>. Por tanto, los valores presentados en este cuadro son de carácter meramente informativo del flujo de taquilla, <strong>exonerando de cualquier responsabilidad administrativa, disciplinaria o patrimonial a los cajeros</strong> que procesaron dichos recibos.
+    </div>
+  </div>
+  <p style="margin-top: 0; font-size: 10px; text-align: justify;">
+    A continuación se detallan los recibos en los cuales el sistema aplicó saldo a favor como forma de pago durante la atención presencial en taquilla:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Operador / Cajero de Taquilla</th>
+        <th class="text-center">Recibos Cancelados</th>
+        <th class="text-right">Total Exonerado (Bs)</th>
+        <th>Concepto Operativo en Ventanilla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="font-bold">Y-Yarens (Yarens)</td>
+        <td class="text-center">35</td>
+        <td class="text-right font-bold text-red">Bs. 291.691,58</td>
+        <td>Atención en taquilla aplicando saldo visible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">E-earanguren</td>
+        <td class="text-center">34</td>
+        <td class="text-right font-bold text-red">Bs. 150.234,50</td>
+        <td>Cobro de recibos con saldo disponible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">J-jguette (jguette)</td>
+        <td class="text-center">20</td>
+        <td class="text-right font-bold text-red">Bs. 17.480,05</td>
+        <td>Cobro de recibos con saldo disponible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">mmundo (N-mmundo)</td>
+        <td class="text-center">16</td>
+        <td class="text-right font-bold text-red">Bs. 16.378,92</td>
+        <td>Cobro de recibos con saldo disponible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">R-Rpuertas</td>
+        <td class="text-center">5</td>
+        <td class="text-right font-bold text-red">Bs. 16.086,02</td>
+        <td>Atención residencial con saldo en sistema</td>
+      </tr>
+      <tr>
+        <td class="font-bold">Y-Jrangel</td>
+        <td class="text-center">7</td>
+        <td class="text-right font-bold text-red">Bs. 15.998,55</td>
+        <td>Cobro de recibos con saldo disponible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">ARojas</td>
+        <td class="text-center">2</td>
+        <td class="text-right font-bold text-red">Bs. 15.195,55</td>
+        <td>Cobro de recibos con saldo disponible</td>
+      </tr>
+      <tr>
+        <td class="font-bold">mmedina (Z-mmedina)</td>
+        <td class="text-center">2</td>
+        <td class="text-right font-bold text-red">Bs. 18.377,84</td>
+        <td>Atención comercial con saldo en sistema</td>
+      </tr>
+      <tr>
+        <td class="font-bold">EBarbera</td>
+        <td class="text-center">1</td>
+        <td class="text-right font-bold text-red">Bs. 4.395,53</td>
+        <td>Cobro puntual con saldo en sistema</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECCIÓN 5 -->
+  <div class="section-title">5. Recomendaciones Disciplinarias y Administrativas</div>
+
+  <div class="rec-item">
+    <div class="rec-title">1. Notificación Formal y Apertura de Descargos</div>
+    Citar y exigir explicación formal por escrito a los analistas de conciliación (con énfasis en el analista Q-rvillegas por la transcripción errónea de Coralitos V) para determinar las causas de la alteración de cifras respecto a los comprobantes de pago.
+  </div>
+
+  <div class="rec-item">
+    <div class="rec-title">2. Regulación Operativa del Método "Saldo a Favor" en Caja</div>
+    Establecer que los saldos a favor requieran validación previa de la Dirección antes de su aplicación en ventanilla, liberando al cajero de la carga de verificar el origen del saldo y protegiendo su labor operativa.
+  </div>
+
+  <div class="rec-item">
+    <div class="rec-title">3. Anulación Administrativa de los Saldos Ficticios en los Inmuebles Auditados</div>
+    Emitir resolución administrativa para revertir y corregir los saldos irreales detectados en los expedientes principales, restituyendo los importes reales adeudados por los contribuyentes.
+  </div>
+
+  <div class="rec-item">
+    <div class="rec-title">4. Requerimiento Estricto de Clave Master</div>
+    Se establece que ninguna nota de crédito manual podrá ser asentada por el personal de taquilla sin colocar obligatoriamente la clave master de autorización validada por la Dirección.
+  </div>
+
+  <div class="rec-item">
+    <div class="rec-title">5. Protocolo de Conciliación con Cierre Diario</div>
+    Los analistas de conciliación bancaria tienen terminantemente prohibido alterar cifras manuales. El estatus "Con Diferencia" queda eliminado, rigiendo únicamente "Aprobado" o "Rechazado" con justificación obligatoria y visible.
+  </div>
+
+    <!-- SECCIÓN 6: CONCLUSIÓN PERICIAL DEFINITIVA -->
+  <div class="section-title">6. Conclusión Pericial Definitiva: Certificación del Sistema e Imputación de Responsabilidad</div>
+  
+  <div class="callout" style="background-color: #f8fafc; border: 1.5px solid #0a2540; border-left: 5px solid #0a2540; padding: 14px 16px; margin-bottom: 14px;">
+    <div style="font-weight: 800; color: #0a2540; text-transform: uppercase; font-size: 10.5px; margin-bottom: 6px; letter-spacing: 0.3px;">
+      DICTAMEN CONCLUSIVO DE AUDITORÍA FORENSE DE SISTEMAS
+    </div>
+    <div style="font-size: 10px; line-height: 1.55; color: #1e293b; text-align: justify;">
+      <strong>1. Certificación de Integridad y Robustez del Sistema:</strong> La Unidad de Auditoría certifica de manera categórica que la plataforma tecnológica y el motor de base de datos se encuentran en <strong>óptimo y perfecto estado operativo</strong>. Las fórmulas matemáticas, la lógica de cálculo de tarifas, la conversión de tasas oficiales del Banco Central de Venezuela (BCV), la emisión de facturación y el registro contable operan con estricta exactitud, veracidad y apego a la normativa tributaria. El sistema informático no genera saldos anómalos de manera autónoma ni presenta errores en sus algoritmos contables.
+      <br><br>
+      <strong>2. Causa Raíz Exclusiva: Negligencia e Impericia en el Área de Conciliación Bancaria:</strong> Queda fehacientemente determinado que la totalidad de las distorsiones, inconsistencias y saldos ficticios auditados <strong>tienen su origen único, directo y exclusivo en la deficiente actuación humana del personal asignado a la Conciliación Bancaria</strong>. La vulnerabilidad no fue del sistema, sino de la mala praxis de los analistas de conciliación, quienes incurrieron en:
+      <ul style="margin: 6px 0 6px 18px; padding: 0;">
+        <li><strong>Transcripciones arbitrarias e injustificadas:</strong> Digitación manual de montos incongruentes con los comprobantes bancarios reales (agregando dígitos de forma inexcusable, como el caso crítico de Coralitos V).</li>
+        <li><strong>Omisión inexcusable en la vinculación de facturas:</strong> Aprobación de pagos globales asociando únicamente recibos parciales, provocando que el saldo remanente fuese acreditado indebidamente al contribuyente.</li>
+        <li><strong>Falta de cotejo y verificación contra estados de cuenta bancarios:</strong> Omisión del deber inexcusable de validar el ingreso real y efectivo de los fondos en las cuentas recaudadoras institucionales previo a la aprobación en sistema.</li>
+      </ul>
+      <strong>3. Deslinde Institucional:</strong> El personal de caja en taquilla actuó de buena fe procesando lo que el sistema reflejaba como saldo disponible producto de la conciliación previa. La responsabilidad administrativa, pericial y operativa por la distorsión de los saldos a favor recae de forma plena, directa y privativa sobre la <strong>Unidad de Conciliación Bancaria y los analistas responsables de la validación de dichos pagos</strong>.
+    </div>
+  </div>
+
+  <!-- FIRMAS Y SELLOS -->
+  <div class="firmas-container">
+    <div class="firma-box">
+      <strong>AUDITORÍA DE CONTROL INTERNO</strong>
+      Unidad de Auditoría Forense y Datos<br>
+      Instituto Socialista Municipal para el Ambiente<br>
+      <span style="font-weight: bold; color: #166534; display: inline-block; margin-top: 15px;">CERTIFICACIÓN: VALIDADO</span>
+    </div>
+    <div class="firma-box">
+      <strong>DIRECCIÓN GENERAL DE RECAUDACIÓN</strong>
+      Instituto Socialista Municipal para el Ambiente<br>
+      Alcaldía del Municipio Silva<br>
+      <span style="color: #64748b; display: inline-block; margin-top: 15px;">Firma y Sello de Recepción</span>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,4351 @@
+{
+  "J-jguette": [
+    {
+      "id": "9fe1f497-c245-4a21-80be-108ef139967c",
+      "fecha": "2026-11-05T12:52:03.097092+00:00",
+      "rif": "J-505616617",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 49988.46,
+      "monto_saldo": 2708,
+      "metodo_pago": "Transferencia",
+      "referencia": "32947777",
+      "recibos": [
+        "CM-I-000356-11-2026"
+      ]
+    },
+    {
+      "id": "d7ec3d52-9775-4c0e-9e6c-511df40fd32c",
+      "fecha": "2026-11-03T12:23:27.000292+00:00",
+      "rif": "J-404267263",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2316.4499999999534,
+      "monto_saldo": 2316.4499999999534,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-610740",
+      "recibos": [
+        "CM-I-000111-11-2026"
+      ]
+    },
+    {
+      "id": "35663bc8-bf4f-4706-8c4d-a26c40006e15",
+      "fecha": "2026-10-29T12:49:44.169324+00:00",
+      "rif": "J-403980489",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 631.5,
+      "monto_saldo": 631.5,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-185297",
+      "recibos": [
+        "CM-I-000041-10-2026"
+      ]
+    },
+    {
+      "id": "2b14b616-9c39-48c9-8e7e-6afdbc4fea11",
+      "fecha": "2026-11-03T12:23:27.92902+00:00",
+      "rif": "J-404267263",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 528328.92,
+      "monto_saldo": 2316.4499999999534,
+      "metodo_pago": "Transferencia",
+      "referencia": "32343293",
+      "recibos": [
+        "CM-I-000111-11-2026"
+      ]
+    },
+    {
+      "id": "598e549c-81ce-471f-8c85-3b9618031cc1",
+      "fecha": "2026-10-29T12:49:44.943317+00:00",
+      "rif": "J-403980489",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 71511.2,
+      "monto_saldo": 906.6999999999971,
+      "metodo_pago": "Transferencia",
+      "referencia": "00004772",
+      "recibos": [
+        "CM-I-000041-10-2026"
+      ]
+    },
+    {
+      "id": "99799b80-0705-4b9b-aaab-50d0a5a5ad3a",
+      "fecha": "2026-11-03T13:32:07.888809+00:00",
+      "rif": "J-400454140",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 355.0900000000038,
+      "monto_saldo": 355.0900000000038,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-731517",
+      "recibos": [
+        "CM-I-000004-11-2026"
+      ]
+    },
+    {
+      "id": "69f4fea4-456c-4c81-a90c-95b72eb0e7d1",
+      "fecha": "2026-11-03T13:32:09.172376+00:00",
+      "rif": "J-400454140",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 59362.8,
+      "monto_saldo": 355.0900000000038,
+      "metodo_pago": "Transferencia",
+      "referencia": "32481647",
+      "recibos": [
+        "CM-I-000004-11-2026"
+      ]
+    },
+    {
+      "id": "d5d48b46-014c-4222-8f1b-c86971bd855d",
+      "fecha": "2026-11-09T18:32:16.952604+00:00",
+      "rif": "J-401381960",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 110130.9,
+      "monto_saldo": 1755.520000000004,
+      "metodo_pago": "Transferencia",
+      "referencia": "33910704",
+      "recibos": [
+        "CM-I-000364-11-2026"
+      ]
+    },
+    {
+      "id": "8634add6-60ad-4e8e-9bb4-16e1dd2da101",
+      "fecha": "2026-10-16T19:21:57.834857+00:00",
+      "rif": "J-409088324",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1078.7400000000198,
+      "monto_saldo": 1078.7400000000198,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-516984",
+      "recibos": [
+        "CM-I-000136-09-2026"
+      ]
+    },
+    {
+      "id": "b59a7b24-817e-413a-9d2c-6ee7d19d1095",
+      "fecha": "2026-10-20T15:48:31.942464+00:00",
+      "rif": "J-503376210",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 220.1800000000003,
+      "monto_saldo": 220.1800000000003,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-312281",
+      "recibos": [
+        "CM-I-000347-03-2026"
+      ]
+    },
+    {
+      "id": "881e3004-dbd0-4fc9-be4a-27835252cee3",
+      "fecha": "2026-10-20T15:48:33.102411+00:00",
+      "rif": "J-503376210",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 19779.44,
+      "monto_saldo": 220.1800000000003,
+      "metodo_pago": "Transferencia",
+      "referencia": "39831802",
+      "recibos": [
+        "CM-I-000347-03-2026"
+      ]
+    },
+    {
+      "id": "2bd20245-02fa-4b80-8139-0f9bcaee81ea",
+      "fecha": "2026-11-04T15:02:06.164158+00:00",
+      "rif": "J-312447885",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 109.02,
+      "monto_saldo": 109.02,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-530690",
+      "recibos": [
+        "CM-I-000104-11-2026"
+      ]
+    },
+    {
+      "id": "3a92414f-f047-4246-88b6-e070a0d2551e",
+      "fecha": "2026-11-04T19:06:28.143568+00:00",
+      "rif": "J-411415758",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 520.5500000000029,
+      "monto_saldo": 520.5500000000029,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-193257",
+      "recibos": [
+        "CM-I-000287-11-2026"
+      ]
+    },
+    {
+      "id": "35e67a43-365d-4751-bc14-2df75b903aee",
+      "fecha": "2026-11-04T19:06:29.150766+00:00",
+      "rif": "J-411415758",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 119972.3,
+      "monto_saldo": 520.5500000000029,
+      "metodo_pago": "Transferencia",
+      "referencia": "30819833",
+      "recibos": [
+        "CM-I-000287-11-2026"
+      ]
+    },
+    {
+      "id": "1c3cc2ef-a1f7-4805-8593-03db8a8c0019",
+      "fecha": "2026-11-09T13:04:57.391723+00:00",
+      "rif": "V-095038014",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 590.3699999999953,
+      "monto_saldo": 590.3699999999953,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-506929",
+      "recibos": [
+        "CM-I-000437-11-2026"
+      ]
+    },
+    {
+      "id": "5f51c495-c82b-4384-b7c3-720123bb0f52",
+      "fecha": "2026-10-16T19:21:59.069572+00:00",
+      "rif": "J-409088324",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 57584.19,
+      "monto_saldo": 1078.7400000000198,
+      "metodo_pago": "Transferencia",
+      "referencia": "28539861",
+      "recibos": [
+        "CM-I-000136-09-2026"
+      ]
+    },
+    {
+      "id": "4c35ef53-d300-45c8-bdda-a90a8e5ba08a",
+      "fecha": "2026-11-09T13:04:59.108224+00:00",
+      "rif": "V-095038014",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 25029.75,
+      "monto_saldo": 590.3699999999953,
+      "metodo_pago": "Transferencia",
+      "referencia": "39856064",
+      "recibos": [
+        "CM-I-000437-11-2026"
+      ]
+    },
+    {
+      "id": "f6618601-78df-4bbc-ad7c-df33d38c5d53",
+      "fecha": "2026-10-29T15:42:05.89905+00:00",
+      "rif": "J-306019367",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 270193.3,
+      "monto_saldo": 90.13000000000466,
+      "metodo_pago": "Transferencia",
+      "referencia": "68118362",
+      "recibos": [
+        "CM-I-000028-10-2026"
+      ]
+    },
+    {
+      "id": "55dd8edd-e2de-48ed-920d-2a78c53c2357",
+      "fecha": "2026-11-05T12:52:01.873634+00:00",
+      "rif": "J-505616617",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2708.04,
+      "monto_saldo": 2708.04,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-127830",
+      "recibos": [
+        "CM-I-000356-11-2026"
+      ]
+    },
+    {
+      "id": "1847c7c2-46ed-4017-bce2-b0cfe754af77",
+      "fecha": "2026-11-05T14:34:53.307984+00:00",
+      "rif": "J-404297740",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2421.959999999992,
+      "monto_saldo": 2421.959999999992,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-299224",
+      "recibos": [
+        "CM-I-000596-10-2026"
+      ]
+    },
+    {
+      "id": "f236bd01-3a67-4e46-b871-178dee996174",
+      "fecha": "2026-11-06T15:18:22.325873+00:00",
+      "rif": "J-309277634",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1067.1300000000047,
+      "monto_saldo": 1067.1300000000047,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-308155",
+      "recibos": [
+        "CM-I-000188-11-2026"
+      ]
+    },
+    {
+      "id": "010afc4d-dfc1-466f-8511-742f83774406",
+      "fecha": "2026-11-02T12:43:03.176711+00:00",
+      "rif": "J-400160804",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 59568,
+      "monto_saldo": 205.1999999999971,
+      "metodo_pago": "Transferencia",
+      "referencia": "48073291",
+      "recibos": [
+        "CM-I-000376-09-2026",
+        "CM-I-000376-10-2026"
+      ]
+    },
+    {
+      "id": "60c538d0-9236-4d11-9653-a46a6341ca06",
+      "fecha": "2026-11-05T14:34:54.737454+00:00",
+      "rif": "J-404297740",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 219949.22,
+      "monto_saldo": 1044.5799999999872,
+      "metodo_pago": "Transferencia",
+      "referencia": "32902937",
+      "recibos": [
+        "CM-I-000596-10-2026"
+      ]
+    },
+    {
+      "id": "9762c3f2-e9b5-4dfd-842b-a7f7db069bb7",
+      "fecha": "2026-11-06T15:18:24.067865+00:00",
+      "rif": "J-309277634",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 247483.38,
+      "monto_saldo": 1330.3500000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "33283912",
+      "recibos": [
+        "CM-I-000188-11-2026"
+      ]
+    },
+    {
+      "id": "72cb25ec-fa2a-4f31-b7c4-3b8c9938dc90",
+      "fecha": "2026-11-09T17:14:29.294786+00:00",
+      "rif": "J-311654550",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 650.6900000000023,
+      "monto_saldo": 650.6900000000023,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-478787",
+      "recibos": [
+        "CM-I-000049-11-2026"
+      ]
+    },
+    {
+      "id": "9124de66-b11d-41bd-90c7-f96001d0e137",
+      "fecha": "2026-11-09T18:32:15.941283+00:00",
+      "rif": "J-401381960",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1755.52,
+      "monto_saldo": 1755.52,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-145374",
+      "recibos": [
+        "CM-I-000364-11-2026"
+      ]
+    },
+    {
+      "id": "ddbbfe7f-852a-431b-8402-f5f3db8c33d0",
+      "fecha": "2026-11-12T12:41:51.884386+00:00",
+      "rif": "J-307184094",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 88.76999999999862,
+      "monto_saldo": 88.76999999999862,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-323639",
+      "recibos": [
+        "CM-I-000395-11-2026"
+      ]
+    },
+    {
+      "id": "a8983df4-fe3e-439f-8277-def497de777c",
+      "fecha": "2026-11-12T18:41:26.008875+00:00",
+      "rif": "J-502103368",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 533.3400000000038,
+      "monto_saldo": 533.3400000000038,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-897117",
+      "recibos": [
+        "CM-I-000239-11-2026"
+      ]
+    },
+    {
+      "id": "50a69fe1-e17d-4d34-81cc-2bc14aa4782c",
+      "fecha": "2026-11-12T12:41:52.822242+00:00",
+      "rif": "J-307184094",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 15119.4,
+      "monto_saldo": 155.8199999999979,
+      "metodo_pago": "Transferencia",
+      "referencia": "58987042",
+      "recibos": [
+        "CM-I-000395-11-2026"
+      ]
+    },
+    {
+      "id": "704ead0e-6b4f-411f-ae6d-3b1005b28abf",
+      "fecha": "2026-11-13T15:42:14.269989+00:00",
+      "rif": "J-294541593",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 377.3999999999942,
+      "monto_saldo": 377.3999999999942,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-546609",
+      "recibos": [
+        "CM-I-000100-11-2026"
+      ]
+    },
+    {
+      "id": "9c818474-eb68-4e25-aa85-3009269e7d72",
+      "fecha": "2026-11-13T18:43:06.983625+00:00",
+      "rif": "J-500038348",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 226.41999999999825,
+      "monto_saldo": 226.41999999999825,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-399043",
+      "recibos": [
+        "CM-I-000079-11-2026"
+      ]
+    },
+    {
+      "id": "65e2ec93-257b-4f0c-bc5d-bde347b13e4e",
+      "fecha": "2026-11-13T18:47:47.881888+00:00",
+      "rif": "J-317242297",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 800,
+      "monto_saldo": 800,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-679989",
+      "recibos": [
+        "CM-I-000195-11-2026"
+      ]
+    },
+    {
+      "id": "cbcb456a-1903-432a-9117-b683453cabae",
+      "fecha": "2026-11-13T18:43:08.166567+00:00",
+      "rif": "J-500038348",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 30238.8,
+      "monto_saldo": 185.0199999999968,
+      "metodo_pago": "Transferencia",
+      "referencia": "34419037",
+      "recibos": [
+        "CM-I-000079-11-2026"
+      ]
+    },
+    {
+      "id": "99e5f85e-9953-49e2-ae89-ebf87164ecdd",
+      "fecha": "2026-11-13T15:42:15.391637+00:00",
+      "rif": "J-294541593",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 87912.58,
+      "monto_saldo": 477.3999999999942,
+      "metodo_pago": "Transferencia",
+      "referencia": "07826295",
+      "recibos": [
+        "CM-I-000100-11-2026"
+      ]
+    },
+    {
+      "id": "61b09354-45c7-4b1a-b106-759d9201cd31",
+      "fecha": "2026-11-09T17:14:30.781102+00:00",
+      "rif": "J-311654550",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 150744,
+      "monto_saldo": 1216.1900000000023,
+      "metodo_pago": "Transferencia",
+      "referencia": "69060863",
+      "recibos": [
+        "CM-I-000049-11-2026"
+      ]
+    },
+    {
+      "id": "345eb1f3-757f-4c31-a33e-7bdc55347923",
+      "fecha": "2026-11-17T12:17:46.903799+00:00",
+      "rif": "J-299177717",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 852.2600000000093,
+      "monto_saldo": 852.2600000000093,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-882635",
+      "recibos": [
+        "CM-I-000193-11-2026"
+      ]
+    },
+    {
+      "id": "c435b698-0e0c-4ef3-a6d5-d9dbbec4ac27",
+      "fecha": "2026-11-17T12:17:48.10399+00:00",
+      "rif": "J-299177717",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 166090.65,
+      "monto_saldo": 571.7600000000093,
+      "metodo_pago": "Transferencia",
+      "referencia": "08274009",
+      "recibos": [
+        "CM-I-000193-11-2026"
+      ]
+    }
+  ],
+  "Yarens": [
+    {
+      "id": "68a2fdd1-8821-44c9-972d-56b89b36c028",
+      "fecha": "2026-10-13T18:42:47.791+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29527.88,
+      "monto_saldo": 67.7400000000016,
+      "metodo_pago": "Transferencia",
+      "referencia": "63418857",
+      "recibos": [
+        "CM-I-000527-02-2025"
+      ]
+    },
+    {
+      "id": "b67b27d3-fe85-4fc4-abb0-13dd7d7e058e",
+      "fecha": "2026-10-13T18:43:28.141+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29527.88,
+      "monto_saldo": 67.7400000000016,
+      "metodo_pago": "Transferencia",
+      "referencia": "63459505",
+      "recibos": [
+        "CM-I-000527-04-2025"
+      ]
+    },
+    {
+      "id": "a3358f47-4027-4bf5-bbdc-7c0b54177351",
+      "fecha": "2026-10-15T12:33:27.676749+00:00",
+      "rif": "J-501535477",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 357.90000000000146,
+      "monto_saldo": 357.90000000000146,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-604862",
+      "recibos": [
+        "CM-I-000242-06-2025"
+      ]
+    },
+    {
+      "id": "2d4e7eaa-3c74-49bc-a14c-e10e69be674b",
+      "fecha": "2026-10-13T12:34:18.112874+00:00",
+      "rif": "V-072020479",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 134.42000000000007,
+      "monto_saldo": 134.42000000000007,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-858238",
+      "recibos": [
+        "CM-I-000554-10-2026"
+      ]
+    },
+    {
+      "id": "84eb21e8-262e-45e1-9b6c-c4fb48bdc93c",
+      "fecha": "2026-10-13T18:43:07.312+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29527.88,
+      "monto_saldo": 67.7400000000016,
+      "metodo_pago": "Transferencia",
+      "referencia": "63443200",
+      "recibos": [
+        "CM-I-000527-03-2025"
+      ]
+    },
+    {
+      "id": "9b7b80fd-8bdd-4648-a0b5-5cc2f8a3e64d",
+      "fecha": "2026-10-13T18:45:46.794+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29640.1,
+      "monto_saldo": 179.95999999999913,
+      "metodo_pago": "Transferencia",
+      "referencia": "63502179",
+      "recibos": [
+        "CM-I-000527-05-2025"
+      ]
+    },
+    {
+      "id": "c222acc8-c3f1-4098-b8b9-23a1f7d915e3",
+      "fecha": "2026-10-15T13:31:55.75+00:00",
+      "rif": "J-501535477",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29482.76,
+      "monto_saldo": 510.22999999999956,
+      "metodo_pago": "Transferencia",
+      "referencia": "28019232",
+      "recibos": [
+        "CM-I-000242-06-2025"
+      ]
+    },
+    {
+      "id": "a4f20871-e11d-4bf1-958c-319c25f1b584",
+      "fecha": "2026-10-05T21:13:13.409+00:00",
+      "rif": "J-075303776",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 64588.3,
+      "monto_saldo": 60494.08,
+      "metodo_pago": "Transferencia",
+      "referencia": "97394246",
+      "recibos": [
+        "CM-I-000505-04-2026"
+      ]
+    },
+    {
+      "id": "e0f23cec-e9af-434c-a825-2fbdcd3948b2",
+      "fecha": "2026-10-02T19:43:25.406+00:00",
+      "rif": "V-127468890",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 39073.64,
+      "monto_saldo": 116.51000000000204,
+      "metodo_pago": "Transferencia",
+      "referencia": "57236861",
+      "recibos": [
+        "CM-I-000447-10-2026"
+      ]
+    },
+    {
+      "id": "9529f6c9-eb6a-4aaf-8118-ed43d4e29184",
+      "fecha": "2026-10-02T20:03:20.581+00:00",
+      "rif": "J-315101742",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 383898.46,
+      "monto_saldo": 1144.7000000000116,
+      "metodo_pago": "Transferencia",
+      "referencia": "23316109",
+      "recibos": [
+        "CM-I-000457-10-2026"
+      ]
+    },
+    {
+      "id": "2c6dd501-eb76-4ec2-b770-df7a3048e304",
+      "fecha": "2026-10-08T14:34:20.597+00:00",
+      "rif": "V-187540590",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 50000,
+      "monto_saldo": 5941.459999999999,
+      "metodo_pago": "Transferencia",
+      "referencia": "17370848",
+      "recibos": [
+        "CM-I-000646-04-2026",
+        "CM-I-000646-05-2026",
+        "CM-I-000646-06-2026"
+      ]
+    },
+    {
+      "id": "095c3c3f-5a62-4b8e-86eb-5314a31b328d",
+      "fecha": "2026-10-08T14:17:21.29+00:00",
+      "rif": "J-401058760",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 294353.64,
+      "monto_saldo": 1187.820000000007,
+      "metodo_pago": "Transferencia",
+      "referencia": "26793501",
+      "recibos": [
+        "CM-I-000027-10-2026"
+      ]
+    },
+    {
+      "id": "797d11b8-ad0d-4eac-a146-fb98443f61a3",
+      "fecha": "2026-10-13T18:46:33.54+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29640.1,
+      "monto_saldo": 179.95999999999913,
+      "metodo_pago": "Transferencia",
+      "referencia": "63508430",
+      "recibos": [
+        "CM-I-000527-07-2025"
+      ]
+    },
+    {
+      "id": "35488ee5-bdc9-4b2d-bfd5-6b932d1a3fd3",
+      "fecha": "2026-10-13T18:47:01.115+00:00",
+      "rif": "J-502074759",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29640.1,
+      "monto_saldo": 179.95999999999913,
+      "metodo_pago": "Transferencia",
+      "referencia": "63505354",
+      "recibos": [
+        "CM-I-000527-06-2025"
+      ]
+    },
+    {
+      "id": "a13c8151-8cbe-43e1-8c31-8ca0c716688d",
+      "fecha": "2026-10-13T18:41:04.611+00:00",
+      "rif": "V-072020479",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 22896,
+      "monto_saldo": 8300.35,
+      "metodo_pago": "Transferencia",
+      "referencia": "27967847",
+      "recibos": [
+        "CM-I-000554-10-2026"
+      ]
+    },
+    {
+      "id": "cf19f9d2-2d30-4568-b969-4e6ef484dcd1",
+      "fecha": "2026-10-14T18:58:27.891231+00:00",
+      "rif": "J-506795787",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 314482.08,
+      "monto_saldo": 2.080000000016298,
+      "metodo_pago": "Transferencia",
+      "referencia": "65821925",
+      "recibos": [
+        "CM-I-000381-07-2026",
+        "CM-I-000381-08-2026",
+        "CM-I-000381-09-2026",
+        "CM-I-000381-10-2026"
+      ]
+    },
+    {
+      "id": "b1415fe3-5f22-443a-829e-3c4d7765b157",
+      "fecha": "2026-10-15T16:19:10.366+00:00",
+      "rif": "V-093384233",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 55080,
+      "monto_saldo": 55024.4,
+      "metodo_pago": "Transferencia",
+      "referencia": "28189995",
+      "recibos": [
+        "CM-I-000549-09-2026",
+        "CM-I-000549-10-2026"
+      ]
+    },
+    {
+      "id": "57ba7164-a940-45c6-9330-1c0b14543220",
+      "fecha": "2026-10-16T13:04:41.77+00:00",
+      "rif": "J-500251815",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 117489.47,
+      "monto_saldo": 268.5599999999977,
+      "metodo_pago": "Transferencia",
+      "referencia": "65653877",
+      "recibos": [
+        "CM-I-000228-10-2026"
+      ]
+    }
+  ],
+  "mmundo": [
+    {
+      "id": "fbb8c675-e05c-49ad-adcf-21670d7855ea",
+      "fecha": "2026-10-15T13:40:48.692776+00:00",
+      "rif": "J-406143812",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 628.4300000000003,
+      "monto_saldo": 628.4300000000003,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-648632",
+      "recibos": [
+        "CM-I-000062-10-2026"
+      ]
+    },
+    {
+      "id": "865f8997-b716-471d-9b24-51413b4ba12d",
+      "fecha": "2026-09-29T12:30:54.303+00:00",
+      "rif": "V-072020479",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 14654,
+      "monto_saldo": 0.4899999999997817,
+      "metodo_pago": "Transferencia",
+      "referencia": "25043957",
+      "recibos": [
+        "CM-I-000554-09-2026"
+      ]
+    },
+    {
+      "id": "63ef6821-fedf-461d-9c02-3fe5cb6c6dc8",
+      "fecha": "2026-09-30T14:52:13.198122+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1228.7099999999919,
+      "monto_saldo": 1228.7099999999919,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-934103",
+      "recibos": [
+        "CM-I-000010-08-2026"
+      ]
+    },
+    {
+      "id": "91c2a644-dbe2-4571-b3c2-1a014c98773c",
+      "fecha": "2026-10-02T14:27:03.380667+00:00",
+      "rif": "J-406254487",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 418.61999999999534,
+      "monto_saldo": 418.61999999999534,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-225422",
+      "recibos": [
+        "CM-I-000213-10-2026"
+      ]
+    },
+    {
+      "id": "a8d395e6-16d4-4344-a67a-3ca0fbac6200",
+      "fecha": "2026-10-15T17:10:32.449199+00:00",
+      "rif": "J-306395105",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 937.4199999999837,
+      "monto_saldo": 937.4199999999837,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-232335",
+      "recibos": [
+        "CM-I-000058-10-2026"
+      ]
+    },
+    {
+      "id": "41500cbd-ec8c-474c-8b44-0b1a60fd3cb6",
+      "fecha": "2026-10-13T12:33:08.420466+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1228.710000000021,
+      "monto_saldo": 1228.710000000021,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-796789",
+      "recibos": [
+        "CM-I-000010-09-2026",
+        "CM-I-000010-10-2026"
+      ]
+    },
+    {
+      "id": "0d24fdcb-a513-43aa-bf7b-429c83d53e8b",
+      "fecha": "2026-10-13T19:13:45.741862+00:00",
+      "rif": "J-504530115",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 402.8400000000256,
+      "monto_saldo": 402.8400000000256,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-825503",
+      "recibos": []
+    },
+    {
+      "id": "99bd896d-e3d2-4180-8f6a-50982d9a96da",
+      "fecha": "2026-10-14T12:32:26.4753+00:00",
+      "rif": "J-299141879",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1324.640000000014,
+      "monto_saldo": 1324.640000000014,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-148071",
+      "recibos": [
+        "CM-I-000012-10-2026"
+      ]
+    },
+    {
+      "id": "36705648-1d49-4d71-ac24-4d9e5e62a286",
+      "fecha": "2026-10-14T12:36:33.373996+00:00",
+      "rif": "J-306506330",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 3585.9000000000015,
+      "monto_saldo": 3585.9000000000015,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-395042",
+      "recibos": [
+        "CM-I-000013-10-2026"
+      ]
+    },
+    {
+      "id": "1a05d598-43c8-48bf-b71a-02bbba570b66",
+      "fecha": "2026-10-14T12:42:45.500114+00:00",
+      "rif": "J-310937427",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 518.2899999999936,
+      "monto_saldo": 518.2899999999936,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-767183",
+      "recibos": [
+        "CM-I-000017-10-2026"
+      ]
+    },
+    {
+      "id": "b85ef2c8-90c4-4aa8-88fb-9352e3b32fa8",
+      "fecha": "2026-10-14T12:58:50.47931+00:00",
+      "rif": "J-317137663",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 657.8300000000017,
+      "monto_saldo": 657.8300000000017,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-732177",
+      "recibos": [
+        "CM-I-000271-10-2026"
+      ]
+    },
+    {
+      "id": "65b65109-2ef3-472e-9ae6-3196581c4303",
+      "fecha": "2026-10-14T12:42:46.315115+00:00",
+      "rif": "J-310937427",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 76596.35,
+      "monto_saldo": 459.4400000000023,
+      "metodo_pago": "Transferencia",
+      "referencia": "28094190",
+      "recibos": [
+        "CM-I-000017-10-2026"
+      ]
+    },
+    {
+      "id": "24327ddc-70bc-4d28-b1d0-160d7054a205",
+      "fecha": "2026-10-15T16:18:49.349+00:00",
+      "rif": "J-299141879",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 73650.34,
+      "monto_saldo": 1268.0600000000122,
+      "metodo_pago": "Transferencia",
+      "referencia": "28083149",
+      "recibos": [
+        "CM-I-000012-10-2026"
+      ]
+    },
+    {
+      "id": "98b6bc70-9a5d-4bdf-8137-b3e5bbc4cc70",
+      "fecha": "2026-10-01T15:32:48.337+00:00",
+      "rif": "J-316781496",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 70336.87,
+      "monto_saldo": 4.330000000001746,
+      "metodo_pago": "Transferencia",
+      "referencia": "64250196",
+      "recibos": [
+        "CM-I-000036-09-2026"
+      ]
+    },
+    {
+      "id": "6c8148b6-77ca-4518-b870-49c7ef4e659c",
+      "fecha": "2026-10-14T13:38:42.332+00:00",
+      "rif": "J-504530115",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 176510.65,
+      "monto_saldo": 402.8400000000256,
+      "metodo_pago": "Transferencia",
+      "referencia": "28190838",
+      "recibos": []
+    },
+    {
+      "id": "1f347fef-56f4-4575-9b42-e1cfe814733a",
+      "fecha": "2026-09-29T15:40:26.704+00:00",
+      "rif": "J-296486654",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 175842.15,
+      "monto_saldo": 393.5100000000093,
+      "metodo_pago": "Transferencia",
+      "referencia": "25143344",
+      "recibos": [
+        "CM-I-000451-07-2026",
+        "CM-I-000451-08-2026",
+        "CM-I-000451-09-2026"
+      ]
+    },
+    {
+      "id": "86d37997-5ef4-4d96-ad7f-77653f51dfea",
+      "fecha": "2026-10-13T18:40:46.587+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 400090.8,
+      "monto_saldo": 661.6500000000233,
+      "metodo_pago": "Transferencia",
+      "referencia": "27922118",
+      "recibos": [
+        "CM-I-000010-09-2026",
+        "CM-I-000010-10-2026"
+      ]
+    },
+    {
+      "id": "5094d38a-6ee0-4f77-875a-bbccf933087e",
+      "fecha": "2026-10-14T13:34:00.298+00:00",
+      "rif": "J-317137663",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 97218.45,
+      "monto_saldo": 583.1399999999994,
+      "metodo_pago": "Transferencia",
+      "referencia": "28235340",
+      "recibos": [
+        "CM-I-000271-10-2026"
+      ]
+    },
+    {
+      "id": "4c75c5de-e220-490f-a4e3-e7b08f737d1c",
+      "fecha": "2026-09-30T18:41:57.159+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 198555.17,
+      "monto_saldo": 1228.7099999999919,
+      "metodo_pago": "Transferencia",
+      "referencia": "25409462",
+      "recibos": [
+        "CM-I-000010-08-2026"
+      ]
+    },
+    {
+      "id": "140a0c1c-58c9-472d-91c6-31f2e858afdd",
+      "fecha": "2026-09-30T18:51:50.838+00:00",
+      "rif": "J-296963134",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 76259,
+      "monto_saldo": 340.8500000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "63070574",
+      "recibos": [
+        "CM-I-000025-08-2026"
+      ]
+    },
+    {
+      "id": "66d1cab0-80d5-4106-8b0a-a0b29b3be65b",
+      "fecha": "2026-10-05T20:50:35.231+00:00",
+      "rif": "J-403870500",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 1,
+      "monto_saldo": 0.7,
+      "metodo_pago": "Transferencia",
+      "referencia": "26499303",
+      "recibos": [
+        "CM-I-000029-10-2026"
+      ]
+    },
+    {
+      "id": "4bd03ea8-7985-4f94-be3b-dd501c8a3324",
+      "fecha": "2026-10-02T19:48:15.84+00:00",
+      "rif": "J-406254487",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 61276.87,
+      "monto_saldo": 338.0199999999968,
+      "metodo_pago": "Transferencia",
+      "referencia": "24580214",
+      "recibos": [
+        "CM-I-000213-10-2026"
+      ]
+    },
+    {
+      "id": "31c24766-5507-43ef-8ffb-19308596f45f",
+      "fecha": "2026-10-05T20:44:36.495+00:00",
+      "rif": "J-408263939",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29305.23,
+      "monto_saldo": 87.38999999999578,
+      "metodo_pago": "Transferencia",
+      "referencia": "58715535",
+      "recibos": [
+        "CM-I-000074-08-2026",
+        "CM-I-000074-09-2026",
+        "CM-I-000074-10-2026"
+      ]
+    },
+    {
+      "id": "23b65fd2-918a-43a8-b885-623a485a9cee",
+      "fecha": "2026-10-01T15:25:18.544+00:00",
+      "rif": "J-409088324",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 175331.34,
+      "monto_saldo": 135.60000000000582,
+      "metodo_pago": "Transferencia",
+      "referencia": "25361084",
+      "recibos": [
+        "CM-I-000136-06-2026",
+        "CM-I-000136-07-2026",
+        "CM-I-000136-08-2026"
+      ]
+    },
+    {
+      "id": "431bd95e-61d7-44f0-bd91-84e14ee5beb8",
+      "fecha": "2026-10-06T13:57:14.624+00:00",
+      "rif": "J-402734794",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 38265.97,
+      "monto_saldo": 154.4100000000035,
+      "metodo_pago": "Transferencia",
+      "referencia": "26684482",
+      "recibos": [
+        "CM-I-000038-10-2026"
+      ]
+    },
+    {
+      "id": "9d7b42e0-3b41-47a0-898e-7fa5320c17a5",
+      "fecha": "2026-10-15T14:50:27.32+00:00",
+      "rif": "J-406143812",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 50082.23,
+      "monto_saldo": 848.9300000000003,
+      "metodo_pago": "Transferencia",
+      "referencia": "89727999",
+      "recibos": [
+        "CM-I-000062-10-2026"
+      ]
+    },
+    {
+      "id": "ca6e6a29-e78b-44a9-b100-23d3f2c9ed97",
+      "fecha": "2026-10-09T19:33:34.382+00:00",
+      "rif": "J-075760255",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 372,
+      "monto_saldo": 0.10000000000002274,
+      "metodo_pago": "Transferencia",
+      "referencia": "27308953",
+      "recibos": [
+        "CM-I-000117-10-2026"
+      ]
+    },
+    {
+      "id": "c64e5e9a-98e3-456f-b382-3d1bec64465d",
+      "fecha": "2026-10-14T15:31:50.41955+00:00",
+      "rif": "J-305586810",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 85434.4,
+      "monto_saldo": 0.00999999999476131,
+      "metodo_pago": "Transferencia",
+      "referencia": "28093475",
+      "recibos": [
+        "CM-I-000019-10-2026"
+      ]
+    },
+    {
+      "id": "6498c6eb-ce11-43e8-b246-4b25acf51908",
+      "fecha": "2026-10-14T12:36:34.322925+00:00",
+      "rif": "J-306506330",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 55974.26,
+      "monto_saldo": 3542.9000000000015,
+      "metodo_pago": "Transferencia",
+      "referencia": "64868368",
+      "recibos": [
+        "CM-I-000013-10-2026"
+      ]
+    },
+    {
+      "id": "f0b16b71-cb96-4273-b61e-e054344bc617",
+      "fecha": "2026-10-14T15:35:47.199572+00:00",
+      "rif": "J-311585621",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 191490.89,
+      "monto_saldo": 0.010000000009313226,
+      "metodo_pago": "Transferencia",
+      "referencia": "65944564",
+      "recibos": [
+        "CM-I-000018-10-2026"
+      ]
+    },
+    {
+      "id": "d7db01c3-95f1-4350-b6e6-1e4713a56d72",
+      "fecha": "2026-10-14T15:28:54.311401+00:00",
+      "rif": "J-297139362",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 595094.76,
+      "monto_saldo": 0.0400000000372529,
+      "metodo_pago": "Transferencia",
+      "referencia": "28235576",
+      "recibos": [
+        "CM-I-000011-07-2026",
+        "CM-I-000011-08-2026"
+      ]
+    },
+    {
+      "id": "83481c49-fb1b-4d85-9682-a13a5f377372",
+      "fecha": "2026-10-16T12:35:56.2+00:00",
+      "rif": "J-506278197",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 98200.46,
+      "monto_saldo": 432.3600000000006,
+      "metodo_pago": "Transferencia",
+      "referencia": "28233417",
+      "recibos": [
+        "CM-I-000151-09-2026",
+        "CM-I-000151-10-2026"
+      ]
+    },
+    {
+      "id": "fc857d9a-9923-4391-9bdb-1b55681e145b",
+      "fecha": "2026-10-16T12:41:57.629+00:00",
+      "rif": "J-311105255",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 49100.23,
+      "monto_saldo": 216.1800000000003,
+      "metodo_pago": "Transferencia",
+      "referencia": "28231518",
+      "recibos": [
+        "CM-I-000150-10-2026"
+      ]
+    }
+  ],
+  "Administrador": [
+    {
+      "id": "4c536a7b-21a8-41ea-b869-2b8cf641aea3",
+      "fecha": "2026-10-15T16:00:59.809586+00:00",
+      "rif": "J-504515655",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 264.9200000000019,
+      "monto_saldo": 264.9200000000019,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-057264",
+      "recibos": [
+        "CM-I-000309-03-2026",
+        "CM-I-000309-04-2026"
+      ]
+    },
+    {
+      "id": "14cbeda0-2d07-43b6-b8b8-f73b4c780e0e",
+      "fecha": "2026-09-17T20:04:28.27194+00:00",
+      "rif": "J-299177717",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 161349.01,
+      "monto_saldo": 31.900000000023283,
+      "metodo_pago": "Transferencia",
+      "referencia": "22959721",
+      "recibos": [
+        "CM-I-000193-09-2026"
+      ]
+    },
+    {
+      "id": "032bb9f9-7b02-4435-bf2e-0bbc9ce520de",
+      "fecha": "2026-10-15T16:08:02.863+00:00",
+      "rif": "J-504515655",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29330.42,
+      "monto_saldo": 264.9200000000019,
+      "metodo_pago": "Transferencia",
+      "referencia": "80930096",
+      "recibos": [
+        "CM-I-000309-03-2026",
+        "CM-I-000309-04-2026"
+      ]
+    },
+    {
+      "id": "f81ec850-d275-488f-bab9-cd8fc7b56e4a",
+      "fecha": "2026-10-15T16:08:24.935+00:00",
+      "rif": "J-508068769",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 45000,
+      "monto_saldo": 5892.760000000002,
+      "metodo_pago": "Transferencia",
+      "referencia": "28188184",
+      "recibos": [
+        "CM-I-000611-07-2026",
+        "CM-I-000611-08-2026"
+      ]
+    },
+    {
+      "id": "c7b99a32-8c21-4777-bda3-7818dce7c518",
+      "fecha": "2026-10-16T12:43:44.352+00:00",
+      "rif": "G-200099976",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 88380.41,
+      "monto_saldo": 389.13000000000466,
+      "metodo_pago": "Transferencia",
+      "referencia": "00066957",
+      "recibos": [
+        "CM-I-000179-10-2026"
+      ]
+    }
+  ],
+  "Y-Jrangel": [
+    {
+      "id": "e5ef057a-b5df-49d0-adff-780881b4059b",
+      "fecha": "2026-11-06T19:31:54.935797+00:00",
+      "rif": "J-500012438",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 351736,
+      "monto_saldo": 10049.599999999977,
+      "metodo_pago": "Transferencia",
+      "referencia": "01019473",
+      "recibos": []
+    },
+    {
+      "id": "0a020606-b3b3-4fad-91c0-dbf33a17c920",
+      "fecha": "2026-11-06T17:40:47.12348+00:00",
+      "rif": "J-307837519",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 236945.3,
+      "monto_saldo": 2164.470000000001,
+      "metodo_pago": "Transferencia",
+      "referencia": "85369509",
+      "recibos": [
+        "CM-I-000031-11-2026"
+      ]
+    },
+    {
+      "id": "cbcb3288-a964-4dfc-bc92-f33bbf944c0f",
+      "fecha": "2026-11-06T15:14:27.673736+00:00",
+      "rif": "J-504973963",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 347.52,
+      "monto_saldo": 347.52,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-067595",
+      "recibos": [
+        "CM-I-000567-09-2026"
+      ]
+    },
+    {
+      "id": "4d38f7f0-3803-4573-8936-6e540da9cbd2",
+      "fecha": "2026-11-06T15:14:28.700681+00:00",
+      "rif": "J-504973963",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 10060.3,
+      "monto_saldo": 358.21999999999935,
+      "metodo_pago": "Transferencia",
+      "referencia": "09887098",
+      "recibos": [
+        "CM-I-000567-09-2026"
+      ]
+    },
+    {
+      "id": "968b257e-f7a1-4be3-9f34-9858ea42552c",
+      "fecha": "2026-11-06T17:40:46.253561+00:00",
+      "rif": "J-307837519",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 3394.69,
+      "monto_saldo": 3394.69,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-846139",
+      "recibos": [
+        "CM-I-000031-11-2026"
+      ]
+    },
+    {
+      "id": "1cca2eb1-ecc8-407b-b027-23ecfc3e1c69",
+      "fecha": "2026-11-10T17:43:21.540703+00:00",
+      "rif": "J-500012438",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 10049.6,
+      "monto_saldo": 10049.6,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-601386",
+      "recibos": [
+        "CM-I-000565-11-2026"
+      ]
+    },
+    {
+      "id": "b7c8c039-7e1c-48a5-856c-10edcad3a11d",
+      "fecha": "2026-11-10T17:43:22.493698+00:00",
+      "rif": "J-500012438",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 9974.2,
+      "monto_saldo": 1.8189894035458565e-12,
+      "metodo_pago": "Transferencia",
+      "referencia": "30951466",
+      "recibos": [
+        "CM-I-000565-11-2026"
+      ]
+    },
+    {
+      "id": "b2d4f891-a606-4ecc-b0a3-757cbaa220db",
+      "fecha": "2026-11-09T19:48:48.794881+00:00",
+      "rif": "J-409221130",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 92338.8,
+      "monto_saldo": 0.40000000000873115,
+      "metodo_pago": "Transferencia",
+      "referencia": "09293903",
+      "recibos": [
+        "CM-I-000096-04-2026",
+        "CM-I-000096-05-2026"
+      ]
+    },
+    {
+      "id": "4ecc8372-864f-4c03-a927-09b1eb095911",
+      "fecha": "2026-11-13T14:27:04.172691+00:00",
+      "rif": "J-303458041",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 890.5999999999913,
+      "monto_saldo": 890.5999999999913,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-026363",
+      "recibos": [
+        "CM-I-000065-11-2026"
+      ]
+    },
+    {
+      "id": "1c465d03-adf6-4b03-bf02-fe7325817bcd",
+      "fecha": "2026-11-13T17:48:47.998842+00:00",
+      "rif": "J-306395105",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 788.7399999999907,
+      "monto_saldo": 788.7399999999907,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-127852",
+      "recibos": [
+        "CM-I-000058-11-2026"
+      ]
+    },
+    {
+      "id": "44729b04-6d5a-455c-a5a0-aa92cdd7929b",
+      "fecha": "2026-11-13T19:40:47.274568+00:00",
+      "rif": "J-402734794",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 169.18,
+      "monto_saldo": 169.18,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-847120",
+      "recibos": [
+        "CM-I-000038-11-2026"
+      ]
+    },
+    {
+      "id": "d2bccda5-5756-46e1-b6bc-357ec78a62b3",
+      "fecha": "2026-11-16T15:01:08.721794+00:00",
+      "rif": "J-504973963",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 358.22,
+      "monto_saldo": 358.22,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-274817",
+      "recibos": [
+        "CM-I-000567-10-2026",
+        "CM-I-000567-11-2026"
+      ]
+    },
+    {
+      "id": "bb5691a5-1dea-4311-a6e5-eedbca4f8785",
+      "fecha": "2026-11-16T19:00:09.525566+00:00",
+      "rif": "J-409221130",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 118048,
+      "monto_saldo": 33677.70000000001,
+      "metodo_pago": "Transferencia",
+      "referencia": "13860005",
+      "recibos": [
+        "CM-I-000096-06-2026",
+        "CM-I-000096-07-2026",
+        "CM-I-000096-08-2026",
+        "CM-I-000096-09-2026"
+      ]
+    }
+  ],
+  "jguette": [
+    {
+      "id": "d9b1fd11-1e72-4a79-bed4-1db6ebedbca5",
+      "fecha": "2026-09-23T15:46:53.407+00:00",
+      "rif": "J-296948534",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 41041.6,
+      "monto_saldo": 26.56999999999971,
+      "metodo_pago": "Transferencia",
+      "referencia": "24102762",
+      "recibos": [
+        "CM-I-000008-09-2026"
+      ]
+    },
+    {
+      "id": "2b35dd75-190a-46bc-8142-1393fc59d8e6",
+      "fecha": "2026-09-25T13:50:04.334+00:00",
+      "rif": "J-295622651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 93510.05,
+      "monto_saldo": 135.77999999999884,
+      "metodo_pago": "Transferencia",
+      "referencia": "63653271",
+      "recibos": [
+        "CM-I-000009-09-2026"
+      ]
+    },
+    {
+      "id": "0b7150ba-ad18-4ac8-b4cd-a4ca0ec963d0",
+      "fecha": "2026-09-25T18:22:49.703+00:00",
+      "rif": "J-296804001",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 303907.64,
+      "monto_saldo": 441.2399999999907,
+      "metodo_pago": "Transferencia",
+      "referencia": "24543704",
+      "recibos": [
+        "CM-I-000495-06-2026",
+        "CM-I-000495-07-2026",
+        "CM-I-000495-08-2026",
+        "CM-I-000495-09-2026"
+      ]
+    },
+    {
+      "id": "7e866ca5-ec5e-4386-a2b4-080f175704ad",
+      "fecha": "2026-10-06T13:58:55.921+00:00",
+      "rif": "J-502625860",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 441530.46,
+      "monto_saldo": 1781.7300000000396,
+      "metodo_pago": "Transferencia",
+      "referencia": "88930028",
+      "recibos": [
+        "CM-I-000496-02-2026",
+        "CM-I-000496-03-2026",
+        "CM-I-000496-04-2026"
+      ]
+    },
+    {
+      "id": "68fe644f-0306-4c51-9969-79bf54f600dc",
+      "fecha": "2026-09-18T20:03:49.983799+00:00",
+      "rif": "J-309276930",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 329416,
+      "monto_saldo": 106505.09,
+      "metodo_pago": "Transferencia",
+      "referencia": "8409717",
+      "recibos": [
+        "CM-I-000089-07-2026"
+      ]
+    },
+    {
+      "id": "275acae8-775c-4c8f-8922-b2049bdfdb41",
+      "fecha": "2026-09-21T18:29:25.246179+00:00",
+      "rif": "J-502537651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 684375.6,
+      "monto_saldo": 2510.439999999944,
+      "metodo_pago": "Transferencia",
+      "referencia": "23121108",
+      "recibos": [
+        "CM-I-000155-08-2026",
+        "CM-I-000155-09-2026"
+      ]
+    },
+    {
+      "id": "50ab03ee-2c6b-45d3-a1ed-ced327bed780",
+      "fecha": "2026-09-24T16:02:55.034+00:00",
+      "rif": "J-293866359",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 416424.8,
+      "monto_saldo": 12.869999999995343,
+      "metodo_pago": "Transferencia",
+      "referencia": "26914400",
+      "recibos": [
+        "CM-I-000295-09-2026"
+      ]
+    },
+    {
+      "id": "a3457535-6739-45a4-82bf-0ae4cd0d3c7d",
+      "fecha": "2026-09-25T13:50:50.063+00:00",
+      "rif": "J-294656820",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 219170.95,
+      "monto_saldo": 325,
+      "metodo_pago": "Transferencia",
+      "referencia": "63468663",
+      "recibos": [
+        "CM-I-000284-09-2026"
+      ]
+    },
+    {
+      "id": "3ad97beb-b0ae-4723-a1b9-ddd2b1acb4d7",
+      "fecha": "2026-10-13T18:41:37.523+00:00",
+      "rif": "J-403983348",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 262695.15,
+      "monto_saldo": 27014.050000000017,
+      "metodo_pago": "Transferencia",
+      "referencia": "27582379",
+      "recibos": [
+        "CM-I-000638-01-2024",
+        "CM-I-000638-02-2024"
+      ]
+    },
+    {
+      "id": "62e3c578-bc68-4f9e-8f26-66435a35d7d0",
+      "fecha": "2026-09-18T14:35:24.212174+00:00",
+      "rif": "J-309276930",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 329416,
+      "monto_saldo": 106505.09,
+      "metodo_pago": "Transferencia",
+      "referencia": "98409717",
+      "recibos": [
+        "CM-I-000089-07-2026"
+      ]
+    },
+    {
+      "id": "e1d98246-de1f-4e56-9c03-dd6ae465f192",
+      "fecha": "2026-09-24T16:02:27.574+00:00",
+      "rif": "J-502537651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 312857.42,
+      "monto_saldo": 1157.2600000000093,
+      "metodo_pago": "Transferencia",
+      "referencia": "23121542",
+      "recibos": [
+        "CM-I-000156-08-2026",
+        "CM-I-000156-09-2026"
+      ]
+    },
+    {
+      "id": "a6e174bc-ed17-4ccf-9489-8caadadae74a",
+      "fecha": "2026-09-25T13:50:22.34+00:00",
+      "rif": "J-306506330",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 58765.89,
+      "monto_saldo": 3324.9199999999983,
+      "metodo_pago": "Transferencia",
+      "referencia": "24389277",
+      "recibos": [
+        "CM-I-000013-09-2026"
+      ]
+    },
+    {
+      "id": "71e9c335-e2a0-4b66-b334-2115e7edafb3",
+      "fecha": "2026-09-23T20:17:30.78+00:00",
+      "rif": "J-313796883",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 384228.01,
+      "monto_saldo": 444.53000000002794,
+      "metodo_pago": "Transferencia",
+      "referencia": "23216337",
+      "recibos": [
+        "CM-I-000116-09-2026"
+      ]
+    },
+    {
+      "id": "6399ce9b-197e-4ca4-be72-e03c37448d95",
+      "fecha": "2026-09-29T15:41:13.305+00:00",
+      "rif": "J-308570478",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 41029.84,
+      "monto_saldo": 91.81999999999971,
+      "metodo_pago": "Transferencia",
+      "referencia": "82802623",
+      "recibos": [
+        "CM-I-000454-09-2026"
+      ]
+    },
+    {
+      "id": "ff590a1a-9f49-4888-8574-b7508d94339e",
+      "fecha": "2026-09-29T17:53:48.362+00:00",
+      "rif": "J-294552714",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 34191.53,
+      "monto_saldo": 76.51000000000204,
+      "metodo_pago": "Transferencia",
+      "referencia": "64117409",
+      "recibos": [
+        "CM-I-000319-07-2026"
+      ]
+    },
+    {
+      "id": "5900fc85-701d-45d7-ad53-486b824630cd",
+      "fecha": "2026-09-30T18:35:23.192+00:00",
+      "rif": "J-298551488",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 161188.65,
+      "monto_saldo": 592.5499999999884,
+      "metodo_pago": "Transferencia",
+      "referencia": "25401475",
+      "recibos": [
+        "CM-I-000002-09-2026"
+      ]
+    },
+    {
+      "id": "83f1330e-e4b9-498a-b9c1-f00aa144c51d",
+      "fecha": "2026-09-30T18:50:43.814+00:00",
+      "rif": "V-131162770",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 43000,
+      "monto_saldo": 13800.71,
+      "metodo_pago": "Transferencia",
+      "referencia": "39170014",
+      "recibos": [
+        "CM-I-000307-02-2026"
+      ]
+    },
+    {
+      "id": "7db14c74-7894-4524-83c0-119d567c1698",
+      "fecha": "2026-10-06T13:58:17.072+00:00",
+      "rif": "J-504588970",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 318833.11,
+      "monto_saldo": 1236.7999999999884,
+      "metodo_pago": "Transferencia",
+      "referencia": "64896209",
+      "recibos": [
+        "CM-I-000200-09-2026"
+      ]
+    },
+    {
+      "id": "9ece9bd5-dd28-4909-950d-720411772bd2",
+      "fecha": "2026-10-15T19:06:22.638034+00:00",
+      "rif": "J-504748510",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 176.61999999999898,
+      "monto_saldo": 176.61999999999898,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-182362",
+      "recibos": [
+        "CM-I-000304-10-2026"
+      ]
+    },
+    {
+      "id": "4ed77ccf-1eac-42cd-b1bc-0d9d677d919c",
+      "fecha": "2026-10-06T13:57:31.592+00:00",
+      "rif": "V-114270586",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 9811.79,
+      "monto_saldo": 39.600000000000364,
+      "metodo_pago": "Transferencia",
+      "referencia": "90165003",
+      "recibos": [
+        "CM-I-000618-09-2026"
+      ]
+    },
+    {
+      "id": "095169be-5d02-45d6-a3a6-bd1731fc513f",
+      "fecha": "2026-10-08T13:15:29.871+00:00",
+      "rif": "J-306019367",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 270403.77,
+      "monto_saldo": 5.820766091346741e-11,
+      "metodo_pago": "Transferencia",
+      "referencia": "66922020",
+      "recibos": [
+        "CM-I-000028-08-2026",
+        "CM-I-000028-09-2026"
+      ]
+    },
+    {
+      "id": "018144a7-2166-4332-9066-349218d7f583",
+      "fecha": "2026-10-09T13:41:46.165+00:00",
+      "rif": "J-296892555",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 397377.42,
+      "monto_saldo": 850.4699999999721,
+      "metodo_pago": "Transferencia",
+      "referencia": "27218257",
+      "recibos": [
+        "CM-I-000034-10-2026"
+      ]
+    },
+    {
+      "id": "db29d4aa-1606-49af-9a6a-ccb20edfed50",
+      "fecha": "2026-10-09T14:18:15.773+00:00",
+      "rif": "J-309277634",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 241369.99,
+      "monto_saldo": 516.5799999999872,
+      "metodo_pago": "Transferencia",
+      "referencia": "27138511",
+      "recibos": [
+        "CM-I-000188-10-2026"
+      ]
+    },
+    {
+      "id": "f334dbf5-a2d0-45a3-9acd-3c929c9487a4",
+      "fecha": "2026-10-09T13:48:04.91+00:00",
+      "rif": "V-095038014",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 49213.14,
+      "monto_saldo": 182.40000000000146,
+      "metodo_pago": "Transferencia",
+      "referencia": "19172036",
+      "recibos": [
+        "CM-I-000437-09-2026",
+        "CM-I-000437-10-2026"
+      ]
+    },
+    {
+      "id": "91b8ab7c-1ced-4785-ba1e-d4f1b49493ae",
+      "fecha": "2026-10-16T12:50:51.85+00:00",
+      "rif": "J-504748510",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 19553.62,
+      "monto_saldo": 176.61999999999898,
+      "metodo_pago": "Transferencia",
+      "referencia": "81796311",
+      "recibos": [
+        "CM-I-000304-10-2026"
+      ]
+    },
+    {
+      "id": "a211b66c-4bca-44f4-a88e-903b161c1fa0",
+      "fecha": "2026-10-16T12:59:25.991+00:00",
+      "rif": "J-504156051",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 58920.28,
+      "monto_saldo": 259.41999999999825,
+      "metodo_pago": "Transferencia",
+      "referencia": "46672536",
+      "recibos": [
+        "CM-I-000268-09-2026",
+        "CM-I-000268-10-2026"
+      ]
+    }
+  ],
+  "dzara": [
+    {
+      "id": "ace403ee-7bdc-4cf2-9523-cf3c06924364",
+      "fecha": "2026-09-24T19:50:12.433526+00:00",
+      "rif": "J-309276930",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 218306.25,
+      "monto_saldo": 218306.25,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-411990",
+      "recibos": [
+        "CM-I-000089-08-2026"
+      ]
+    },
+    {
+      "id": "95299187-7b3e-4dc5-8bd4-9730e97808bf",
+      "fecha": "2026-10-01T18:39:11.287454+00:00",
+      "rif": "J-403744076",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 70.63,
+      "monto_saldo": 70.63,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "---",
+      "recibos": [
+        "CM-I-000401-06-2026"
+      ]
+    }
+  ],
+  "E-earanguren": [
+    {
+      "id": "e6175f6b-cddb-49f6-b84f-ee8b6701b56a",
+      "fecha": "2026-11-03T17:27:04.595288+00:00",
+      "rif": "J-293866359",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 215735.24,
+      "monto_saldo": 477.1699999999837,
+      "metodo_pago": "Transferencia",
+      "referencia": "56188580",
+      "recibos": []
+    },
+    {
+      "id": "f4b59cb6-cb49-43cc-b21b-6ede67927ba7",
+      "fecha": "2026-11-02T20:06:02.156718+00:00",
+      "rif": "J-409937437",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1375.460000000021,
+      "monto_saldo": 1375.460000000021,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-962166",
+      "recibos": [
+        "CM-I-000301-10-2026"
+      ]
+    },
+    {
+      "id": "85090676-8efe-4f59-b842-4763baf01a5d",
+      "fecha": "2026-11-09T14:10:16.024646+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 204242.76,
+      "monto_saldo": 1715.039999999979,
+      "metodo_pago": "Transferencia",
+      "referencia": "33816029",
+      "recibos": [
+        "CM-I-000010-11-2026"
+      ]
+    },
+    {
+      "id": "004f832f-54a6-42bb-8e22-18bd89af0a73",
+      "fecha": "2026-11-03T18:16:41.306387+00:00",
+      "rif": "J-301370139",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 342.02,
+      "monto_saldo": 342.02,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "---",
+      "recibos": [
+        "CM-I-000260-11-2026"
+      ]
+    },
+    {
+      "id": "fde1d35d-4184-4368-930e-05ca04c8deac",
+      "fecha": "2026-11-03T18:27:18.097027+00:00",
+      "rif": "J-001771328",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1858.41,
+      "monto_saldo": 1858.41,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-438015",
+      "recibos": [
+        "CM-I-000264-11-2026"
+      ]
+    },
+    {
+      "id": "3f4e0e5e-87a8-4969-92f7-cdaa24ad1f34",
+      "fecha": "2026-11-02T20:06:03.327738+00:00",
+      "rif": "J-409937437",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 204801.66,
+      "monto_saldo": 1375.460000000021,
+      "metodo_pago": "Transferencia",
+      "referencia": "32332366",
+      "recibos": [
+        "CM-I-000301-10-2026"
+      ]
+    },
+    {
+      "id": "5ee40d9d-822a-4d0a-8fd5-87fce1e156c4",
+      "fecha": "2026-11-02T20:00:14.787244+00:00",
+      "rif": "V-030883507",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 83429.72,
+      "monto_saldo": 321.8000000000029,
+      "metodo_pago": "Transferencia",
+      "referencia": "31825404",
+      "recibos": [
+        "CM-I-000258-02-2026",
+        "CM-I-000258-03-2026",
+        "CM-I-000258-04-2026",
+        "CM-I-000258-05-2026"
+      ]
+    },
+    {
+      "id": "38b20ce6-eb8b-440f-939a-4ddaf6b4876f",
+      "fecha": "2026-11-03T18:27:19.227734+00:00",
+      "rif": "J-001771328",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 69257,
+      "monto_saldo": 1260.8600000000006,
+      "metodo_pago": "Transferencia",
+      "referencia": "79977866",
+      "recibos": [
+        "CM-I-000264-11-2026"
+      ]
+    },
+    {
+      "id": "dbac0138-3279-4c17-955a-0eecf5213272",
+      "fecha": "2026-10-30T18:03:07.317064+00:00",
+      "rif": "J-305633770",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 41714.86,
+      "monto_saldo": 17.25,
+      "metodo_pago": "Transferencia",
+      "referencia": "45843556",
+      "recibos": [
+        "CM-I-000005-09-2026"
+      ]
+    },
+    {
+      "id": "0618cb47-c4bb-440e-9bd9-5e00a091fc68",
+      "fecha": "2026-10-28T14:53:38.220481+00:00",
+      "rif": "J-307837519",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 234905.98,
+      "monto_saldo": 342.570000000007,
+      "metodo_pago": "Transferencia",
+      "referencia": "60143782",
+      "recibos": [
+        "CM-I-000031-10-2026"
+      ]
+    },
+    {
+      "id": "5a695fbf-589f-484a-bb04-be8a56c8d6eb",
+      "fecha": "2026-10-27T12:03:51.844151+00:00",
+      "rif": "J-508068769",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 6277.199999999997,
+      "monto_saldo": 6277.199999999997,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-631201",
+      "recibos": [
+        "CM-I-000611-09-2026",
+        "CM-I-000611-10-2026"
+      ]
+    },
+    {
+      "id": "62f5c5fd-cc4b-4b87-9a3c-4ac7970a81c3",
+      "fecha": "2026-10-29T14:40:00.916015+00:00",
+      "rif": "J-401386008",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 117261.7,
+      "monto_saldo": 0.09999999999126885,
+      "metodo_pago": "Transferencia",
+      "referencia": "22853140",
+      "recibos": [
+        "CM-I-000134-09-2026"
+      ]
+    },
+    {
+      "id": "82cacb5a-32fb-4318-9cf6-0c841d115f6c",
+      "fecha": "2026-10-19T15:31:28.634169+00:00",
+      "rif": "J-298503211",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 294029.67,
+      "monto_saldo": 0.010000000009313226,
+      "metodo_pago": "Transferencia",
+      "referencia": "00455659",
+      "recibos": [
+        "CM-I-000360-09-2026",
+        "CM-I-000360-10-2026"
+      ]
+    },
+    {
+      "id": "8ca3d919-8e80-4175-a3e7-55f82685d211",
+      "fecha": "2026-10-29T14:44:03.280998+00:00",
+      "rif": "J-401386008",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 117321.71,
+      "monto_saldo": 0.11000000000058208,
+      "metodo_pago": "Transferencia",
+      "referencia": "28584815",
+      "recibos": [
+        "CM-I-000134-09-2026",
+        "CM-I-000134-10-2026"
+      ]
+    },
+    {
+      "id": "0f1fef59-bd4a-4af2-9c71-66fa46214607",
+      "fecha": "2026-10-30T18:57:26.885167+00:00",
+      "rif": "J-502040137",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 275.22000000000116,
+      "monto_saldo": 275.22000000000116,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-646844",
+      "recibos": [
+        "CM-I-000255-08-2026"
+      ]
+    },
+    {
+      "id": "b2c0882f-f83e-4be7-a878-d82281fb2d13",
+      "fecha": "2026-11-03T19:09:44.320725+00:00",
+      "rif": "J-308395056",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 588.6600000000035,
+      "monto_saldo": 588.6600000000035,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-984307",
+      "recibos": [
+        "CM-I-000616-11-2026"
+      ]
+    },
+    {
+      "id": "4212f6aa-72d0-48f0-bdc4-894ce48e92cd",
+      "fecha": "2026-10-27T12:03:53.176207+00:00",
+      "rif": "J-508068769",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 39728,
+      "monto_saldo": 6276.759999999995,
+      "metodo_pago": "Transferencia",
+      "referencia": "30406231",
+      "recibos": [
+        "CM-I-000611-09-2026",
+        "CM-I-000611-10-2026"
+      ]
+    },
+    {
+      "id": "e0ffb7df-d4e5-4fd5-976a-3be14ce9fa0c",
+      "fecha": "2026-10-30T18:57:28.176025+00:00",
+      "rif": "J-502040137",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 24734.72,
+      "monto_saldo": 189.94000000000233,
+      "metodo_pago": "Transferencia",
+      "referencia": "34433137",
+      "recibos": [
+        "CM-I-000255-08-2026"
+      ]
+    },
+    {
+      "id": "f5f80834-5052-4ac0-9a2b-80998de3e65f",
+      "fecha": "2026-11-03T19:09:45.435217+00:00",
+      "rif": "J-308395056",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 113763.13,
+      "monto_saldo": 588.6600000000035,
+      "metodo_pago": "Transferencia",
+      "referencia": "32601478",
+      "recibos": [
+        "CM-I-000616-11-2026"
+      ]
+    },
+    {
+      "id": "66fa3cbf-2448-49b8-9f92-00178d60073e",
+      "fecha": "2026-11-05T18:46:06.047811+00:00",
+      "rif": "J-304402520",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 15090.45,
+      "monto_saldo": 214.86000000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "68543767",
+      "recibos": [
+        "CM-I-000508-11-2026"
+      ]
+    },
+    {
+      "id": "82b3e70b-61f2-46d2-a365-3a3d22a976c8",
+      "fecha": "2026-11-05T20:01:05.985357+00:00",
+      "rif": "J-316890457",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 523.3899999999994,
+      "monto_saldo": 523.3899999999994,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-865957",
+      "recibos": [
+        "CM-I-000602-11-2026"
+      ]
+    },
+    {
+      "id": "9d78b523-0a25-42b7-bb04-c64cf6bc60a2",
+      "fecha": "2026-11-05T13:57:37.297818+00:00",
+      "rif": "J-500251815",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 268.5599999999977,
+      "monto_saldo": 268.5599999999977,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-059454",
+      "recibos": [
+        "CM-Inmueble 2-11-2026",
+        "CM-Inmueble 1-11-2026"
+      ]
+    },
+    {
+      "id": "18d31e84-b7ef-46f9-be16-5ad520f5a2c2",
+      "fecha": "2026-11-06T18:10:08.911521+00:00",
+      "rif": "J-001405089",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1834,
+      "monto_saldo": 1834,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-608790",
+      "recibos": [
+        "CM-I-000246-10-2026"
+      ]
+    },
+    {
+      "id": "77f92ce5-397e-4848-8b0c-45cffed06761",
+      "fecha": "2026-11-05T20:01:06.94499+00:00",
+      "rif": "J-316890457",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 30180.9,
+      "monto_saldo": 523.3899999999994,
+      "metodo_pago": "Transferencia",
+      "referencia": "32439614",
+      "recibos": [
+        "CM-I-000602-11-2026"
+      ]
+    },
+    {
+      "id": "dd189b2a-7227-4d38-a490-f77679e7b07e",
+      "fecha": "2026-11-09T14:10:15.078215+00:00",
+      "rif": "J-297860061",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1715.039999999979,
+      "monto_saldo": 1715.039999999979,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-421351",
+      "recibos": [
+        "CM-I-000010-11-2026"
+      ]
+    },
+    {
+      "id": "fd9e91bb-7054-4cab-a2d7-cf9e006450b4",
+      "fecha": "2026-11-05T18:46:04.300738+00:00",
+      "rif": "J-304402520",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 214.86000000000013,
+      "monto_saldo": 214.86000000000013,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-364204",
+      "recibos": [
+        "CM-I-000508-11-2026"
+      ]
+    },
+    {
+      "id": "76cbca31-1073-4393-9275-5f28316168e4",
+      "fecha": "2026-11-05T13:57:39.042503+00:00",
+      "rif": "J-500251815",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 135814.05,
+      "monto_saldo": 268.55999999996857,
+      "metodo_pago": "Transferencia",
+      "referencia": "68523159",
+      "recibos": [
+        "CM-Inmueble 2-11-2026",
+        "CM-Inmueble 1-11-2026"
+      ]
+    },
+    {
+      "id": "3361a5cd-7b48-4d29-a587-1047b3603977",
+      "fecha": "2026-11-06T13:20:41.996575+00:00",
+      "rif": "J-501478651",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 185.55000000000072,
+      "monto_saldo": 185.55000000000072,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-243412",
+      "recibos": [
+        "CM-I-000240-11-2026"
+      ]
+    },
+    {
+      "id": "7b9e0513-2c10-4688-ae90-f7d559b30bb4",
+      "fecha": "2026-11-06T18:10:10.421762+00:00",
+      "rif": "J-001405089",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 140694.4,
+      "monto_saldo": 1834,
+      "metodo_pago": "Transferencia",
+      "referencia": "00823669",
+      "recibos": [
+        "CM-I-000246-10-2026"
+      ]
+    },
+    {
+      "id": "38058a9b-8cbf-40be-8a07-8dcc313b9598",
+      "fecha": "2026-10-22T17:34:53.881646+00:00",
+      "rif": "V-114270586",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 131.09000000000015,
+      "monto_saldo": 131.09000000000015,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-493353",
+      "recibos": [
+        "CM-I-000618-10-2026"
+      ]
+    },
+    {
+      "id": "ccf55417-76be-44db-a9a6-a67c157da257",
+      "fecha": "2026-10-22T17:34:54.773753+00:00",
+      "rif": "V-114270586",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 9911.64,
+      "monto_saldo": 110.61999999999898,
+      "metodo_pago": "Transferencia",
+      "referencia": "56489446",
+      "recibos": [
+        "CM-I-000618-10-2026"
+      ]
+    },
+    {
+      "id": "8f050480-7851-459d-8fde-92aa5483aee9",
+      "fecha": "2026-11-03T19:34:37.282462+00:00",
+      "rif": "J-401386008",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 57406.75,
+      "monto_saldo": 57406.75,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "---",
+      "recibos": [
+        "CM-I-000134-10-2026"
+      ]
+    },
+    {
+      "id": "1e42ec36-6574-413f-9bac-1894962858f7",
+      "fecha": "2026-11-06T13:20:43.431831+00:00",
+      "rif": "J-501478651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 25150.75,
+      "monto_saldo": 212.29999999999927,
+      "metodo_pago": "Transferencia",
+      "referencia": "33256402",
+      "recibos": [
+        "CM-I-000240-11-2026"
+      ]
+    },
+    {
+      "id": "44add2c6-7863-4acd-a598-b6f64cd69f6c",
+      "fecha": "2026-11-06T14:50:40.972357+00:00",
+      "rif": "J-312248262",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 117.15999999999985,
+      "monto_saldo": 117.15999999999985,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-642450",
+      "recibos": [
+        "CM-I-000563-10-2026"
+      ]
+    },
+    {
+      "id": "1beaf9a9-680b-474a-b14f-63304a371c19",
+      "fecha": "2026-10-26T18:31:48.88949+00:00",
+      "rif": "J-294552714",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 309.08000000000175,
+      "monto_saldo": 309.08000000000175,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-508733",
+      "recibos": [
+        "CM-I-000319-08-2026"
+      ]
+    },
+    {
+      "id": "84f63b62-08d6-4872-90db-5acd2a3012c1",
+      "fecha": "2026-10-26T18:31:50.050223+00:00",
+      "rif": "J-294552714",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 34762.39,
+      "monto_saldo": 309.08000000000175,
+      "metodo_pago": "Transferencia",
+      "referencia": "67180561",
+      "recibos": [
+        "CM-I-000319-08-2026"
+      ]
+    },
+    {
+      "id": "c2dae8e4-4287-4760-b211-7ba0c01a1196",
+      "fecha": "2026-10-29T19:54:06.837281+00:00",
+      "rif": "J-410915340",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 24830.28,
+      "monto_saldo": 95.55999999999767,
+      "metodo_pago": "Transferencia",
+      "referencia": "05670199",
+      "recibos": [
+        "CM-I-000386-10-2026"
+      ]
+    },
+    {
+      "id": "d57a8b7b-8d92-45d9-bb52-82734a14d2cf",
+      "fecha": "2026-11-02T12:56:20.34822+00:00",
+      "rif": "J-298887907",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1244.4199999999837,
+      "monto_saldo": 1244.4199999999837,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-186603",
+      "recibos": [
+        "CM-I-000388-10-2026"
+      ]
+    },
+    {
+      "id": "c4d120e2-299d-486b-97e0-0c6a410ce568",
+      "fecha": "2026-10-29T19:56:26.996219+00:00",
+      "rif": "J-409974537",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 24830.28,
+      "monto_saldo": 95.55999999999767,
+      "metodo_pago": "Transferencia",
+      "referencia": "05669046",
+      "recibos": [
+        "CM-I-000390-10-2026"
+      ]
+    },
+    {
+      "id": "232c4d41-2394-47af-8785-603fca9241a9",
+      "fecha": "2026-11-02T12:56:22.060621+00:00",
+      "rif": "J-298887907",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 235879.29,
+      "monto_saldo": 2145.959999999992,
+      "metodo_pago": "Transferencia",
+      "referencia": "31500977",
+      "recibos": [
+        "CM-I-000388-10-2026"
+      ]
+    },
+    {
+      "id": "64de0a14-3f9c-44f9-840e-d366359a642f",
+      "fecha": "2026-11-03T17:27:03.317048+00:00",
+      "rif": "J-293866359",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 477.16999999999825,
+      "monto_saldo": 477.16999999999825,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-823199",
+      "recibos": []
+    },
+    {
+      "id": "740e72ab-cc94-4e0f-9c5f-dc089edf7980",
+      "fecha": "2026-11-09T19:22:19.689406+00:00",
+      "rif": "J-294656820",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1355.2000000000116,
+      "monto_saldo": 1355.2000000000116,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-139588",
+      "recibos": [
+        "CM-I-000284-11-2026"
+      ]
+    },
+    {
+      "id": "7ea09678-21e5-46d6-bd17-826bd715947e",
+      "fecha": "2026-11-10T12:46:25.776382+00:00",
+      "rif": "J-404677119",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 390.4100000000035,
+      "monto_saldo": 390.4100000000035,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-786372",
+      "recibos": [
+        "CM-I-000283-11-2026"
+      ]
+    },
+    {
+      "id": "6caa69f0-60f3-4a6c-b8eb-e1738ca226c4",
+      "fecha": "2026-11-10T12:51:33.334674+00:00",
+      "rif": "J-297910417",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 260.2800000000061,
+      "monto_saldo": 260.2800000000061,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-093957",
+      "recibos": [
+        "CM-I-000290-11-2026"
+      ]
+    },
+    {
+      "id": "49b41141-faff-4d2a-af0c-8b7a52967ed5",
+      "fecha": "2026-11-10T12:51:35.289045+00:00",
+      "rif": "J-297910417",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 60361.8,
+      "monto_saldo": 225.48000000001048,
+      "metodo_pago": "Transferencia",
+      "referencia": "32529290",
+      "recibos": [
+        "CM-I-000290-11-2026"
+      ]
+    },
+    {
+      "id": "5eac2840-fdd2-4cfb-9580-563b03915707",
+      "fecha": "2026-11-10T12:46:27.840311+00:00",
+      "rif": "J-404677119",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 7863.59,
+      "monto_saldo": 390.4100000000035,
+      "metodo_pago": "Transferencia",
+      "referencia": "69144547",
+      "recibos": [
+        "CM-I-000283-11-2026"
+      ]
+    },
+    {
+      "id": "64bc2c2d-bdc7-4b6f-a4c1-1108610a74bd",
+      "fecha": "2026-11-09T19:22:20.885606+00:00",
+      "rif": "J-294656820",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 225267.75,
+      "monto_saldo": 1355.2000000000116,
+      "metodo_pago": "Transferencia",
+      "referencia": "69090055",
+      "recibos": [
+        "CM-I-000284-11-2026"
+      ]
+    },
+    {
+      "id": "71f1298a-65af-45f9-9699-5e7a93eeb77a",
+      "fecha": "2026-11-11T12:35:49.751892+00:00",
+      "rif": "J-410370513",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 154.90999999999985,
+      "monto_saldo": 154.90999999999985,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-551248",
+      "recibos": [
+        "CM-I-000257-11-2026"
+      ]
+    },
+    {
+      "id": "f9327708-1631-4c20-bc5a-22f54409b476",
+      "fecha": "2026-11-11T12:35:50.83294+00:00",
+      "rif": "J-410370513",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 30148.8,
+      "monto_saldo": 64.90999999999985,
+      "metodo_pago": "Transferencia",
+      "referencia": "56490799",
+      "recibos": [
+        "CM-I-000257-11-2026"
+      ]
+    },
+    {
+      "id": "98e7de91-74d4-4de4-bc78-0042651e9aff",
+      "fecha": "2026-11-13T14:43:48.59586+00:00",
+      "rif": "J-305586810",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 449.2399999999907,
+      "monto_saldo": 449.2399999999907,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-029914",
+      "recibos": [
+        "CM-I-000019-11-2026"
+      ]
+    },
+    {
+      "id": "3d5bbadb-2f30-4c75-986d-3738920ef2db",
+      "fecha": "2026-11-13T14:53:38.782868+00:00",
+      "rif": "J-299141879",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1268.0599999999977,
+      "monto_saldo": 1268.0599999999977,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-620176",
+      "recibos": [
+        "CM-I-000012-11-2026"
+      ]
+    },
+    {
+      "id": "a9b0eed8-0002-4e2c-8be7-959801f8ab8e",
+      "fecha": "2026-11-13T14:57:37.819646+00:00",
+      "rif": "J-307037350",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 255.13000000000466,
+      "monto_saldo": 255.13000000000466,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-859152",
+      "recibos": [
+        "CM-I-000270-11-2026"
+      ]
+    },
+    {
+      "id": "da41d29d-b184-4e0b-a331-f09a4bf3970b",
+      "fecha": "2026-11-13T15:04:25.424677+00:00",
+      "rif": "J-317137663",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 583.1399999999994,
+      "monto_saldo": 583.1399999999994,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-266775",
+      "recibos": [
+        "CM-I-000271-11-2026"
+      ]
+    },
+    {
+      "id": "9574819b-a34f-48ee-bdf5-56e3493acf48",
+      "fecha": "2026-11-13T15:16:58.587221+00:00",
+      "rif": "J-505093916",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1005.43,
+      "monto_saldo": 1005.43,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-020002",
+      "recibos": [
+        "CM-I-000202-11-2026"
+      ]
+    },
+    {
+      "id": "b61b4f03-f9c8-40fd-843e-b4b35d967394",
+      "fecha": "2026-11-13T15:50:48.366864+00:00",
+      "rif": "J-306506330",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 3542.9000000000015,
+      "monto_saldo": 3542.9000000000015,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-049732",
+      "recibos": [
+        "CM-I-000013-11-2026"
+      ]
+    },
+    {
+      "id": "c8cc21f5-5805-4bea-b340-c4ef237f63e9",
+      "fecha": "2026-11-13T15:50:49.586754+00:00",
+      "rif": "J-306506330",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 57198.93,
+      "monto_saldo": 3209.4500000000044,
+      "metodo_pago": "Transferencia",
+      "referencia": "72935138",
+      "recibos": [
+        "CM-I-000013-11-2026"
+      ]
+    },
+    {
+      "id": "308d250a-614c-4218-82a6-8d486f0e896d",
+      "fecha": "2026-11-13T14:57:38.905796+00:00",
+      "rif": "J-307037350",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 114809.63,
+      "monto_saldo": 1.4551915228366852e-11,
+      "metodo_pago": "Transferencia",
+      "referencia": "34802482",
+      "recibos": [
+        "CM-I-000270-11-2026"
+      ]
+    },
+    {
+      "id": "94d4cca3-e4c3-4f6a-b27e-b6e7511be10c",
+      "fecha": "2026-11-16T12:13:19.820743+00:00",
+      "rif": "J-316781496",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1539.2900000000018,
+      "monto_saldo": 1539.2900000000018,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-202645",
+      "recibos": [
+        "CM-I-000036-11-2026"
+      ]
+    },
+    {
+      "id": "c3baa768-948c-494a-864e-86cd6a734ed6",
+      "fecha": "2026-11-16T12:13:21.739423+00:00",
+      "rif": "J-316781496",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 72672.48,
+      "monto_saldo": 1451.449999999997,
+      "metodo_pago": "Transferencia",
+      "referencia": "75912451",
+      "recibos": [
+        "CM-I-000036-11-2026"
+      ]
+    },
+    {
+      "id": "c01f2e55-8dcf-46cb-941b-d3d049f974ea",
+      "fecha": "2026-11-16T12:31:42.485192+00:00",
+      "rif": "J-308570478",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 464.88999999999214,
+      "monto_saldo": 464.88999999999214,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-308244",
+      "recibos": [
+        "CM-I-000454-11-2026"
+      ]
+    },
+    {
+      "id": "9e004138-baf1-498e-ba64-c4f74d705086",
+      "fecha": "2026-11-16T14:52:13.827157+00:00",
+      "rif": "J-311585621",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2717.24000000002,
+      "monto_saldo": 2717.24000000002,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-739711",
+      "recibos": [
+        "CM-I-000018-11-2026"
+      ]
+    },
+    {
+      "id": "4d8866cb-0f2a-458c-be79-8152a4a40f20",
+      "fecha": "2026-11-16T12:31:44.192097+00:00",
+      "rif": "J-308570478",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 42392.28,
+      "monto_saldo": 413.6499999999942,
+      "metodo_pago": "Transferencia",
+      "referencia": "18209544",
+      "recibos": [
+        "CM-I-000454-11-2026"
+      ]
+    },
+    {
+      "id": "0f07de2f-dade-4500-ae7e-dcd503359370",
+      "fecha": "2026-11-16T15:28:51.942962+00:00",
+      "rif": "J-401337031",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 177.78,
+      "monto_saldo": 177.78,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-937800",
+      "recibos": [
+        "CM-I-000606-11-2026"
+      ]
+    },
+    {
+      "id": "0eb643b3-9d5d-4ebc-8a67-e4e60afd17b5",
+      "fecha": "2026-11-16T17:31:11.896328+00:00",
+      "rif": "J-296532729",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1071.61,
+      "monto_saldo": 1071.61,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-271797",
+      "recibos": [
+        "CM-I-000286-11-2026"
+      ]
+    },
+    {
+      "id": "4c9fa977-d64e-45a6-ad03-cc6f71331b3e",
+      "fecha": "2026-11-16T17:31:13.28235+00:00",
+      "rif": "J-296532729",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 81282.69,
+      "monto_saldo": 498.9400000000023,
+      "metodo_pago": "Transferencia",
+      "referencia": "80725487",
+      "recibos": [
+        "CM-I-000286-11-2026"
+      ]
+    },
+    {
+      "id": "5c07e5b8-1353-4bd4-b764-b09488374768",
+      "fecha": "2026-11-16T18:27:36.932797+00:00",
+      "rif": "J-401386008",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 59854.95,
+      "monto_saldo": 59854.95,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-656864",
+      "recibos": [
+        "CM-I-000134-11-2026"
+      ]
+    },
+    {
+      "id": "4dc4164a-2707-4fee-b208-4e5f852109ca",
+      "fecha": "2026-11-16T18:27:38.723303+00:00",
+      "rif": "J-401386008",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 121120.8,
+      "monto_saldo": 59708.55,
+      "metodo_pago": "Transferencia",
+      "referencia": "34945093",
+      "recibos": [
+        "CM-I-000134-11-2026"
+      ]
+    },
+    {
+      "id": "78f19be9-28de-4af5-8cb1-dc46ff51642e",
+      "fecha": "2026-11-17T12:18:18.776087+00:00",
+      "rif": "J-412342770",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 15158.4,
+      "monto_saldo": 33.75,
+      "metodo_pago": "Transferencia",
+      "referencia": "07788019",
+      "recibos": [
+        "CM-I-000314-11-2026"
+      ]
+    }
+  ],
+  "EBarbera": [
+    {
+      "id": "a6acc6f2-bea9-4d7c-8816-128bd1e003f3",
+      "fecha": "2026-09-28T20:34:28.08+00:00",
+      "rif": "J-315784009",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 183,
+      "monto_saldo": 0.7800000000000011,
+      "metodo_pago": "Transferencia",
+      "referencia": "12699571",
+      "recibos": [
+        "CM-I-000067-09-2026"
+      ]
+    },
+    {
+      "id": "58b9d2a4-496c-48a1-aa21-41cb97e60d0b",
+      "fecha": "2026-10-02T19:49:44.397+00:00",
+      "rif": "J-504804355",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29305.22,
+      "monto_saldo": 87.38000000000102,
+      "metodo_pago": "Transferencia",
+      "referencia": "56224705",
+      "recibos": [
+        "CM-I-000427-09-2026",
+        "CM-I-000427-10-2026"
+      ]
+    },
+    {
+      "id": "8d3468f4-efc3-4ada-9860-281c80fe92b5",
+      "fecha": "2026-10-14T14:21:43.679119+00:00",
+      "rif": "J-304523831",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 939053.06,
+      "monto_saldo": 1.1641532182693481e-10,
+      "metodo_pago": "Transferencia",
+      "referencia": "28332989",
+      "recibos": [
+        "CM-I-000128-10-2026"
+      ]
+    },
+    {
+      "id": "da4f5f3b-7fdb-41cf-93ab-500280080481",
+      "fecha": "2026-10-14T14:21:42.354834+00:00",
+      "rif": "J-304523831",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 4395.530000000028,
+      "monto_saldo": 4395.530000000028,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-701390",
+      "recibos": [
+        "CM-I-000128-10-2026"
+      ]
+    },
+    {
+      "id": "ab26216a-f866-4052-a212-cf84d51a7ffc",
+      "fecha": "2026-10-09T19:22:16.015+00:00",
+      "rif": "J-404297740",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 215397.36,
+      "monto_saldo": 0.01999999998952262,
+      "metodo_pago": "Transferencia",
+      "referencia": "27247177",
+      "recibos": [
+        "CM-I-000596-09-2026"
+      ]
+    },
+    {
+      "id": "355461f9-1af9-44d2-8568-2f640303a47c",
+      "fecha": "2026-09-28T20:31:38.158+00:00",
+      "rif": "J-406143812",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 50000,
+      "monto_saldo": 178.0500000000029,
+      "metodo_pago": "Transferencia",
+      "referencia": "85861786",
+      "recibos": [
+        "CM-I-000062-09-2026"
+      ]
+    },
+    {
+      "id": "0a5ccd4d-e0e7-49e1-be13-f1dcca014950",
+      "fecha": "2026-09-29T20:03:01.763+00:00",
+      "rif": "J-315073862",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 284612.58,
+      "monto_saldo": 0.7900000000372529,
+      "metodo_pago": "Transferencia",
+      "referencia": "22894229",
+      "recibos": [
+        "CM-I-000003-09-2026"
+      ]
+    },
+    {
+      "id": "7dffd868-ce5e-4199-b9d1-77e634ffafe2",
+      "fecha": "2026-10-02T19:33:44.229+00:00",
+      "rif": "J-306395105",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 172285.81,
+      "monto_saldo": 10.010000000009313,
+      "metodo_pago": "Transferencia",
+      "referencia": "13109",
+      "recibos": [
+        "CM-I-000058-09-2026"
+      ]
+    },
+    {
+      "id": "51a59f9d-5c48-4e8d-aa89-03a4da57ad24",
+      "fecha": "2026-09-30T18:44:23.729+00:00",
+      "rif": "J-504730424",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 117228.11,
+      "monto_saldo": 430.9499999999971,
+      "metodo_pago": "Transferencia",
+      "referencia": "076785",
+      "recibos": [
+        "CM-I-000131-09-2026"
+      ]
+    },
+    {
+      "id": "99f95663-d628-4cb8-8b78-904419600e89",
+      "fecha": "2026-10-08T14:17:47.17+00:00",
+      "rif": "J-070133805",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 88306.09,
+      "monto_saldo": 356.3399999999965,
+      "metodo_pago": "Transferencia",
+      "referencia": "26761038",
+      "recibos": [
+        "CM-I-000127-10-2026"
+      ]
+    },
+    {
+      "id": "b452900f-fef9-4456-abf8-a8b80e328f0b",
+      "fecha": "2026-10-08T19:51:50.441+00:00",
+      "rif": "J-306976493",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 246728,
+      "monto_saldo": 0.11999999999534339,
+      "metodo_pago": "Transferencia",
+      "referencia": "37132919",
+      "recibos": [
+        "CM-I-000085-09-2026",
+        "CM-I-000085-10-2026"
+      ]
+    },
+    {
+      "id": "85892134-03f9-448a-97f0-920bb62fd2ac",
+      "fecha": "2026-10-08T14:15:34.223+00:00",
+      "rif": "J-314630385",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 191329.87,
+      "monto_saldo": 772.0899999999965,
+      "metodo_pago": "Transferencia",
+      "referencia": "26739912",
+      "recibos": [
+        "CM-I-000178-10-2026"
+      ]
+    },
+    {
+      "id": "9045e726-57f4-4b59-ae8f-9e2840998f03",
+      "fecha": "2026-10-14T20:38:33.038247+00:00",
+      "rif": "J-504588970",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 570,
+      "monto_saldo": 6.4500000000116415,
+      "metodo_pago": "Transferencia",
+      "referencia": "65837414",
+      "recibos": [
+        "CM-I-000200-10-2026"
+      ]
+    }
+  ],
+  "Sblanco": [
+    {
+      "id": "c3d5c4ea-21c6-474c-bb08-de3ea2ca8787",
+      "fecha": "2026-09-30T18:40:37.095+00:00",
+      "rif": "J-409937437",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 201765.95,
+      "monto_saldo": 290.8500000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "25413672",
+      "recibos": [
+        "CM-I-000301-09-2026"
+      ]
+    }
+  ],
+  "jmonroy": [
+    {
+      "id": "b630172d-5d2a-48cb-bfd4-a245f8b731a4",
+      "fecha": "2026-09-30T19:19:44.397059+00:00",
+      "rif": "J-400494508",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 56417.9,
+      "monto_saldo": 56417.9,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "---",
+      "recibos": [
+        "CM-I-000428-06-2026",
+        "CM-I-000428-07-2026"
+      ]
+    }
+  ],
+  "R-Rpuertas": [
+    {
+      "id": "eeed874c-68a8-430c-83c6-4ab007ab4937",
+      "fecha": "2026-11-02T19:17:06.91828+00:00",
+      "rif": "V-136648299",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 143.23,
+      "monto_saldo": 143.23,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-026881",
+      "recibos": [
+        "CM-I-000464-11-2026"
+      ]
+    },
+    {
+      "id": "6f199e31-5c9e-4aaa-aab6-85deedaa2192",
+      "fecha": "2026-11-02T19:17:07.995442+00:00",
+      "rif": "V-136648299",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 9893.8,
+      "monto_saldo": 143.22999999999956,
+      "metodo_pago": "Transferencia",
+      "referencia": "65022584",
+      "recibos": [
+        "CM-I-000464-11-2026"
+      ]
+    },
+    {
+      "id": "587ddf31-5821-46ec-9626-39edcfbd8254",
+      "fecha": "2026-11-03T18:09:00.190801+00:00",
+      "rif": "J-507863433",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 24734.5,
+      "monto_saldo": 0.13000000000101863,
+      "metodo_pago": "Transferencia",
+      "referencia": "19321431",
+      "recibos": [
+        "CM-I-000525-04-2026"
+      ]
+    },
+    {
+      "id": "76044a2f-a2f1-461f-a7a4-fa55e19433e0",
+      "fecha": "2026-11-16T14:29:49.987649+00:00",
+      "rif": "V-072020479",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 6859,
+      "monto_saldo": 0.9500000000007276,
+      "metodo_pago": "Transferencia",
+      "referencia": "35341621",
+      "recibos": [
+        "CM-I-000554-11-2026"
+      ]
+    },
+    {
+      "id": "9617a390-088b-4526-8b68-1109257ba08e",
+      "fecha": "2026-11-04T17:23:30.992292+00:00",
+      "rif": "J-295192703",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 5643.55,
+      "monto_saldo": 5643.55,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-010914",
+      "recibos": [
+        "CM-I-000168-10-2026"
+      ]
+    },
+    {
+      "id": "6df784df-968c-4991-aeed-1d7bf4900cb6",
+      "fecha": "2026-11-04T17:23:32.038684+00:00",
+      "rif": "J-295192703",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 267002.45,
+      "monto_saldo": 2708.320000000007,
+      "metodo_pago": "Transferencia",
+      "referencia": "46461713",
+      "recibos": [
+        "CM-I-000168-10-2026"
+      ]
+    },
+    {
+      "id": "6ba4e949-b3d0-464f-8be7-caea59e71f9d",
+      "fecha": "2026-10-30T19:22:01.770879+00:00",
+      "rif": "J-309208675",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 268166.98,
+      "monto_saldo": 110.92999999999302,
+      "metodo_pago": "Transferencia",
+      "referencia": "31364351",
+      "recibos": [
+        "CM-I-000026-10-2026"
+      ]
+    },
+    {
+      "id": "01f62960-1a2d-4719-a25e-73b3f1720c13",
+      "fecha": "2026-11-05T12:36:44.717105+00:00",
+      "rif": "J-296935190",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 39990.77,
+      "monto_saldo": 0.3699999999953434,
+      "metodo_pago": "Transferencia",
+      "referencia": "83896981",
+      "recibos": [
+        "CM-I-000453-11-2026"
+      ]
+    },
+    {
+      "id": "56a23248-c72e-4ef1-9d49-71a0e55d70ee",
+      "fecha": "2026-11-05T17:23:37.689842+00:00",
+      "rif": "J-296892555",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 1014002.69,
+      "monto_saldo": 606572.69,
+      "metodo_pago": "Transferencia",
+      "referencia": "33056914",
+      "recibos": [
+        "CM-I-000034-11-2026"
+      ]
+    },
+    {
+      "id": "d5bf2559-fd66-49f3-abee-404683440e81",
+      "fecha": "2026-11-02T18:31:54.350744+00:00",
+      "rif": "J-296804001",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1869.8,
+      "monto_saldo": 1869.8,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-314170",
+      "recibos": [
+        "CM-I-000495-11-2026"
+      ]
+    },
+    {
+      "id": "b3ce8664-7eac-48c8-b1d9-00a84f4119f5",
+      "fecha": "2026-11-04T14:19:39.158322+00:00",
+      "rif": "J-296476560",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 336392.6,
+      "monto_saldo": 100.01000000000931,
+      "metodo_pago": "Transferencia",
+      "referencia": "67554516",
+      "recibos": []
+    },
+    {
+      "id": "714d815d-9002-4e3d-a31c-28a71c5e6228",
+      "fecha": "2026-11-02T18:31:55.504142+00:00",
+      "rif": "J-296804001",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 77171.64,
+      "monto_saldo": 1869.800000000003,
+      "metodo_pago": "Transferencia",
+      "referencia": "32315620",
+      "recibos": [
+        "CM-I-000495-11-2026"
+      ]
+    },
+    {
+      "id": "ff0dceca-9eea-414e-ae4e-664f32bee95d",
+      "fecha": "2026-11-10T12:38:53.836451+00:00",
+      "rif": "J-316248550",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 150904.5,
+      "monto_saldo": 726,
+      "metodo_pago": "Transferencia",
+      "referencia": "69129289",
+      "recibos": [
+        "CM-I-000044-11-2026"
+      ]
+    },
+    {
+      "id": "88315c02-0838-498d-a9b5-b4f956ac38e3",
+      "fecha": "2026-11-16T13:59:43.302426+00:00",
+      "rif": "J-313337960",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 129.09000000000015,
+      "monto_saldo": 129.09000000000015,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-582675",
+      "recibos": [
+        "CM-I-000543-11-2026"
+      ]
+    },
+    {
+      "id": "4dda3ed4-3bde-486d-9e49-37539bdf5b33",
+      "fecha": "2026-11-16T14:29:49.175958+00:00",
+      "rif": "V-072020479",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 8300.35,
+      "monto_saldo": 8300.35,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-388572",
+      "recibos": [
+        "CM-I-000554-11-2026"
+      ]
+    },
+    {
+      "id": "847bb6ec-420c-4148-aa39-5dd5826a5a3e",
+      "fecha": "2026-11-16T13:59:44.201893+00:00",
+      "rif": "J-313337960",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 25135,
+      "monto_saldo": 0.09000000000014552,
+      "metodo_pago": "Transferencia",
+      "referencia": "06009234",
+      "recibos": [
+        "CM-I-000543-11-2026"
+      ]
+    }
+  ],
+  "mmedina": [
+    {
+      "id": "64c58d13-eda4-43c5-82be-33727262fc80",
+      "fecha": "2026-10-13T13:14:35.765293+00:00",
+      "rif": "V-131162770",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 13957.900000000001,
+      "monto_saldo": 13957.900000000001,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-278723",
+      "recibos": [
+        "CM-I-000307-03-2026"
+      ]
+    },
+    {
+      "id": "88b43cf1-9c9b-453d-b0a5-cbca4dd72643",
+      "fecha": "2026-10-13T18:42:20.793+00:00",
+      "rif": "V-131162770",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 43782.5,
+      "monto_saldo": 28280.260000000002,
+      "metodo_pago": "Transferencia",
+      "referencia": "27996202",
+      "recibos": [
+        "CM-I-000307-03-2026"
+      ]
+    }
+  ],
+  "omar": [
+    {
+      "id": "34af5de4-5c55-473b-905a-ee328d3db05e",
+      "fecha": "2026-10-07T18:34:40.792368+00:00",
+      "rif": "J-505616617",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 46134,
+      "monto_saldo": 46134,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-080570",
+      "recibos": [
+        "CM-I-000356-10-2026"
+      ]
+    },
+    {
+      "id": "0bb7b2e5-89c2-4feb-a15f-aed70f2c73d5",
+      "fecha": "2026-10-08T12:59:26.346+00:00",
+      "rif": "J-505616617",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 2708.04,
+      "monto_saldo": 0.03999999999996362,
+      "metodo_pago": "Transferencia",
+      "referencia": "25858446",
+      "recibos": [
+        "CM-I-000356-10-2026"
+      ]
+    }
+  ],
+  "ARojas": [
+    {
+      "id": "cefbf10e-de70-44b3-8443-f6b1e5d7e6ec",
+      "fecha": "2026-10-09T14:12:28.766+00:00",
+      "rif": "J-294656820",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 220292.75,
+      "monto_saldo": 1355.2000000000116,
+      "metodo_pago": "Transferencia",
+      "referencia": "65227163",
+      "recibos": [
+        "CM-I-000284-10-2026"
+      ]
+    },
+    {
+      "id": "051a82a0-928d-4c07-b528-1d9733c78537",
+      "fecha": "2026-10-08T20:16:23.727521+00:00",
+      "rif": "J-294656820",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1355.2000000000116,
+      "monto_saldo": 1355.2000000000116,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-583623",
+      "recibos": [
+        "CM-I-000284-10-2026"
+      ]
+    },
+    {
+      "id": "387cdae2-186f-4bc5-9e8d-bc661d83a293",
+      "fecha": "2026-10-09T19:22:27.12154+00:00",
+      "rif": "J-412342770",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 13840.35,
+      "monto_saldo": 13840.35,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-746976",
+      "recibos": [
+        "CM-I-000314-10-2026"
+      ]
+    },
+    {
+      "id": "04708d89-7197-4c94-8ae8-41a8bcbefa00",
+      "fecha": "2026-10-09T19:25:00.217+00:00",
+      "rif": "J-412342770",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 946.01,
+      "monto_saldo": 77.14000000000101,
+      "metodo_pago": "Transferencia",
+      "referencia": "27518696",
+      "recibos": [
+        "CM-I-000314-10-2026"
+      ]
+    },
+    {
+      "id": "fc1c1638-4428-407f-8309-68c255cb7883",
+      "fecha": "2026-10-05T21:09:22.071+00:00",
+      "rif": "J-311909370",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 73998.22,
+      "monto_saldo": 409.8099999999977,
+      "metodo_pago": "Transferencia",
+      "referencia": "57967127",
+      "recibos": [
+        "CM-I-000256-02-2026",
+        "CM-I-000256-03-2026",
+        "CM-I-000256-04-2026"
+      ]
+    },
+    {
+      "id": "b30211b5-1087-4b5b-bbd7-15bc1697440d",
+      "fecha": "2026-10-08T14:16:11.232+00:00",
+      "rif": "J-001405089",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 137363.8,
+      "monto_saldo": 553.0799999999872,
+      "metodo_pago": "Transferencia",
+      "referencia": "559583",
+      "recibos": [
+        "CM-I-000246-09-2026"
+      ]
+    },
+    {
+      "id": "e11f2c4d-2475-4de5-91c7-38c2f0012ea9",
+      "fecha": "2026-10-08T14:25:05.295+00:00",
+      "rif": "J-404677119",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 88306.09,
+      "monto_saldo": 356.3399999999965,
+      "metodo_pago": "Transferencia",
+      "referencia": "65032072",
+      "recibos": [
+        "CM-I-000283-10-2026"
+      ]
+    },
+    {
+      "id": "0b5150f0-dc5e-4b48-8071-9a1082b7e19a",
+      "fecha": "2026-10-09T13:45:27.547+00:00",
+      "rif": "V-7723846",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 105967.31,
+      "monto_saldo": 60.919999999998254,
+      "metodo_pago": "Transferencia",
+      "referencia": "27366157",
+      "recibos": [
+        "CM-I-000236-10-2026"
+      ]
+    }
+  ],
+  "Y-Yarens": [
+    {
+      "id": "b17f4bd8-066e-437c-ac81-3142555c2dc9",
+      "fecha": "2026-11-05T12:29:11.729396+00:00",
+      "rif": "J-401147100",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 206952.22,
+      "monto_saldo": 1215.1600000000035,
+      "metodo_pago": "Transferencia",
+      "referencia": "00382870",
+      "recibos": [
+        "CM-I-000144-11-2026"
+      ]
+    },
+    {
+      "id": "c1f0a14f-2952-4aec-88bb-25549a753f17",
+      "fecha": "2026-10-19T15:51:37.165386+00:00",
+      "rif": "J-295692757",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 376.34000000000015,
+      "monto_saldo": 376.34000000000015,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-092676",
+      "recibos": [
+        "CM-I-000510-10-2026"
+      ]
+    },
+    {
+      "id": "426befea-9bca-4eb7-9285-1f3578868f1c",
+      "fecha": "2026-10-26T17:21:09.37037+00:00",
+      "rif": "J-314028570",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1854.5,
+      "monto_saldo": 1854.5,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-268900",
+      "recibos": [
+        "CM-I-000014-09-2026"
+      ]
+    },
+    {
+      "id": "2e2ac90a-b781-4a47-a0eb-7e574a624287",
+      "fecha": "2026-10-26T19:13:13.901647+00:00",
+      "rif": "J-297184082",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 353.23999999999796,
+      "monto_saldo": 353.23999999999796,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-993850",
+      "recibos": [
+        "CM-I-000122-10-2026"
+      ]
+    },
+    {
+      "id": "d37cf566-a511-4467-a16b-485c8543cbbc",
+      "fecha": "2026-10-26T19:54:09.991171+00:00",
+      "rif": "J-296804001",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1869.7999999999884,
+      "monto_saldo": 1869.7999999999884,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-449888",
+      "recibos": [
+        "CM-I-000495-10-2026"
+      ]
+    },
+    {
+      "id": "1c0e0cac-af60-4504-8634-d1fff358d838",
+      "fecha": "2026-10-19T17:23:53.432988+00:00",
+      "rif": "J-295622651",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 575.3300000000017,
+      "monto_saldo": 575.3300000000017,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-633360",
+      "recibos": [
+        "CM-I-000009-10-2026"
+      ]
+    },
+    {
+      "id": "eb0b2a00-d0c7-48e8-99d0-18c5d78933f0",
+      "fecha": "2026-10-20T13:26:21.129665+00:00",
+      "rif": "V-210134634",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 176.61999999999898,
+      "monto_saldo": 176.61999999999898,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-780909",
+      "recibos": [
+        "CM-I-000526-10-2026"
+      ]
+    },
+    {
+      "id": "1a3533ea-86e2-42de-acb6-73d731883db9",
+      "fecha": "2026-10-27T19:53:13.483589+00:00",
+      "rif": "J-506957701",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29795.28,
+      "monto_saldo": 156.13999999999942,
+      "metodo_pago": "Transferencia",
+      "referencia": "128408",
+      "recibos": [
+        "CM-I-000210-10-2026"
+      ]
+    },
+    {
+      "id": "f5a98fe1-b907-4af9-b1dc-dd71b53e5b99",
+      "fecha": "2026-10-21T15:07:11.241842+00:00",
+      "rif": "J-001984321",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 508.70000000000437,
+      "monto_saldo": 508.70000000000437,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-231272",
+      "recibos": [
+        "CM-I-000217-09-2026",
+        "CM-I-000217-10-2026"
+      ]
+    },
+    {
+      "id": "fa2db5e0-f328-428f-9e64-69537c4c5faf",
+      "fecha": "2026-10-21T19:20:03.185376+00:00",
+      "rif": "J-298312483",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2013.6399999999558,
+      "monto_saldo": 2013.6399999999558,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-403148",
+      "recibos": [
+        "CM-I-000205-10-2026"
+      ]
+    },
+    {
+      "id": "3f60c34e-8829-46bb-8cc1-4caf3fbeca54",
+      "fecha": "2026-10-21T19:22:50.899829+00:00",
+      "rif": "J-404300295",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 377.5599999999977,
+      "monto_saldo": 377.5599999999977,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-570919",
+      "recibos": [
+        "CM-I-000203-10-2026"
+      ]
+    },
+    {
+      "id": "3471c040-dfc8-43c8-9602-0079487cc748",
+      "fecha": "2026-10-21T19:22:52.135248+00:00",
+      "rif": "J-404300295",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 62570.09,
+      "monto_saldo": 377.5599999999977,
+      "metodo_pago": "Transferencia",
+      "referencia": "29923429",
+      "recibos": [
+        "CM-I-000203-10-2026"
+      ]
+    },
+    {
+      "id": "7f6d745a-8e1e-42d7-9bd6-432826c72b8e",
+      "fecha": "2026-10-21T19:20:04.330808+00:00",
+      "rif": "J-298312483",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 166853.56,
+      "monto_saldo": 2013.6399999999558,
+      "metodo_pago": "Transferencia",
+      "referencia": "29911107",
+      "recibos": [
+        "CM-I-000205-10-2026"
+      ]
+    },
+    {
+      "id": "5bb6dd9d-b054-4427-94f7-18448246f125",
+      "fecha": "2026-10-21T15:07:12.857016+00:00",
+      "rif": "J-001984321",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 59338.32,
+      "monto_saldo": 256.4600000000064,
+      "metodo_pago": "Transferencia",
+      "referencia": "29758739",
+      "recibos": [
+        "CM-I-000217-09-2026",
+        "CM-I-000217-10-2026"
+      ]
+    },
+    {
+      "id": "03812746-7d93-4dc2-9bb1-677806eb2440",
+      "fecha": "2026-11-03T17:08:02.534814+00:00",
+      "rif": "J-315101742",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1144.7,
+      "monto_saldo": 1144.7,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-682487",
+      "recibos": [
+        "CM-I-000457-11-2026"
+      ]
+    },
+    {
+      "id": "8672a48f-6afe-4938-801d-55d33cded8fb",
+      "fecha": "2026-10-20T13:26:22.341748+00:00",
+      "rif": "V-210134634",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 9889.72,
+      "monto_saldo": 176.61999999999898,
+      "metodo_pago": "Transferencia",
+      "referencia": "39266997",
+      "recibos": [
+        "CM-I-000526-10-2026"
+      ]
+    },
+    {
+      "id": "a1c82507-3072-4df1-ab48-b9843ba90d69",
+      "fecha": "2026-11-02T14:06:47.949948+00:00",
+      "rif": "J-306346813",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2012.8699999999953,
+      "monto_saldo": 2012.8699999999953,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-407821",
+      "recibos": [
+        "CM-I-000154-08-2025",
+        "CM-I-000154-09-2025"
+      ]
+    },
+    {
+      "id": "a1e1d958-029e-4869-a3f8-4dc144fb507b",
+      "fecha": "2026-11-03T17:08:03.767874+00:00",
+      "rif": "J-315101742",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 388826.34,
+      "monto_saldo": 1144.7000000000116,
+      "metodo_pago": "Transferencia",
+      "referencia": "34593198",
+      "recibos": [
+        "CM-I-000457-11-2026"
+      ]
+    },
+    {
+      "id": "7dcb41e2-ea92-49ce-8feb-786c78c539f3",
+      "fecha": "2026-11-06T12:18:13.976066+00:00",
+      "rif": "J-506957701",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 156.14,
+      "monto_saldo": 156.14,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-493041",
+      "recibos": [
+        "CM-I-000210-11-2026"
+      ]
+    },
+    {
+      "id": "d9e4be76-ec66-49fe-a408-821606b6d18f",
+      "fecha": "2026-10-26T19:54:11.107765+00:00",
+      "rif": "J-296804001",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 77470.46,
+      "monto_saldo": 1869.7999999999884,
+      "metodo_pago": "Transferencia",
+      "referencia": "30896854",
+      "recibos": [
+        "CM-I-000495-10-2026"
+      ]
+    },
+    {
+      "id": "4312124f-02ec-49ff-950f-eb0f00f5d0a4",
+      "fecha": "2026-11-02T14:06:49.079743+00:00",
+      "rif": "J-306346813",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 218506.44,
+      "monto_saldo": 2855.709999999992,
+      "metodo_pago": "Transferencia",
+      "referencia": "31081122",
+      "recibos": [
+        "CM-I-000154-08-2025",
+        "CM-I-000154-09-2025"
+      ]
+    },
+    {
+      "id": "98fd36f2-1182-4dcb-89e9-979d92457dd2",
+      "fecha": "2026-11-03T17:11:12.492094+00:00",
+      "rif": "J-075303776",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 65422.20000000001,
+      "monto_saldo": 65422.20000000001,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-872481",
+      "recibos": [
+        "CM-I-000505-11-2026"
+      ]
+    },
+    {
+      "id": "6e8ed2c7-6945-4277-a969-0ba7ecaa0d0f",
+      "fecha": "2026-11-06T13:43:33.97475+00:00",
+      "rif": "J-301486579",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 50301.5,
+      "monto_saldo": 53.5,
+      "metodo_pago": "Transferencia",
+      "referencia": "33046319",
+      "recibos": [
+        "CM-I-000215-11-2026"
+      ]
+    },
+    {
+      "id": "f4848c9c-8dcf-49c6-a59d-82b57abb70a1",
+      "fecha": "2026-11-06T12:18:16.055702+00:00",
+      "rif": "J-506957701",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 30180.9,
+      "monto_saldo": 156.13999999999942,
+      "metodo_pago": "Transferencia",
+      "referencia": "00274133",
+      "recibos": [
+        "CM-I-000210-11-2026"
+      ]
+    },
+    {
+      "id": "4a553419-9fd9-49e6-a478-2541b63bd409",
+      "fecha": "2026-10-19T15:51:38.069473+00:00",
+      "rif": "J-295692757",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29571.89,
+      "monto_saldo": 213.29999999999927,
+      "metodo_pago": "Transferencia",
+      "referencia": "28960177",
+      "recibos": [
+        "CM-I-000510-10-2026"
+      ]
+    },
+    {
+      "id": "0e3a7223-5ee8-43c6-8484-b78a0baedaa6",
+      "fecha": "2026-11-03T17:11:13.773728+00:00",
+      "rif": "J-075303776",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 69496.01,
+      "monto_saldo": 65661.61,
+      "metodo_pago": "Transferencia",
+      "referencia": "31806705",
+      "recibos": [
+        "CM-I-000505-11-2026"
+      ]
+    },
+    {
+      "id": "0807f04f-c29e-41aa-a88c-c933ad9426af",
+      "fecha": "2026-11-05T12:29:09.81185+00:00",
+      "rif": "J-401147100",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2511.15,
+      "monto_saldo": 2511.15,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-749558",
+      "recibos": [
+        "CM-I-000144-11-2026"
+      ]
+    },
+    {
+      "id": "795ac2a1-8508-4b4b-b811-9f6c44507697",
+      "fecha": "2026-11-05T15:51:26.383883+00:00",
+      "rif": "J-403598428",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 18108.54,
+      "monto_saldo": 6.81000000000131,
+      "metodo_pago": "Transferencia",
+      "referencia": "43637916",
+      "recibos": [
+        "CM-I-000282-11-2026"
+      ]
+    },
+    {
+      "id": "67514117-4bae-4eb0-be2f-c1d5f129d44b",
+      "fecha": "2026-11-04T15:20:43.201399+00:00",
+      "rif": "J-312097922",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 132077.88,
+      "monto_saldo": 108.33999999999651,
+      "metodo_pago": "Transferencia",
+      "referencia": "82716937",
+      "recibos": [
+        "CM-I-000272-09-2026",
+        "CM-I-000272-10-2026",
+        "CM-I-000272-11-2026"
+      ]
+    },
+    {
+      "id": "d8b7beb4-fe0e-4276-b46f-f9959fdc7f74",
+      "fecha": "2026-11-06T17:17:26.121552+00:00",
+      "rif": "J-314630385",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 845.8999999999942,
+      "monto_saldo": 845.8999999999942,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-446064",
+      "recibos": [
+        "CM-I-000178-11-2026"
+      ]
+    },
+    {
+      "id": "f4ba8199-7485-4fa3-a73a-933debca71ba",
+      "fecha": "2026-10-22T15:11:21.072244+00:00",
+      "rif": "J-296571821",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1964.8800000000047,
+      "monto_saldo": 1964.8800000000047,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-880672",
+      "recibos": [
+        "CM-I-000148-09-2026"
+      ]
+    },
+    {
+      "id": "ba70d694-0248-4e01-9bb2-85a2047e9ce4",
+      "fecha": "2026-10-22T15:11:23.288784+00:00",
+      "rif": "J-296571821",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 372454.15,
+      "monto_saldo": 1964.8800000000047,
+      "metodo_pago": "Transferencia",
+      "referencia": "66732097",
+      "recibos": [
+        "CM-I-000148-09-2026"
+      ]
+    },
+    {
+      "id": "e954b5af-ac54-4b90-815a-ed76f331e613",
+      "fecha": "2026-11-02T12:41:49.354198+00:00",
+      "rif": "J-297301569",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 0.06,
+      "monto_saldo": 0.06,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-309229",
+      "recibos": [
+        "CM-I-000120-10-2026"
+      ]
+    },
+    {
+      "id": "59f67785-99fb-487d-96c9-74bfa97845a3",
+      "fecha": "2026-11-02T16:00:51.927647+00:00",
+      "rif": "J-297320407",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 194159.04,
+      "monto_saldo": 4198.080000000016,
+      "metodo_pago": "Transferencia",
+      "referencia": "65585112",
+      "recibos": [
+        "CM-I-000452-09-2026",
+        "CM-I-000452-10-2026"
+      ]
+    },
+    {
+      "id": "3173ae73-2932-4692-84f8-b9682db6bcda",
+      "fecha": "2026-11-03T17:18:15.742497+00:00",
+      "rif": "J-315288516",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2521.4899999999907,
+      "monto_saldo": 2521.4899999999907,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-295728",
+      "recibos": [
+        "CM-I-000146-10-2026"
+      ]
+    },
+    {
+      "id": "c3447570-93e5-48d8-a79e-55ed4ced8b5c",
+      "fecha": "2026-11-05T15:51:25.24769+00:00",
+      "rif": "J-403598428",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 6.81000000000131,
+      "monto_saldo": 6.81000000000131,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-885248",
+      "recibos": [
+        "CM-I-000282-11-2026"
+      ]
+    },
+    {
+      "id": "9c6dc442-49f9-4490-830d-c91dddd1f173",
+      "fecha": "2026-11-06T12:11:56.182406+00:00",
+      "rif": "J-501708320",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 134.2800000000061,
+      "monto_saldo": 134.2800000000061,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-115261",
+      "recibos": [
+        "CM-I-000184-11-2026"
+      ]
+    },
+    {
+      "id": "ec3d725b-c4e8-44a9-a992-05148a28791c",
+      "fecha": "2026-11-06T17:17:27.746951+00:00",
+      "rif": "J-314630385",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 196175.9,
+      "monto_saldo": 1054.5999999999767,
+      "metodo_pago": "Transferencia",
+      "referencia": "33328279",
+      "recibos": [
+        "CM-I-000178-11-2026"
+      ]
+    },
+    {
+      "id": "ca85ed02-d28e-4d4b-9244-356c1da21045",
+      "fecha": "2026-11-03T17:18:16.911753+00:00",
+      "rif": "J-315288516",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 198865.38,
+      "monto_saldo": 2521.4899999999907,
+      "metodo_pago": "Transferencia",
+      "referencia": "32493173",
+      "recibos": [
+        "CM-I-000146-10-2026"
+      ]
+    },
+    {
+      "id": "b523268f-1f31-4409-a42b-d68cc1946314",
+      "fecha": "2026-11-02T12:41:50.235796+00:00",
+      "rif": "J-297301569",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 29681.4,
+      "monto_saldo": 0.06000000000130967,
+      "metodo_pago": "Transferencia",
+      "referencia": "31732817",
+      "recibos": [
+        "CM-I-000120-10-2026"
+      ]
+    },
+    {
+      "id": "1ad0bacf-918e-41d5-8451-6e747f27e03b",
+      "fecha": "2026-11-06T12:11:56.836613+00:00",
+      "rif": "J-501708320",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 60361,
+      "monto_saldo": 133.4800000000032,
+      "metodo_pago": "Transferencia",
+      "referencia": "97795055",
+      "recibos": [
+        "CM-I-000184-11-2026"
+      ]
+    },
+    {
+      "id": "e0de36df-e9ae-47e3-bbc4-36ca6d38adc5",
+      "fecha": "2026-10-26T18:05:31.885821+00:00",
+      "rif": "J-296571821",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1964.88,
+      "monto_saldo": 1964.88,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-931693",
+      "recibos": [
+        "CM-I-000148-10-2026"
+      ]
+    },
+    {
+      "id": "2e3b8200-9712-417d-8a94-794fe5cfacc6",
+      "fecha": "2026-10-27T19:53:12.107294+00:00",
+      "rif": "J-506957701",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 157.19000000000233,
+      "monto_saldo": 157.19000000000233,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-792042",
+      "recibos": [
+        "CM-I-000210-10-2026"
+      ]
+    },
+    {
+      "id": "73e8324b-dc37-4463-989d-dd15087e34b9",
+      "fecha": "2026-11-03T17:23:35.522898+00:00",
+      "rif": "J-309276930",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 870.27,
+      "monto_saldo": 870.27,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-615481",
+      "recibos": [
+        "CM-I-000089-09-2026"
+      ]
+    },
+    {
+      "id": "28a3301f-6f3f-4099-ab35-7e4a7fc51b19",
+      "fecha": "2026-10-26T18:05:33.059443+00:00",
+      "rif": "J-296571821",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 372454.15,
+      "monto_saldo": 1964.8800000000047,
+      "metodo_pago": "Transferencia",
+      "referencia": "67177244",
+      "recibos": [
+        "CM-I-000148-10-2026"
+      ]
+    },
+    {
+      "id": "62eb1554-bd7c-4bf1-a2f2-6df00e638369",
+      "fecha": "2026-10-26T17:21:09.99355+00:00",
+      "rif": "J-314028570",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 104287.16,
+      "monto_saldo": 1854.5,
+      "metodo_pago": "Transferencia",
+      "referencia": "19042319",
+      "recibos": [
+        "CM-I-000014-09-2026"
+      ]
+    },
+    {
+      "id": "344c042a-cd3e-432d-b11b-806c6f6a86c7",
+      "fecha": "2026-11-03T17:23:36.591323+00:00",
+      "rif": "J-309276930",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 225578.64,
+      "monto_saldo": 870.2699999999895,
+      "metodo_pago": "Transferencia",
+      "referencia": "01313986",
+      "recibos": [
+        "CM-I-000089-09-2026"
+      ]
+    },
+    {
+      "id": "5a6238c1-03a1-491e-ac7e-faf10fa513b7",
+      "fecha": "2026-10-20T16:06:58.544228+00:00",
+      "rif": "J-312129727",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 197794.41,
+      "monto_saldo": 182038.42,
+      "metodo_pago": "Transferencia",
+      "referencia": "66518464",
+      "recibos": [
+        "CM-I-000139-10-2026"
+      ]
+    },
+    {
+      "id": "e57498ad-0427-449e-8fc0-3eaa6b2a9b92",
+      "fecha": "2026-11-10T19:07:58.509096+00:00",
+      "rif": "J-502537651",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2212.3399999999965,
+      "monto_saldo": 2212.3399999999965,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-678445",
+      "recibos": [
+        "CM-I-000156-11-2026"
+      ]
+    },
+    {
+      "id": "34d2d9aa-49ca-411e-8b13-48799d6dbdd3",
+      "fecha": "2026-11-11T12:49:08.235214+00:00",
+      "rif": "J-504588970",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 317589.86,
+      "monto_saldo": 570,
+      "metodo_pago": "Transferencia",
+      "referencia": "69257884",
+      "recibos": [
+        "CM-I-000200-10-2026"
+      ]
+    },
+    {
+      "id": "5e25bcba-1093-4a42-8bdd-f41049eb3b6a",
+      "fecha": "2026-11-10T19:18:35.983405+00:00",
+      "rif": "J-502537651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 349919.22,
+      "monto_saldo": 3.2199999999720603,
+      "metodo_pago": "Transferencia",
+      "referencia": "44204603",
+      "recibos": [
+        "CM-I-000156-11-2026",
+        "CM-I-000155-11-2026"
+      ]
+    },
+    {
+      "id": "93fc03de-42e5-4a94-9989-3debe442d4ce",
+      "fecha": "2026-11-10T19:07:59.621304+00:00",
+      "rif": "J-502537651",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 159963.07,
+      "monto_saldo": 1117.8099999999977,
+      "metodo_pago": "Transferencia",
+      "referencia": "44201757",
+      "recibos": [
+        "CM-I-000156-11-2026"
+      ]
+    },
+    {
+      "id": "1a5fad4d-b401-4755-ac84-7fc0bda4a1db",
+      "fecha": "2026-11-12T13:45:31.603519+00:00",
+      "rif": "J-312129727",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 182038.42,
+      "monto_saldo": 182038.42,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-131538",
+      "recibos": [
+        "CM-I-000139-11-2026"
+      ]
+    },
+    {
+      "id": "dcbb276f-6900-48c0-8015-46ad0c10c54f",
+      "fecha": "2026-11-12T20:07:51.451342+00:00",
+      "rif": "J-313997382",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1280,
+      "monto_saldo": 1280,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-072190",
+      "recibos": [
+        "CM-I-000169-11-2026"
+      ]
+    },
+    {
+      "id": "2f432e29-f190-42d5-b51d-053695de5620",
+      "fecha": "2026-11-13T12:44:10.383447+00:00",
+      "rif": "J-295192703",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2708.32,
+      "monto_saldo": 2708.32,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-850288",
+      "recibos": [
+        "CM-I-000168-11-2026"
+      ]
+    },
+    {
+      "id": "367daddb-72a2-4c27-844b-fc4a9ba4df7d",
+      "fecha": "2026-11-12T15:48:43.489092+00:00",
+      "rif": "J-302714222",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 403184,
+      "monto_saldo": 1788,
+      "metodo_pago": "Transferencia",
+      "referencia": "34571489",
+      "recibos": [
+        "CM-I-000090-10-2026",
+        "CM-I-000090-11-2026"
+      ]
+    },
+    {
+      "id": "9205da73-6624-4af4-a95e-45a369edcb0d",
+      "fecha": "2026-11-12T13:45:32.697529+00:00",
+      "rif": "J-312129727",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 18659.58,
+      "monto_saldo": 1.4551915228366852e-11,
+      "metodo_pago": "Transferencia",
+      "referencia": "69455246",
+      "recibos": [
+        "CM-I-000139-11-2026"
+      ]
+    },
+    {
+      "id": "b9fdb6c7-4717-4112-ac32-7e2d4884a90c",
+      "fecha": "2026-11-13T15:19:07.497292+00:00",
+      "rif": "J-317202996",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 4083.679999999993,
+      "monto_saldo": 4083.679999999993,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-147496",
+      "recibos": [
+        "CM-I-000166-11-2026"
+      ]
+    },
+    {
+      "id": "7704c73b-f20d-4be3-99f2-c75c7e15f137",
+      "fecha": "2026-11-13T19:56:55.574898+00:00",
+      "rif": "J-313878880",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 667.21,
+      "monto_saldo": 667.21,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-815484",
+      "recibos": [
+        "CM-I-000123-11-2026"
+      ]
+    },
+    {
+      "id": "be5371b9-63e6-4a53-b070-aeae5f6e8348",
+      "fecha": "2026-11-16T17:42:29.482761+00:00",
+      "rif": "J-311424571",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 9232.3,
+      "monto_saldo": 9232.3,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-949432",
+      "recibos": [
+        "CM-I-000124-10-2026",
+        "CM-I-000124-11-2026"
+      ]
+    },
+    {
+      "id": "c48d889d-daa0-45fb-ad8c-077399b35ee9",
+      "fecha": "2026-11-16T19:37:49.727832+00:00",
+      "rif": "J-298945680",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 892.2900000000081,
+      "monto_saldo": 892.2900000000081,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-869810",
+      "recibos": [
+        "CM-I-000093-11-2026"
+      ]
+    },
+    {
+      "id": "2c46b577-c7d8-4993-8a68-b8046af7e992",
+      "fecha": "2026-11-16T19:37:51.07024+00:00",
+      "rif": "J-298945680",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 181900,
+      "monto_saldo": 891.4900000000198,
+      "metodo_pago": "Transferencia",
+      "referencia": "35451670",
+      "recibos": [
+        "CM-I-000093-11-2026"
+      ]
+    },
+    {
+      "id": "56cbc1d4-37a3-47ff-bcc5-b8d0a5b40793",
+      "fecha": "2026-11-16T19:39:28.782825+00:00",
+      "rif": "J-311172718",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 201.4200000000128,
+      "monto_saldo": 201.4200000000128,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-968782",
+      "recibos": [
+        "CM-I-000227-11-2026"
+      ]
+    },
+    {
+      "id": "4674a1cc-7db2-4a0f-a866-7643497d7c6e",
+      "fecha": "2026-11-16T19:39:29.688351+00:00",
+      "rif": "J-311172718",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 90748.98,
+      "monto_saldo": 1.4551915228366852e-11,
+      "metodo_pago": "Transferencia",
+      "referencia": "35422728",
+      "recibos": [
+        "CM-I-000227-11-2026"
+      ]
+    },
+    {
+      "id": "dd9ba035-ddbd-45cd-b322-d3803148a15c",
+      "fecha": "2026-11-16T19:41:58.60692+00:00",
+      "rif": "J-295857780",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 64.72999999998137,
+      "monto_saldo": 64.72999999998137,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-118612",
+      "recibos": [
+        "CM-I-000160-11-2026"
+      ]
+    }
+  ],
+  "N-mmundo": [
+    {
+      "id": "04de4ba3-7666-4f7c-8599-6365e91ab485",
+      "fecha": "2026-10-26T12:44:15.826321+00:00",
+      "rif": "J-305124965",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 280085.52,
+      "monto_saldo": 2490.320000000007,
+      "metodo_pago": "Transferencia",
+      "referencia": "30309456",
+      "recibos": [
+        "CM-I-000016-10-2026"
+      ]
+    },
+    {
+      "id": "229b8c4f-6f70-487b-98b4-ee19f9f6926e",
+      "fecha": "2026-10-19T19:36:47.084921+00:00",
+      "rif": "J-296999660",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 104.11000000000058,
+      "monto_saldo": 104.11000000000058,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-607040",
+      "recibos": []
+    },
+    {
+      "id": "7f98b461-3c49-4378-af64-42c3196ae5a0",
+      "fecha": "2026-10-20T12:21:05.473736+00:00",
+      "rif": "J-402921101",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 635.8300000000017,
+      "monto_saldo": 635.8300000000017,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-866907",
+      "recibos": [
+        "CM-I-000035-10-2026"
+      ]
+    },
+    {
+      "id": "7bb211f8-7a5c-450b-9ba3-e7e82233ac9c",
+      "fecha": "2026-10-20T12:21:06.674585+00:00",
+      "rif": "J-402921101",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 71363.84,
+      "monto_saldo": 793.679999999993,
+      "metodo_pago": "Transferencia",
+      "referencia": "29539659",
+      "recibos": [
+        "CM-I-000035-10-2026"
+      ]
+    },
+    {
+      "id": "453b81a2-f4f6-4ae4-9139-c7bb242214e9",
+      "fecha": "2026-10-20T19:15:30.721071+00:00",
+      "rif": "J-406452157",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 266.65999999999985,
+      "monto_saldo": 266.65999999999985,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-730589",
+      "recibos": [
+        "CM-I-000274-10-2026"
+      ]
+    },
+    {
+      "id": "fbb96dd9-9e3a-4fed-b21c-7ba5a72f95fd",
+      "fecha": "2026-10-16T14:22:59.843107+00:00",
+      "rif": "J-296948534",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 41062.6,
+      "monto_saldo": 0.040000000000873115,
+      "metodo_pago": "Transferencia",
+      "referencia": "28737460",
+      "recibos": [
+        "CM-I-000008-10-2026"
+      ]
+    },
+    {
+      "id": "2c07d2ca-4deb-44ab-9ee2-1ae236e5eefc",
+      "fecha": "2026-10-19T19:36:49.112061+00:00",
+      "rif": "J-296999660",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 39646.58,
+      "monto_saldo": 104.11000000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "29465245",
+      "recibos": []
+    },
+    {
+      "id": "7f1e5f27-2bff-4e21-b7d7-c5658ab7d80a",
+      "fecha": "2026-10-20T19:15:32.227618+00:00",
+      "rif": "J-406452157",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 59143.79,
+      "monto_saldo": 72.12999999999738,
+      "metodo_pago": "Transferencia",
+      "referencia": "309260",
+      "recibos": [
+        "CM-I-000274-10-2026"
+      ]
+    },
+    {
+      "id": "e29f3a5e-3cb4-4478-8c0c-a79fae6bd272",
+      "fecha": "2026-10-27T17:05:13.14897+00:00",
+      "rif": "J-504973963",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 96.10999999999876,
+      "monto_saldo": 96.10999999999876,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-712968",
+      "recibos": [
+        "CM-I-000567-07-2026",
+        "CM-I-000567-08-2026"
+      ]
+    },
+    {
+      "id": "17197eb5-18d4-4842-b2e2-d6c4a2d7d8ce",
+      "fecha": "2026-10-27T17:05:14.340049+00:00",
+      "rif": "J-504973963",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 19864.22,
+      "monto_saldo": 96.11000000000058,
+      "metodo_pago": "Transferencia",
+      "referencia": "03868403",
+      "recibos": [
+        "CM-I-000567-07-2026",
+        "CM-I-000567-08-2026"
+      ]
+    },
+    {
+      "id": "e389e2d7-6a02-46d2-96af-cf6d9a856735",
+      "fecha": "2026-10-23T16:46:20.457132+00:00",
+      "rif": "J-314028570",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 1854.5,
+      "monto_saldo": 1854.5,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-980398",
+      "recibos": [
+        "CM-I-000014-08-2026"
+      ]
+    },
+    {
+      "id": "015a466a-ebf3-44f9-af48-4814a832cd2a",
+      "fecha": "2026-10-23T16:46:25.235036+00:00",
+      "rif": "J-314028570",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 104287.16,
+      "monto_saldo": 1854.5,
+      "metodo_pago": "Transferencia",
+      "referencia": "18974629",
+      "recibos": [
+        "CM-I-000014-08-2026"
+      ]
+    },
+    {
+      "id": "2371008e-eb8b-40ee-9620-ac8d091f1939",
+      "fecha": "2026-10-22T18:25:22.061711+00:00",
+      "rif": "J-401273033",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 531792.97,
+      "monto_saldo": 0.010000000009313226,
+      "metodo_pago": "Transferencia",
+      "referencia": "29914094",
+      "recibos": [
+        "CM-I-000097-10-2026"
+      ]
+    },
+    {
+      "id": "7384392e-96aa-474c-8b7a-853d352776a7",
+      "fecha": "2026-10-26T12:44:14.63861+00:00",
+      "rif": "J-305124965",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 2490.320000000007,
+      "monto_saldo": 2490.320000000007,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-654309",
+      "recibos": [
+        "CM-I-000016-10-2026"
+      ]
+    },
+    {
+      "id": "9910bb34-5ad4-47ec-bab5-dc5d15c7399d",
+      "fecha": "2026-10-26T14:08:44.482691+00:00",
+      "rif": "J-412143506",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 25115.45,
+      "monto_saldo": 5.000000000003638,
+      "metodo_pago": "Transferencia",
+      "referencia": "49838551",
+      "recibos": [
+        "CM-I-000060-09-2026",
+        "CM-I-000060-10-2026"
+      ]
+    }
+  ],
+  "Z-mmedina": [
+    {
+      "id": "139eb7e7-2172-4ee4-9f89-06fcca1287b2",
+      "fecha": "2026-11-10T14:22:17.517684+00:00",
+      "rif": "J-309208675",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 4419.94,
+      "monto_saldo": 4419.94,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-537391",
+      "recibos": [
+        "CM-I-000026-11-2026"
+      ]
+    }
+  ],
+  "L-jmonroy": [
+    {
+      "id": "878f2c75-e977-4198-b4e6-00cb728bd4c7",
+      "fecha": "2026-11-11T14:39:07.822077+00:00",
+      "rif": "J-412660250",
+      "tipo_accion": "LIQUIDÓ RECIBO CON SALDO",
+      "monto_pago": 107.43000000000029,
+      "monto_saldo": 107.43000000000029,
+      "metodo_pago": "Saldo a Favor",
+      "referencia": "SF-949659",
+      "recibos": [
+        "CM-I-000604-11-2026"
+      ]
+    },
+    {
+      "id": "50e20532-46c3-49f0-a9a4-9dc00d2e201a",
+      "fecha": "2026-11-11T14:39:09.188635+00:00",
+      "rif": "J-412660250",
+      "tipo_accion": "GENERÓ SALDO A FAVOR",
+      "monto_pago": 48238.08,
+      "monto_saldo": 28.2300000000032,
+      "metodo_pago": "Transferencia",
+      "referencia": "00099330",
+      "recibos": [
+        "CM-I-000604-11-2026"
+      ]
+    }
+  ]
+}
