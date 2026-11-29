@@ -26,6 +26,7 @@ export default function PortalSaludFusaludPage() {
   const [nombreUsuario, setNombreUsuario] = useState('Contribuyente');
   const [docUsuario, setDocUsuario] = useState('V-00000000');
   const [citas, setCitas] = useState<any[]>([]);
+  const [examenesLab, setExamenesLab] = useState<any[]>([]);
   const [showModal, setShowModal] = useState(false);
 
   const [form, setForm] = useState({
@@ -47,12 +48,12 @@ export default function PortalSaludFusaludPage() {
 
   const cargarCitas = async () => {
     try {
-      const { data } = await supabase
-        .from('sistema_config')
-        .select('valor')
-        .eq('id', 'municipal_fusalud_citas')
-        .maybeSingle();
+      const [{ data }, { data: dataLab }] = await Promise.all([
+        supabase.from('sistema_config').select('valor').eq('id', 'municipal_fusalud_citas').maybeSingle(),
+        supabase.from('sistema_config').select('valor').eq('id', 'municipal_fusalud_examenes_lab').maybeSingle()
+      ]);
       if (Array.isArray(data?.valor)) setCitas(data.valor);
+      if (Array.isArray(dataLab?.valor)) setExamenesLab(dataLab.valor);
     } catch {}
   };
 
@@ -119,6 +120,48 @@ export default function PortalSaludFusaludPage() {
         </div>
       </div>
 
+      {/* MIS RESULTADOS DE LABORATORIO CLÍNICO FUSALUD */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 bg-sky-50 flex items-center justify-between">
+          <div>
+            <h3 className="font-bold text-sky-950 text-sm uppercase tracking-wider">
+              🧪 Mis Exámenes y Resultados de Laboratorio Clínico FUSALUD ({examenesLab.length})
+            </h3>
+            <p className="text-xs text-sky-700">
+              Resultados cargados y validados por el Bioanalista con fecha, hora y valores de referencia.
+            </p>
+          </div>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {examenesLab.map((ex) => (
+            <div key={ex.id} className="p-5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono font-bold bg-sky-100 text-sky-900 px-2 py-0.5 rounded">{ex.id}</span>
+                  <span className="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">{ex.tipo_examen}</span>
+                  <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✓ {ex.estatus}</span>
+                </div>
+                <span className="text-xs font-mono text-slate-500">📅 {ex.fecha} · ⏰ {ex.hora}</span>
+              </div>
+              <p className="text-xs text-slate-600">
+                <b>Paciente:</b> {ex.nombre_paciente} ({ex.cedula_paciente}) · <b>Realizado por:</b> {ex.bioanalista} ({ex.colegio_bioanalista})
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                {Object.entries(ex.resultados || {}).map(([k, v]) => (
+                  <div key={k} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span className="text-[11px] text-slate-500 block font-semibold">{k}</span>
+                    <span className="text-xs font-black text-slate-900">{String(v)}</span>
+                  </div>
+                ))}
+              </div>
+              {ex.observaciones && (
+                <p className="text-xs text-slate-500 italic"><b>Observación:</b> {ex.observaciones}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* MIS CITAS MÉDICAS */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 bg-slate-50">
@@ -168,8 +211,12 @@ export default function PortalSaludFusaludPage() {
                   <option value="Cardiología y Electrocardiograma">Cardiología y Electrocardiograma</option>
                   <option value="Ginecología y Ecografía">Ginecología y Ecografía</option>
                   <option value="Odontología Integral">Odontología Integral</option>
-                  <option value="Exámenes de Laboratorio Clínico">Exámenes de Laboratorio Clínico</option>
-                  <option value="Certificado Médico Vial / Manipulador de Alimentos">Certificado Médico Vial / Manipulador de Alimentos</option>
+                  <option value="Laboratorio: Hematología Completa y Plaquetas">Laboratorio: Hematología Completa y Plaquetas</option>
+                  <option value="Laboratorio: Perfil 20 Bioquímico Completo">Laboratorio: Perfil 20 Bioquímico Completo</option>
+                  <option value="Laboratorio: Perfil Lipídico">Laboratorio: Perfil Lipídico</option>
+                  <option value="Laboratorio: Perfil Tiroideo (TSH, T3, T4)">Laboratorio: Perfil Tiroideo (TSH, T3, T4)</option>
+                  <option value="Laboratorio: Uroanálisis (Orina) y Coproanálisis (Heces)">Laboratorio: Uroanálisis (Orina) y Coproanálisis (Heces)</option>
+                  <option value="Certificado Médico Vial / Serología VDRL y HIV">Certificado Médico Vial / Serología VDRL y HIV</option>
                 </select>
               </div>
               <div>
