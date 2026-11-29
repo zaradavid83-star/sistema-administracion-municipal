@@ -127,27 +127,40 @@ export function clasificarMensajePorTexto(texto: string) {
 
 const TECLADO_MENU_PRINCIPAL = {
   inline_keyboard: [
-    [{ text: '📄 1. Ver mi Estado de Cuenta / Saldo a Favor', callback_data: 'MENU_ESTADO_CUENTA' }],
-    [{ text: '💳 2. ¿Cómo Pagar mi Deuda? / Reportar Pago', callback_data: 'MENU_COMO_PAGAR' }],
-    [{ text: '🚨 3. Realizar una Denuncia (Elegir Tipo)', callback_data: 'MENU_DENUNCIAS' }],
-    [{ text: '🎫 4. Consultar Estatus de Ticket de Denuncia', callback_data: 'MENU_CONSULTAR_TICKET' }],
-    [{ text: '🏥 5. Agendar Cita Salud (FUSALUD) / Encuestas', callback_data: 'MENU_SALUD_ENCUESTA' }],
-    [{ text: '🔄 Cambiar de Cédula / RIF', callback_data: 'CAMBIAR_CEDULA' }]
+    [
+      { text: '📄 Estado de Cuenta', callback_data: 'MENU_ESTADO_CUENTA' },
+      { text: '💳 Cómo Pagar', callback_data: 'MENU_COMO_PAGAR' }
+    ],
+    [
+      { text: '🚨 Hacer Denuncia', callback_data: 'MENU_DENUNCIAS' },
+      { text: '🎫 Consultar Ticket', callback_data: 'MENU_CONSULTAR_TICKET' }
+    ],
+    [
+      { text: '🏥 Cita Médica FUSALUD', callback_data: 'MENU_SALUD_ENCUESTA' },
+      { text: '🔄 Cambiar Cédula/RIF', callback_data: 'CAMBIAR_CEDULA' }
+    ]
   ]
 };
 
 const TECLADO_TIPOS_DENUNCIA = {
   inline_keyboard: [
-    [{ text: '🚓 Policía: Seguridad / Orden / Tránsito', callback_data: 'SET_DEN:DEN_POLICIA_ORDEN' }],
-    [{ text: '👮 Policía: Denuncia contra Funcionario', callback_data: 'SET_DEN:DEN_POLICIA_FUNCIONARIO' }],
-    [{ text: '🚒 Bomberos: Incendio / Emergencia / Fumigación', callback_data: 'SET_DEN:DEN_BOMBEROS' }],
-    [{ text: '♻️ Aseo Urbano: Basura / Camión / Vertedero', callback_data: 'SET_DEN:DEN_ASEO_AMBIENTE' }],
-    [{ text: '🛣️ Vialidad y Servicios: Baches / Semáforo / Luz', callback_data: 'SET_DEN:DEN_VIALIDAD_OBRAS' }],
-    [{ text: '🌳 Ornato (IAMFUCOSANDI): Tala / Poda / Parques', callback_data: 'SET_DEN:DEN_ORNATO_PODA' }],
-    [{ text: '🟣 Desarrollo Social: Ayudas / Comercio Informal', callback_data: 'SET_DEN:DEN_SOCIAL_INFORMAL' }],
-    [{ text: '🏗️ Control Urbano: Construcción Ilegal', callback_data: 'SET_DEN:DEN_CONTROL_URBANO' }],
-    [{ text: '🎫 Consultar Estatus de un Ticket Existente', callback_data: 'MENU_CONSULTAR_TICKET' }],
-    [{ text: '⬅️ Volver con Cheito al Menú Principal', callback_data: 'MENU_PRINCIPAL' }]
+    [
+      { text: '🚓 Policía / Orden', callback_data: 'SET_DEN:DEN_POLICIA_ORDEN' },
+      { text: '👮 Funcionario Policial', callback_data: 'SET_DEN:DEN_POLICIA_FUNCIONARIO' }
+    ],
+    [
+      { text: '🚒 Bomberos', callback_data: 'SET_DEN:DEN_BOMBEROS' },
+      { text: '♻️ Aseo / Basura', callback_data: 'SET_DEN:DEN_ASEO_AMBIENTE' }
+    ],
+    [
+      { text: '🛣️ Vialidad / Luz', callback_data: 'SET_DEN:DEN_VIALIDAD_OBRAS' },
+      { text: '🌳 Poda / Parques', callback_data: 'SET_DEN:DEN_ORNATO_PODA' }
+    ],
+    [
+      { text: '🟣 Desarrollo Social', callback_data: 'SET_DEN:DEN_SOCIAL_INFORMAL' },
+      { text: '🏗️ Control Urbano', callback_data: 'SET_DEN:DEN_CONTROL_URBANO' }
+    ],
+    [{ text: '⬅️ Volver al Menú', callback_data: 'MENU_PRINCIPAL' }]
   ]
 };
 
@@ -242,89 +255,31 @@ export async function consultarEstadoCuentaPorDoc(docInput: string) {
 }
 
 function construirMensajePedirCedulaInicial() {
-  return [
-    `🤖 <b>¡Hola! Soy CHEITO, tu Asistente Virtual de la Alcaldía.</b>`,
-    ``,
-    `Para atenderte de forma personalizada y buscarte en nuestra base de datos municipal, por favor escríbeme tu número de <b>Cédula o RIF</b>:`,
-    ``,
-    `💡 <i>Ejemplos que puedes escribir:</i>`,
-    `• <code>V-12345678</code>`,
-    `• <code>J-299141879</code> (Condominio Palma Marina)`,
-    `• <code>J-315073862</code> (Condominio Buonaventura Suites)`
-  ].join('\n');
+  return `👋 ¡Hola! Soy <b>Cheito</b> 🤖, asistente de la Alcaldía.\n\nPor favor escribe tu <b>Cédula o RIF</b> para comenzar:`;
 }
 
 function construirSaludoPersonalizadoCheito(info: any) {
-  return [
-    `🎉 ¡Hola, <b>${info.contribuyente}</b>! (<code>${info.identidad}</code>)`,
-    `Qué gusto saludarte. Soy <b>Cheito</b> 🤖, tu Asistente Virtual Municipal.`,
-    ``,
-    `Te explico todo lo que puedo hacer por ti desde aquí:`,
-    ``,
-    `1️⃣ <b>Consultar tu Estado de Cuenta, Deuda y Saldo a Favor:</b>`,
-    `   👉 Si es para consulta, toca el botón <b>"📄 1. Ver mi Estado de Cuenta"</b> y te mostraré al instante tus recibos pendientes, tu deuda total y tu saldo a favor disponible.`,
-    ``,
-    `2️⃣ <b>¿Cómo Pagar tu Deuda o Reportar un Pago?:</b>`,
-    `   👉 Si es para pagar, toca el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> para darte las cuentas oficiales o registrar tu transferencia bancaria directamente por aquí.`,
-    ``,
-    `3️⃣ <b>Realizar una Denuncia según el Tipo de Denuncia:</b>`,
-    `   👉 Si es para denuncias, toca el botón <b>"🚨 3. Realizar una Denuncia"</b>, elige el tipo (Policía, Funcionario, Bomberos, Aseo Urbano, Vialidad, Ornato, Desarrollo Social o Control Urbano) y te generaré un <b>N° de Ticket</b> enviándola al módulo de esa dirección y al Mapa Master del Alcalde.`,
-    ``,
-    `4️⃣ <b>Consultar cómo va tu Denuncia por Número de Ticket:</b>`,
-    `   👉 Si quieres saber cómo va tu denuncia, toca el botón <b>"🎫 4. Consultar Estatus de Ticket"</b>, indícame tu número de ticket (Ej: <code>TG-204</code>) y te diré en qué estatus se encuentra y qué dirección la está atendiendo.`,
-    ``,
-    `5️⃣ <b>Citas Médicas FUSALUD y Encuestas Municipales:</b>`,
-    `   👉 Toca el botón 5 para agendar atención médica o participar en encuestas ciudadanas.`,
-    ``,
-    `👇 <i>Selecciona una opción en los botones de abajo:</i>`
-  ].join('\n');
+  return `👋 ¡Hola, <b>${info.contribuyente}</b>! (<code>${info.identidad}</code>)\nSoy <b>Cheito</b> 🤖. ¿En qué te ayudo hoy?`;
 }
 
 function construirMensajeDetalleTicket(t: any) {
-  const estatusActual = t.estatus || 'Enrutado por Cheito en Tiempo Real';
-  const respuesta = t.respuesta_oficial || `Ticket asignado a la mesa operativa de ${t.direccion_asignada}. Inspector / unidad en seguimiento.`;
+  const estatusActual = t.estatus || 'En Revisión';
   return [
-    `🎫 <b>ESTATUS DE TU DENUNCIA — CONSULTA CON CHEITO</b>`,
-    `━━━━━━━━━━━━━━━━━━━━━━`,
-    `🔢 <b>Número de Ticket:</b> <code>${t.id}</code>`,
-    `📊 <b>Estatus Actual:</b> 🟢 <b>${estatusActual.toUpperCase()}</b>`,
-    `📂 <b>Tipo de Denuncia:</b> ${t.tipo_mensaje}`,
-    `🏢 <b>Dirección Responsable:</b> ${t.direccion_asignada}`,
-    `🚨 <b>Nivel de Prioridad:</b> ${t.prioridad || 'ALTA'}`,
-    `📅 <b>Fecha de Registro:</b> ${t.fecha_hora || 'Reciente'}`,
-    `📍 <b>Ubicación / Sector:</b> ${t.sector || 'Municipio San Diego'}`,
-    ``,
-    `📝 <b>Detalle reportado:</b>`,
-    `<i>"${t.mensaje}"</i>`,
-    ``,
-    `🏛️ <b>Reporte de Avance Municipal:</b>`,
-    `👉 ${respuesta}`
+    `🎫 <b>Ticket:</b> <code>${t.id}</code>`,
+    `📊 <b>Estatus:</b> 🟢 <b>${estatusActual}</b>`,
+    `🏢 <b>Atiende:</b> ${t.direccion_asignada}`,
+    `📝 <b>Reporte:</b> ${t.mensaje}`
   ].join('\n');
 }
 
 function construirDetalleEstadoCuenta(info: any) {
-  const listaRecibos = (info.recibosPendientes || []).length > 0
-    ? info.recibosPendientes.map((r: any) => `   • <code>${r.referencia}</code> (${r.periodo}): <b>${fmtBs(r.monto)}</b>`).join('\n')
-    : `   • <i>No posee recibos pendientes. ¡Estás solvente!</i>`;
-
   return [
-    `📄 <b>ESTADO DE CUENTA OFICIAL — CHEITO ALCALDÍA</b>`,
-    `━━━━━━━━━━━━━━━━━━━━━━`,
-    `👤 <b>Contribuyente (BD):</b> ${info.contribuyente}`,
-    `🆔 <b>Documento:</b> <code>${info.identidad}</code> | <b>Código:</b> <code>${info.codigo}</code>`,
-    `🏢 <b>Inmuebles Asociados:</b> ${info.cantidadInmuebles}`,
+    `📄 <b>ESTADO DE CUENTA</b>`,
+    `👤 <b>${info.contribuyente}</b> (<code>${info.identidad}</code>)`,
     ``,
-    `💰 <b>RESUMEN FINANCIERO:</b>`,
-    `🔴 <b>Deuda Total Pendiente:</b> ${fmtBs(info.deudaTotalBs)}`,
-    `🟢 <b>Saldo a Favor Disponible:</b> ${fmtBs(info.saldoFavorBs)}`,
-    `━━━━━━━━━━━━━━━━━━━━━━`,
-    `💳 <b>NETO A PAGAR (Deuda - Saldo a Favor): ${fmtBs(info.netoPagarBs)}</b>`,
-    ...(info.pagosEnVerificacion ? [`⏳ <i>Pagos en verificación en Caja: ${info.pagosEnVerificacion}</i>`] : []),
-    ``,
-    `📋 <b>Detalle de Recibos Pendientes:</b>`,
-    listaRecibos,
-    ``,
-    `👉 <i>Si deseas ver las cuentas bancarias o reportar tu pago, toca el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> aquí abajo.</i>`
+    `🔴 <b>Deuda:</b> ${fmtBs(info.deudaTotalBs)}`,
+    `🟢 <b>Saldo a Favor:</b> ${fmtBs(info.saldoFavorBs)}`,
+    `💳 <b>Total a Pagar: ${fmtBs(info.netoPagarBs)}</b>`
   ].join('\n');
 }
 
@@ -332,20 +287,13 @@ function construirMensajeComoPagar(identidadSesion?: string, netoSesion?: number
   const docEj = identidadSesion || 'V-12345678';
   const montoEj = netoSesion && netoSesion > 0 ? netoSesion.toFixed(2) : '1129.50';
   return [
-    `💳 <b>CHEITO TE EXPLICA: ¿CÓMO PAGAR TU DEUDA O USAR TU SALDO A FAVOR?</b>`,
-    ``,
-    `🏦 <b>1. Cuentas Recaudadoras Oficiales:</b>`,
-    `• <b>Banco:</b> BANESCO (0134)`,
-    `• <b>Cuenta Corriente:</b> <code>01340415144151031715</code>`,
-    `• <b>Titular:</b> Instituto Municipal / Alcaldía`,
+    `💳 <b>DATOS PARA PAGAR</b>`,
+    `• <b>Banco:</b> Banesco (0134)`,
+    `• <b>Cuenta:</b> <code>01340415144151031715</code>`,
     `• <b>RIF:</b> <code>G-200076739</code>`,
     ``,
-    `✳️ <b>2. ¿Cómo funciona tu Saldo a Favor?:</b>`,
-    `Si realizaste un pago por un monto superior a tu recibo, el excedente queda abonado automáticamente en tu cuenta como <b>Saldo a Favor (Bs.)</b> y se descuenta de tu deuda.`,
-    ``,
-    `📲 <b>3. Reporta tu Pago directamente conmigo (Cheito):</b>`,
-    `Envíame un mensaje con la palabra <b>PAGO</b> seguida de tu RIF/Cédula, Monto, Referencia y Banco. Ejemplo para tu cuenta:`,
-    `<code>PAGO ${docEj} ${montoEj} 884920 Banesco</code>`
+    `📲 <b>Para reportar tu pago escribe:</b>`,
+    `<code>PAGO ${docEj} ${montoEj} REFERENCIA BANCO</code>`
   ].join('\n');
 }
 
