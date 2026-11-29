@@ -91,7 +91,13 @@ const ESPECIALIDADES_FUSALUD = {
   PEDIATRIA: { nombre: '👶 Pediatría (Exonerado)', centro: 'Ambulatorio FUSALUD La Esmeralda', monto: 0, hora: '10:00 AM' },
   ODONTOLOGIA: { nombre: '🦷 Odontología', centro: 'Ambulatorio FUSALUD La Esmeralda', monto: 250, hora: '10:30 AM' },
   LABORATORIO: { nombre: '🧪 Laboratorio Clínico', centro: 'Laboratorio FUSALUD Norte', monto: 320, hora: '07:30 AM' },
-  GINECOLOGIA: { nombre: '👩‍⚕️ Ginecología', centro: 'Centro Médico FUSALUD Central', monto: 380, hora: '01:30 PM' }
+  GINECOLOGIA: { nombre: '👩‍⚕️ Ginecología', centro: 'Centro Médico FUSALUD Central', monto: 380, hora: '01:30 PM' },
+  LAB_HEMATOLOGIA: { nombre: '🧪 Lab: Hematología Completa y Plaquetas', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 180, hora: '07:00 AM' },
+  LAB_PERFIL20: { nombre: '🧪 Lab: Perfil 20 Bioquímico (Glicemia/Urea/Creatinina/Colesterol)', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 350, hora: '07:15 AM' },
+  LAB_LIPIDICO: { nombre: '🧪 Lab: Perfil Lipídico (Colesterol Total, HDL, LDL, Triglicéridos)', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 260, hora: '07:30 AM' },
+  LAB_TIROIDEO: { nombre: '🧪 Lab: Perfil Tiroideo (TSH, T3 Libre, T4 Libre)', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 420, hora: '07:45 AM' },
+  LAB_ORINA_HECES: { nombre: '🧪 Lab: Uroanálisis (Orina) y Coproanálisis (Heces)', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 150, hora: '08:00 AM' },
+  LAB_VDRL_HIV: { nombre: '🧪 Lab: Serología VDRL / HIV / Certificado Salud y Vial', centro: 'Laboratorio Clínico FUSALUD Norte', monto: 220, hora: '08:15 AM' }
 };
 
 function clasificarMensajePorTexto(texto) {
@@ -221,10 +227,23 @@ const TECLADO_CITAS_FUSALUD = {
       { text: '🦷 Odontología', callback_data: 'SET_CITA:ODONTOLOGIA' }
     ],
     [
-      { text: '🧪 Laboratorio', callback_data: 'SET_CITA:LABORATORIO' },
+      { text: '🧪 Laboratorio (Ver Exámenes)', callback_data: 'MENU_TIPOS_LABORATORIO' },
       { text: '👩‍⚕️ Ginecología', callback_data: 'SET_CITA:GINECOLOGIA' }
     ],
+    [{ text: '📋 Ver mis Resultados de Laboratorio', callback_data: 'VER_RESULTADOS_LAB' }],
     [{ text: '⬅️ Volver al Menú', callback_data: 'MENU_PRINCIPAL' }]
+  ]
+};
+
+const TECLADO_TIPOS_EXAMEN_LAB = {
+  inline_keyboard: [
+    [{ text: '🩸 1. Hematología Completa y Plaquetas', callback_data: 'SET_CITA:LAB_HEMATOLOGIA' }],
+    [{ text: '🧪 2. Perfil 20 Bioquímico Completo', callback_data: 'SET_CITA:LAB_PERFIL20' }],
+    [{ text: '🫀 3. Perfil Lipídico (Colesterol / Triglicéridos)', callback_data: 'SET_CITA:LAB_LIPIDICO' }],
+    [{ text: '🦋 4. Perfil Tiroideo (TSH, T3 y T4 Libre)', callback_data: 'SET_CITA:LAB_TIROIDEO' }],
+    [{ text: '🧫 5. Examen de Orina y Heces', callback_data: 'SET_CITA:LAB_ORINA_HECES' }],
+    [{ text: '🪪 6. VDRL / HIV / Certificado de Salud', callback_data: 'SET_CITA:LAB_VDRL_HIV' }],
+    [{ text: '⬅️ Volver a Especialidades FUSALUD', callback_data: 'MENU_SALUD_ENCUESTA' }]
   ]
 };
 
@@ -662,7 +681,49 @@ async function procesarUpdate(u) {
     }
 
     if (data === 'MENU_SALUD_ENCUESTA') {
-      await enviarMensajeTelegram(chatId, `🏥 <b>Selecciona la especialidad médica:</b>`, TECLADO_CITAS_FUSALUD);
+      await enviarMensajeTelegram(chatId, `🏥 <b>Selecciona la especialidad médica o Laboratorio:</b>`, TECLADO_CITAS_FUSALUD);
+      return;
+    }
+
+    if (data === 'MENU_TIPOS_LABORATORIO') {
+      await enviarMensajeTelegram(
+        chatId,
+        `🧪 <b>LABORATORIO CLÍNICO FUSALUD</b>\nSelecciona el <b>Tipo de Examen</b> que deseas realizarte para elegir el día en el calendario:`,
+        TECLADO_TIPOS_EXAMEN_LAB
+      );
+      return;
+    }
+
+    if (data === 'VER_RESULTADOS_LAB') {
+      const { data: cfgLab } = await supabase.from('sistema_config').select('valor').eq('id', 'municipal_fusalud_examenes_lab').maybeSingle();
+      const examenes = Array.isArray(cfgLab?.valor) ? cfgLab.valor : [];
+      const docUsuario = (sesion.identidad || '').replace(/\D/g, '');
+      const misExamenes = examenes.filter((ex) => {
+        if (!docUsuario) return true;
+        return String(ex.cedula_paciente || '').replace(/\D/g, '').includes(docUsuario);
+      }).slice(0, 3);
+
+      if (misExamenes.length === 0) {
+        await enviarMensajeTelegram(
+          chatId,
+          `🧪 Aún no tienes resultados de laboratorio cargados bajo tu cédula <code>${sesion.identidad || 'actual'}</code>.`,
+          TECLADO_CITAS_FUSALUD
+        );
+      } else {
+        const bloques = misExamenes.map((ex) => {
+          const vals = Object.entries(ex.resultados || {}).map(([k, v]) => `   • <b>${k}:</b> ${v}`).join('\n');
+          return [
+            `🧪 <b>${ex.tipo_examen}</b> (<code>${ex.id}</code>)`,
+            `👤 <b>Paciente:</b> ${ex.nombre_paciente} (${ex.cedula_paciente})`,
+            `👩‍🔬 <b>Realizado por:</b> ${ex.bioanalista}`,
+            `📅 <b>Fecha y Hora:</b> ${ex.fecha} a las ${ex.hora}`,
+            `📊 <b>Resultados:</b>\n${vals}`,
+            `📝 <b>Observación:</b> ${ex.observaciones || 'Valores dentro de parámetros evaluados.'}`
+          ].join('\n');
+        }).join('\n━━━━━━━━━━━━━━━━━━━━━━\n');
+
+        await enviarMensajeTelegram(chatId, `📋 <b>RESULTADOS DE LABORATORIO FUSALUD</b>\n\n${bloques}`, TECLADO_MENU_PRINCIPAL);
+      }
       return;
     }
 
