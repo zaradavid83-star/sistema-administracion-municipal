@@ -228,6 +228,74 @@ const TECLADO_CITAS_FUSALUD = {
   ]
 };
 
+const NOMBRES_MESES = [
+  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+];
+
+// Genera un Calendario Interactivo real en botones de Telegram para escoger el día de la cita de salud
+function construirTecladoCalendarioCita(year, month) {
+  const hoy = new Date();
+  const hoyIso = hoy.toISOString().slice(0, 10);
+
+  const prevMonth = month === 0 ? 11 : month - 1;
+  const prevYear = month === 0 ? year - 1 : year;
+  const nextMonth = month === 11 ? 0 : month + 1;
+  const nextYear = month === 11 ? year + 1 : year;
+
+  const inline_keyboard = [
+    [
+      { text: '◀️', callback_data: `CAL_NAV:${prevYear}-${prevMonth}` },
+      { text: `📅 ${NOMBRES_MESES[month]} ${year}`, callback_data: 'CAL_IGNORE' },
+      { text: '▶️', callback_data: `CAL_NAV:${nextYear}-${nextMonth}` }
+    ],
+    [
+      { text: 'Lu', callback_data: 'CAL_IGNORE' },
+      { text: 'Ma', callback_data: 'CAL_IGNORE' },
+      { text: 'Mi', callback_data: 'CAL_IGNORE' },
+      { text: 'Ju', callback_data: 'CAL_IGNORE' },
+      { text: 'Vi', callback_data: 'CAL_IGNORE' },
+      { text: 'Sá', callback_data: 'CAL_IGNORE' },
+      { text: 'Do', callback_data: 'CAL_IGNORE' }
+    ]
+  ];
+
+  // Primer día del mes (ajustado para que Lunes sea 0 y Domingo sea 6)
+  const primerDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7;
+  const diasEnMes = new Date(year, month + 1, 0).getDate();
+
+  let fila = [];
+  for (let i = 0; i < primerDiaSemana; i++) {
+    fila.push({ text: ' ', callback_data: 'CAL_IGNORE' });
+  }
+
+  for (let dia = 1; dia <= diasEnMes; dia++) {
+    const fechaIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+    const diaSemana = (primerDiaSemana + dia - 1) % 7; // 6 = Domingo
+    if (fechaIso < hoyIso || diaSemana === 6) {
+      // Días pasados o domingos deshabilitados
+      fila.push({ text: '·', callback_data: 'CAL_IGNORE' });
+    } else {
+      fila.push({ text: String(dia), callback_data: `PICK_DATE:${fechaIso}` });
+    }
+
+    if (fila.length === 7) {
+      inline_keyboard.push(fila);
+      fila = [];
+    }
+  }
+
+  if (fila.length > 0) {
+    while (fila.length < 7) {
+      fila.push({ text: ' ', callback_data: 'CAL_IGNORE' });
+    }
+    inline_keyboard.push(fila);
+  }
+
+  inline_keyboard.push([{ text: '⬅️ Cambiar Especialidad', callback_data: 'MENU_SALUD_ENCUESTA' }]);
+  return { inline_keyboard };
+}
+
 async function tgCall(method, body) {
   try {
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
@@ -602,9 +670,65 @@ async function procesarUpdate(u) {
       const espKey = data.replace('SET_CITA:', '');
       const esp = ESPECIALIDADES_FUSALUD[espKey] || ESPECIALIDADES_FUSALUD.MED_GENERAL;
       sesionesMemoria[chatId] = { ...sesion, modo: 'ESPERANDO_FECHA_CITA', especialidad_cita: espKey };
+      const ahora = new Date();
       await enviarMensajeTelegram(
         chatId,
-        `🏥 <b>${esp.nombre}</b> (${esp.hora})\n\n📅 Escribe la <b>fecha deseada</b> (o escribe <code>MAÑANA</code>):`
+        `🏥 <b>${esp.nombre}</b> (${esp.hora})\n📍 ${esp.centro}\n\n📅 <b>Selecciona el día de tu cita en el calendario:</b>`,
+        construirTecladoCalendarioCita(ahora.getFullYear(), ahora.getMonth())
+      );
+      return;
+    }
+
+    if (data === 'CAL_IGNORE') {
+      return;
+    }
+
+    if (data.startsWith('CAL_NAV:')) {
+      const [yStr, mStr] = data.replace('CAL_NAV:', '').split('-');
+      const year = parseInt(yStr, 10);
+      const month = parseInt(mStr, 10);
+      const msgId = cb.message?.message_id;
+      if (msgId) {
+        await tgCall('editMessageReplyMarkup', {
+          chat_id: chatId,
+          message_id: msgId,
+          reply_markup: construirTecladoCalendarioCita(year, month)
+        });
+      }
+      return;
+    }
+
+    if (data.startsWith('PICK_DATE:')) {
+      const fechaElegida = data.replace('PICK_DATE:', '');
+      const espKey = sesion.especialidad_cita || 'MED_GENERAL';
+      const userStr = cb.from?.username
+        ? `@${cb.from.username}`
+        : [cb.from?.first_name, cb.from?.last_name].filter(Boolean).join(' ') || `Chat-${chatId}`;
+
+      sesionesMemoria[chatId] = {
+        ...sesion,
+        modo: sesion.identidad ? 'IDENTIFICADO' : 'SIN_IDENTIFICAR',
+        especialidad_cita: null
+      };
+
+      const citaCreada = await guardarCitaFusaludEnSupabase({
+        sesionActual: sesion,
+        userStr,
+        especialidadKey: espKey,
+        fechaCita: fechaElegida,
+        motivo: ''
+      });
+
+      await enviarMensajeTelegram(
+        chatId,
+        [
+          `✅ <b>¡Cita Médica Agendada!</b>`,
+          `🎫 <b>Código:</b> <code>${citaCreada.id}</code>`,
+          `🩺 <b>Especialidad:</b> ${citaCreada.especialidad}`,
+          `🏥 <b>Centro:</b> ${citaCreada.centro_salud}`,
+          `📅 <b>Fecha seleccionada:</b> ${citaCreada.fecha_cita} (${citaCreada.hora})`
+        ].join('\n'),
+        TECLADO_MENU_PRINCIPAL
       );
       return;
     }
