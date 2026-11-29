@@ -107,6 +107,7 @@ export default function BotTelegramMunicipalPage() {
   const [showSimuladorDenuncia, setShowSimuladorDenuncia] = useState(false);
   const [showSimuladorCuenta, setShowSimuladorCuenta] = useState(false);
   const [showSimuladorTicket, setShowSimuladorTicket] = useState(false);
+  const [fotoAmpliadaTicket, setFotoAmpliadaTicket] = useState<any>(null);
   const [syncing, setSyncing] = useState(false);
 
   // Estado para probar consulta de Estado de Cuenta / Saldo a Favor del Bot
@@ -404,18 +405,37 @@ export default function BotTelegramMunicipalPage() {
                 <p className="text-sm font-bold text-slate-900">{t.mensaje}</p>
                 {t.foto_url && (
                   <div className="mt-2">
-                    <img
-                      src={t.foto_url}
-                      alt="Evidencia fotográfica de denuncia"
-                      className="h-24 w-auto rounded-xl border border-slate-300 object-cover shadow-xs"
-                    />
+                    <button
+                      type="button"
+                      onClick={() => setFotoAmpliadaTicket(t)}
+                      className="group relative inline-block rounded-xl overflow-hidden border-2 border-sky-300 shadow-xs hover:border-sky-500 transition-all"
+                      title="Haz clic para abrir y ampliar la fotografía"
+                    >
+                      <img
+                        src={t.foto_url}
+                        alt="Evidencia fotográfica de denuncia"
+                        className="h-24 w-auto object-cover group-hover:scale-105 transition-transform"
+                      />
+                      <span className="absolute bottom-1 right-1 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                        🔍 Ampliar Foto
+                      </span>
+                    </button>
                   </div>
                 )}
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                   <span><b>Dirección Asignada:</b> {t.direccion_asignada}</span>
+                  <span><b>Ubicación / Sector:</b> {t.sector || 'Municipio San Diego'}</span>
                   <span><b>GPS:</b> {t.lat}, {t.lng}</span>
                   <span><b>Fecha:</b> {t.fecha_hora}</span>
-                  {t.foto_url && <span className="text-sky-700 font-bold">📸 Con Foto Adjunta</span>}
+                  {t.foto_url && (
+                    <button
+                      type="button"
+                      onClick={() => setFotoAmpliadaTicket(t)}
+                      className="text-sky-700 hover:text-sky-900 font-bold underline cursor-pointer"
+                    >
+                      📸 Ver Foto Adjunta en Grande
+                    </button>
+                  )}
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -440,6 +460,55 @@ export default function BotTelegramMunicipalPage() {
           ))}
         </div>
       </div>
+
+      {/* MODAL VISOR DE FOTO AMPLIADA AL HACER CLIC EN LA FOTO DE LA DENUNCIA */}
+      {fotoAmpliadaTicket && (
+        <div
+          className="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4"
+          onClick={() => setFotoAmpliadaTicket(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  📸 Evidencia Fotográfica — Ticket <span className="font-mono text-indigo-700">{fotoAmpliadaTicket.id}</span>
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {fotoAmpliadaTicket.tipo_mensaje} · {fotoAmpliadaTicket.sector || 'Municipio San Diego'} (GPS: {fotoAmpliadaTicket.lat}, {fotoAmpliadaTicket.lng})
+                </p>
+              </div>
+              <button
+                onClick={() => setFotoAmpliadaTicket(null)}
+                className="p-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-auto">
+              <img
+                src={fotoAmpliadaTicket.foto_url}
+                alt="Evidencia fotográfica ampliada"
+                className="max-h-[68vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+            <div className="p-4 bg-white border-t border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <p className="font-bold text-slate-800">{fotoAmpliadaTicket.mensaje}</p>
+                <p className="text-slate-500">Reportado por: {fotoAmpliadaTicket.usuario_telegram} · Fecha: {fotoAmpliadaTicket.fecha_hora}</p>
+              </div>
+              <button
+                onClick={() => setFotoAmpliadaTicket(null)}
+                className="px-4 py-2 bg-slate-900 text-white font-bold rounded-xl"
+              >
+                Cerrar Foto
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODAL 1: PROBAR CONSULTA DE ESTADO DE CUENTA, DEUDA Y SALDO A FAVOR DEL BOT */}
       {showSimuladorCuenta && (

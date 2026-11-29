@@ -6,9 +6,9 @@
  *    lo saluda por su nombre real registrado en la base de datos y después le explica todo lo que hace:
  *    - 1. Consultar Estado de Cuenta, Deuda y Saldo a Favor
  *    - 2. Cómo pagar su deuda o reportar transferencia
- *    - 3. Realizar denuncias según el Tipo de Denuncia + Foto Opcional (que se guarda y visualiza en el módulo de Denuncias)
- *    - 4. Consultar Estatus de Denuncia ingresando manualmente el Número de Ticket (sin mostrar tickets registrados de antemano)
- *    - 5. Agendar Cita Médica en FUSALUD (eligiendo especialidad/centro con botones interactivos y guardándola en municipal_fusalud_citas)
+ *    - 3. Realizar denuncias según el Tipo de Denuncia -> Paso 1: Descripción -> Paso 2: Foto Opcional -> Paso 3: Compartir Ubicación GPS del sitio de la problemática
+ *    - 4. Consultar Estatus de Denuncia ingresando manualmente el Número de Ticket (privado)
+ *    - 5. Agendar Cita Médica en FUSALUD
  */
 require('dotenv').config({ path: '.env.local' });
 const { createClient } = require('@supabase/supabase-js');
@@ -31,7 +31,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
     color_hex: '#2563eb',
     prioridad: 'CRÍTICA (Acción Inmediata)',
-    instruccion: 'Describa el incidente de seguridad, choque vial o alteración del orden público e indique el sector.'
+    instruccion: 'Describa el incidente de seguridad, choque vial o alteración del orden público.'
   },
   DEN_POLICIA_FUNCIONARIO: {
     codigo: 'DEN_POLICIA_FUNCIONARIO',
@@ -40,7 +40,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
     color_hex: '#1d4ed8',
     prioridad: 'ALTA',
-    instruccion: 'Indique número de patrulla/placa o nombre del funcionario involucrado, lugar y detalle de la actuación irregular.'
+    instruccion: 'Indique número de patrulla/placa o nombre del funcionario involucrado y detalle de la actuación irregular.'
   },
   DEN_BOMBEROS: {
     codigo: 'DEN_BOMBEROS',
@@ -49,7 +49,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/seguridad-ciudadana',
     color_hex: '#ef4444',
     prioridad: 'CRÍTICA (Acción Inmediata)',
-    instruccion: 'Indique la dirección exacta de la emergencia, incendio, árbol caído de riesgo o solicitud de fumigación.'
+    instruccion: 'Describa la emergencia, incendio, árbol caído de riesgo o solicitud de fumigación.'
   },
   DEN_ASEO_AMBIENTE: {
     codigo: 'DEN_ASEO_AMBIENTE',
@@ -58,7 +58,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/denuncias',
     color_hex: '#10b981',
     prioridad: 'ALTA',
-    instruccion: 'Indique la calle/comunidad donde no pasó el camión recolector o donde existe un bote/quema ilegal de desechos.'
+    instruccion: 'Describa el problema de recolección de basura, camión recolector o bote/quema ilegal de desechos.'
   },
   DEN_VIALIDAD_OBRAS: {
     codigo: 'DEN_VIALIDAD_OBRAS',
@@ -67,7 +67,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/institutos',
     color_hex: '#f97316',
     prioridad: 'ALTA',
-    instruccion: 'Indique la avenida o calle con baches, falla de semáforo o postes de alumbrado público apagados.'
+    instruccion: 'Describa la falla de baches, bote de agua, semáforo o postes de alumbrado público apagados.'
   },
   DEN_ORNATO_PODA: {
     codigo: 'DEN_ORNATO_PODA',
@@ -76,7 +76,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/institutos',
     color_hex: '#22c55e',
     prioridad: 'NORMAL',
-    instruccion: 'Indique el parque, plaza o árbol que requiere poda preventiva, desmalezado o visto bueno.'
+    instruccion: 'Describa el parque, plaza o árbol que requiere poda preventiva, desmalezado o visto bueno.'
   },
   DEN_SOCIAL_INFORMAL: {
     codigo: 'DEN_SOCIAL_INFORMAL',
@@ -85,7 +85,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/desarrollo-social',
     color_hex: '#9333ea',
     prioridad: 'ALTA',
-    instruccion: 'Describa la problemática comunitaria, solicitud de ayuda social o ubicación de comercio informal no permitido.'
+    instruccion: 'Describa la problemática comunitaria, solicitud de ayuda social o comercio informal no permitido.'
   },
   DEN_CONTROL_URBANO: {
     codigo: 'DEN_CONTROL_URBANO',
@@ -94,7 +94,7 @@ const TIPOS_DENUNCIA_BOT = {
     modulo_ruta: '/admin/administracion/obras-servicios',
     color_hex: '#eab308',
     prioridad: 'ALTA',
-    instruccion: 'Indique la ubicación de la construcción sin permiso municipal o la irregularidad administrativa a fiscalizar.'
+    instruccion: 'Describa la construcción sin permiso municipal o la irregularidad administrativa a fiscalizar.'
   }
 };
 
@@ -110,7 +110,7 @@ const ESPECIALIDADES_FUSALUD = {
 function clasificarMensajePorTexto(texto) {
   const t = (texto || '').toLowerCase();
   if (t.includes('funcionario') || t.includes('soborno') || t.includes('abuso policial') || t.includes('icap')) return TIPOS_DENUNCIA_BOT.DEN_POLICIA_FUNCIONARIO;
-  if (t.includes('policia') || t.includes('policía') || t.includes('robo') || t.includes('choque') || t.includes('patrulla') || t.includes('orden')) return TIPOS_DENUNCIA_BOT.DEN_POLICIA_ORDEN;
+  if (t.includes('policia') || t.includes('policía') || t.includes('robo') || t.includes('choque') || t.includes('patrulla') || t.includes('orden') || t.includes('ruido') || t.includes('musica') || t.includes('música')) return TIPOS_DENUNCIA_BOT.DEN_POLICIA_ORDEN;
   if (t.includes('incendio') || t.includes('fuego') || t.includes('bombero') || t.includes('ambulancia') || t.includes('humo') || t.includes('fumiga')) return TIPOS_DENUNCIA_BOT.DEN_BOMBEROS;
   if (t.includes('basura') || t.includes('aseo') || t.includes('camion') || t.includes('camión') || t.includes('vertedero') || t.includes('escombro')) return TIPOS_DENUNCIA_BOT.DEN_ASEO_AMBIENTE;
   if (t.includes('hueco') || t.includes('bache') || t.includes('vialidad') || t.includes('semaforo') || t.includes('semáforo') || t.includes('alumbrado') || t.includes('poste')) return TIPOS_DENUNCIA_BOT.DEN_VIALIDAD_OBRAS;
@@ -123,7 +123,7 @@ const TECLADO_MENU_PRINCIPAL = {
   inline_keyboard: [
     [{ text: '📄 1. Ver mi Estado de Cuenta / Saldo a Favor', callback_data: 'MENU_ESTADO_CUENTA' }],
     [{ text: '💳 2. ¿Cómo Pagar mi Deuda? / Reportar Pago', callback_data: 'MENU_COMO_PAGAR' }],
-    [{ text: '🚨 3. Realizar Denuncia (Con Foto Opcional)', callback_data: 'MENU_DENUNCIAS' }],
+    [{ text: '🚨 3. Realizar Denuncia (Con Foto y Ubicación GPS)', callback_data: 'MENU_DENUNCIAS' }],
     [{ text: '🎫 4. Consultar Estatus de Ticket de Denuncia', callback_data: 'MENU_CONSULTAR_TICKET' }],
     [{ text: '🏥 5. Agendar Cita Médica en FUSALUD', callback_data: 'MENU_SALUD_ENCUESTA' }],
     [{ text: '🔄 Cambiar de Cédula / RIF', callback_data: 'CAMBIAR_CEDULA' }]
@@ -147,9 +147,19 @@ const TECLADO_TIPOS_DENUNCIA = {
 
 const TECLADO_FOTO_OPCIONAL = {
   inline_keyboard: [
-    [{ text: '✅ Enviar Denuncia SIN Foto (Continuar)', callback_data: 'FINALIZAR_DENUNCIA_SIN_FOTO' }],
+    [{ text: '➡️ Continuar SIN Foto (Pasar a Ubicación GPS)', callback_data: 'PASAR_A_UBICACION_SIN_FOTO' }],
     [{ text: '⬅️ Cancelar y Volver al Menú Principal', callback_data: 'MENU_PRINCIPAL' }]
   ]
+};
+
+// Teclado nativo de Telegram con botón "📍 Compartir mi Ubicación GPS Actual"
+const TECLADO_PEDIR_UBICACION_GPS = {
+  keyboard: [
+    [{ text: '📍 Compartir mi Ubicación GPS Actual', request_location: true }],
+    [{ text: '⏭️ Omitir GPS / Escribir Sector Manualmente' }]
+  ],
+  resize_keyboard: true,
+  one_time_keyboard: true
 };
 
 const TECLADO_CITAS_FUSALUD = {
@@ -183,12 +193,10 @@ async function enviarMensajeTelegram(chatId, text, replyMarkup) {
   return tgCall('sendMessage', payload);
 }
 
-// Convierte una foto enviada a Telegram en un data URL Base64 o URL pública para verla directamente en el sistema
 async function extraerFotoDeMensajeTelegram(msg) {
   try {
     let fileId = null;
     if (Array.isArray(msg.photo) && msg.photo.length > 0) {
-      // Tomar la resolución media/alta (penúltima o última)
       const chosen = msg.photo.length > 1 ? msg.photo[msg.photo.length - 2] : msg.photo[0];
       fileId = chosen.file_id;
     } else if (msg.document && msg.document.mime_type && msg.document.mime_type.startsWith('image/')) {
@@ -235,8 +243,8 @@ function construirSaludoPersonalizadoCheito(info) {
     `2️⃣ <b>¿Cómo Pagar tu Deuda o Reportar un Pago?:</b>`,
     `   👉 Si es para pagar, toca el botón <b>"💳 2. ¿Cómo Pagar mi Deuda?"</b> para darte las cuentas oficiales o registrar tu transferencia bancaria directamente por aquí.`,
     ``,
-    `3️⃣ <b>Realizar una Denuncia con Foto Opcional según el Tipo:</b>`,
-    `   👉 Si es para denuncias, toca el botón <b>"🚨 3. Realizar Denuncia"</b>, elige el tipo (Policía, Funcionario, Bomberos, Aseo Urbano, Vialidad, Ornato, Desarrollo Social o Control Urbano), escribe tu reporte y podrás <b>adjuntar una foto opcional</b> para que se vea en el sistema de denuncias y en el Mapa Master del Alcalde.`,
+    `3️⃣ <b>Realizar una Denuncia con Foto Opcional y Ubicación GPS:</b>`,
+    `   👉 Si es para denuncias, toca el botón <b>"🚨 3. Realizar Denuncia"</b>, elige el tipo, escribe tu reporte, adjunta una <b>foto opcional</b> y <b>comparte tu ubicación GPS</b> para saber exactamente dónde está la problemática y mostrarla en el Mapa Master del Alcalde.`,
     ``,
     `4️⃣ <b>Consultar cómo va tu Denuncia por Número de Ticket:</b>`,
     `   👉 Si quieres saber cómo va tu denuncia, toca el botón <b>"🎫 4. Consultar Estatus de Ticket"</b> e ingresa únicamente tu código confidencial de ticket.`,
@@ -245,6 +253,19 @@ function construirSaludoPersonalizadoCheito(info) {
     `   👉 Toca el botón <b>"🏥 5. Agendar Cita Médica en FUSALUD"</b> para elegir la especialidad, fecha y asignar tu cita médica inmediatamente en el sistema.`,
     ``,
     `👇 <i>Selecciona una opción en los botones de abajo:</i>`
+  ].join('\n');
+}
+
+function construirMensajePedirUbicacionGps(sesion) {
+  return [
+    `📍 <b>PASO FINAL DE LA DENUNCIA: ¿DÓNDE ES LA PROBLEMÁTICA? (UBICACIÓN GPS)</b>`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `📝 <b>Denuncia:</b> <i>"${sesion.borrador_mensaje || 'Reporte ciudadano'}"</i>`,
+    `📸 <b>Foto:</b> ${sesion.borrador_foto_url ? '✅ Foto cargada con éxito' : 'Sin foto'}`,
+    ``,
+    `Para ubicar el punto exacto en el <b>Mapa Master del Alcalde</b> y enviar a la cuadrilla o patrulla al lugar correcto, tienes 3 opciones:`,
+    `1️⃣ Toca el botón de abajo <b>"📍 Compartir mi Ubicación GPS Actual"</b> (o usa el clip 📎 → <b>Ubicación</b> de Telegram para marcar otro punto en el mapa).`,
+    `2️⃣ O escríbeme directamente la <b>dirección / sector / urbanización</b> donde ocurre la problemática.`
   ].join('\n');
 }
 
@@ -295,7 +316,6 @@ function construirMensajeComoPagar(identidadSesion, netoSesion) {
   ].join('\n');
 }
 
-// Consulta privada de Ticket: NO revela ni lista tickets registrados si el usuario no conoce el código exacto
 async function consultarTicketDenunciaPrivado(codigoInput) {
   const limpio = (codigoInput || '').trim().toUpperCase().replace(/^TICKET\s+/i, '').trim();
   if (!limpio) return { encontrado: null };
@@ -352,7 +372,7 @@ function construirMensajeDetalleTicket(t) {
     `🏢 <b>Dirección Responsable:</b> ${t.direccion_asignada}`,
     `🚨 <b>Nivel de Prioridad:</b> ${t.prioridad || 'ALTA'}`,
     `📅 <b>Fecha de Registro:</b> ${t.fecha_hora || 'Reciente'}`,
-    `📍 <b>Ubicación / Sector:</b> ${t.sector || 'Municipio San Diego'}`,
+    `📍 <b>Ubicación / Sector:</b> ${t.sector || 'Municipio San Diego'} (${t.lat || '10.258'}, ${t.lng || '-67.955'})`,
     `📸 <b>Evidencia Fotográfica:</b> ${t.foto_url ? '✅ Adjunta en el expediente del sistema' : 'Sin foto adjunta'}`,
     ``,
     `📝 <b>Detalle reportado:</b>`,
@@ -363,7 +383,7 @@ function construirMensajeDetalleTicket(t) {
   ].join('\n');
 }
 
-async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDenunciaObj, textoDenuncia, fotoUrl, lat, lng, updateId }) {
+async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDenunciaObj, textoDenuncia, fotoUrl, sectorTexto, lat, lng, updateId }) {
   const updateIdStr = `TG-${updateId || Date.now().toString().slice(-5)}`;
   const { data: cfg } = await supabase.from('sistema_config').select('valor').eq('id', 'municipal_bot_telegram_tickets').maybeSingle();
   const tickets = Array.isArray(cfg?.valor) ? cfg.valor : [];
@@ -371,6 +391,9 @@ async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDe
   const etiquetaUsuario = sesionActual.contribuyente
     ? `${sesionActual.contribuyente} (${sesionActual.identidad}) · ${userStr}`
     : userStr;
+
+  const latFinal = lat ? Number(Number(lat).toFixed(5)) : Number((10.258 + (Math.random() * 0.025 - 0.012)).toFixed(4));
+  const lngFinal = lng ? Number(Number(lng).toFixed(5)) : Number((-67.955 + (Math.random() * 0.018 - 0.009)).toFixed(4));
 
   const nuevoTicket = {
     id: updateIdStr,
@@ -386,9 +409,9 @@ async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDe
     prioridad: tipoDenunciaObj.prioridad,
     mensaje: textoDenuncia,
     foto_url: fotoUrl || null,
-    sector: 'Municipio San Diego',
-    lat: lat || Number((10.258 + (Math.random() * 0.025 - 0.012)).toFixed(4)),
-    lng: lng || Number((-67.955 + (Math.random() * 0.018 - 0.009)).toFixed(4)),
+    sector: sectorTexto || (lat ? '📍 Ubicación GPS Compartida por Ciudadano' : 'Municipio San Diego'),
+    lat: latFinal,
+    lng: lngFinal,
     fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
     estatus: 'En Revisión Operativa por Dirección'
   };
@@ -400,6 +423,33 @@ async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDe
   });
 
   return nuevoTicket;
+}
+
+async function enviarConfirmacionDenunciaRegistrada(chatId, sesion, userStr, tipoObj, nuevoTicket, compartioGps) {
+  // Primero quitamos el teclado de ubicación si quedó abierto
+  await enviarMensajeTelegram(
+    chatId,
+    `📍 <i>Ubicación registrada en el Mapa Master: ${nuevoTicket.sector} (${nuevoTicket.lat}, ${nuevoTicket.lng})</i>`,
+    { remove_keyboard: true }
+  );
+
+  await enviarMensajeTelegram(
+    chatId,
+    [
+      `✅ <b>¡CHEITO REGISTRÓ Y GEORREFERENCIÓ TU DENUNCIA EN TIEMPO REAL!</b>`,
+      `━━━━━━━━━━━━━━━━━━━━━━`,
+      `👤 <b>Contribuyente:</b> ${sesion.contribuyente || userStr} ${sesion.identidad ? `(<code>${sesion.identidad}</code>)` : ''}`,
+      `🎫 <b>N° de Ticket (Guárdalo para consultar cómo va):</b> <code>${nuevoTicket.id}</code>`,
+      `📂 <b>Tipo de Denuncia:</b> ${tipoObj.titulo}`,
+      `🏢 <b>Dirección Asignada:</b> ${tipoObj.direccion_asignada}`,
+      `🚨 <b>Prioridad:</b> ${tipoObj.prioridad}`,
+      `📸 <b>Evidencia Fotográfica:</b> ${nuevoTicket.foto_url ? '✅ Foto guardada y clicable en el sistema' : 'Sin foto adjunta'}`,
+      `📍 <b>Ubicación de la Problemática:</b> ${nuevoTicket.sector} (GPS: <code>${nuevoTicket.lat}, ${nuevoTicket.lng}</code>)${compartioGps ? ' ✅ <b>GPS Exacto del Ciudadano</b>' : ''}`,
+      ``,
+      `💡 <i>Guarda tu número de ticket <code>${nuevoTicket.id}</code> para consultar su estatus en el botón <b>"🎫 4. Consultar Estatus de Ticket"</b>.</i>`
+    ].join('\n'),
+    TECLADO_MENU_PRINCIPAL
+  );
 }
 
 async function guardarCitaFusaludEnSupabase({ sesionActual, userStr, especialidadKey, fechaCita, motivo }) {
@@ -565,7 +615,6 @@ async function procesarUpdate(u) {
       return;
     }
 
-    // Consulta privada de Ticket: solo pide el número de ticket sin mostrar ningún ticket registrado
     if (data === 'MENU_CONSULTAR_TICKET') {
       sesionesMemoria[chatId] = { ...sesion, modo: 'ESPERANDO_NUMERO_TICKET' };
       await enviarMensajeTelegram(
@@ -590,52 +639,25 @@ async function procesarUpdate(u) {
           `📌 <b>Tipo seleccionado:</b> ${tipoObj.titulo}`,
           `🏢 <b>Dirección receptora:</b> ${tipoObj.direccion_asignada}`,
           ``,
-          `✍️ <b>Paso 1 — Descripción:</b> ${tipoObj.instruccion}`,
-          `📸 <b>Foto opcional:</b> Puedes escribir los detalles ahora (y en el siguiente paso adjuntar una foto opcional), o enviar directamente la <b>Foto con el comentario en la misma imagen</b>.`
+          `✍️ <b>Paso 1 de 3 — Descripción:</b> ${tipoObj.instruccion}`,
+          `<i>(Luego te pediré una Foto Opcional y la Ubicación GPS de la problemática)</i>`
         ].join('\n')
       );
       return;
     }
 
-    // Finalizar denuncia cuando el usuario decidió NO adjuntar foto opcional
-    if (data === 'FINALIZAR_DENUNCIA_SIN_FOTO') {
-      const tipoObj = TIPOS_DENUNCIA_BOT[sesion.tipo_codigo] || clasificarMensajePorTexto(sesion.borrador_mensaje || '');
-      const textoDenuncia = sesion.borrador_mensaje || 'Denuncia ciudadana registrada vía Bot Cheito';
-      sesionesMemoria[chatId] = { ...sesion, modo: 'IDENTIFICADO', borrador_mensaje: null };
-
-      const nuevoTicket = await guardarDenunciaEnSupabase({
-        chatId,
-        userStr,
-        sesionActual: sesion,
-        tipoDenunciaObj: tipoObj,
-        textoDenuncia,
-        fotoUrl: null,
-        lat: sesion.borrador_lat,
-        lng: sesion.borrador_lng,
-        updateId: u.update_id
-      });
-
-      await enviarMensajeTelegram(
-        chatId,
-        [
-          `✅ <b>¡CHEITO REGISTRÓ Y ENRUTÓ TU DENUNCIA EN TIEMPO REAL!</b>`,
-          `━━━━━━━━━━━━━━━━━━━━━━`,
-          `👤 <b>Contribuyente:</b> ${sesion.contribuyente || userStr} ${sesion.identidad ? `(<code>${sesion.identidad}</code>)` : ''}`,
-          `🎫 <b>N° de Ticket (Guárdalo para consultar cómo va):</b> <code>${nuevoTicket.id}</code>`,
-          `📂 <b>Tipo de Denuncia:</b> ${tipoObj.titulo}`,
-          `🏢 <b>Dirección Asignada:</b> ${tipoObj.direccion_asignada}`,
-          `🚨 <b>Prioridad:</b> ${tipoObj.prioridad}`,
-          `📸 <b>Foto:</b> Sin foto adjunta`,
-          `📍 <b>Punto en el Mapa Master:</b> ${nuevoTicket.lat}, ${nuevoTicket.lng}`,
-          ``,
-          `💡 <i>Guarda tu código <code>${nuevoTicket.id}</code> para consultar su avance en el botón <b>"🎫 4. Consultar Estatus de Ticket"</b>.</i>`
-        ].join('\n'),
-        TECLADO_MENU_PRINCIPAL
-      );
+    // Si el ciudadano eligió continuar sin foto -> pasamos al Paso 3: pedir la Ubicación GPS
+    if (data === 'PASAR_A_UBICACION_SIN_FOTO' || data === 'FINALIZAR_DENUNCIA_SIN_FOTO') {
+      const nuevaSesion = {
+        ...sesion,
+        modo: 'ESPERANDO_UBICACION_DENUNCIA',
+        borrador_foto_url: null
+      };
+      sesionesMemoria[chatId] = nuevaSesion;
+      await enviarMensajeTelegram(chatId, construirMensajePedirUbicacionGps(nuevaSesion), TECLADO_PEDIR_UBICACION_GPS);
       return;
     }
 
-    // Menú interactivo para Agendar Cita Médica en FUSALUD
     if (data === 'MENU_SALUD_ENCUESTA') {
       await enviarMensajeTelegram(
         chatId,
@@ -672,14 +694,15 @@ async function procesarUpdate(u) {
     return;
   }
 
-  // 2. Mensaje de texto, foto o ubicación
+  // 2. Mensaje de texto, foto o ubicación GPS
   const msg = u.message || u.edited_message;
   if (!msg || !msg.chat?.id) return;
 
   const chatId = msg.chat.id;
   const tieneFoto = Boolean((Array.isArray(msg.photo) && msg.photo.length > 0) || (msg.document && msg.document.mime_type && msg.document.mime_type.startsWith('image/')));
-  const texto = (msg.text || msg.caption || (msg.location ? 'Ubicación GPS enviada' : '') || (tieneFoto ? 'Evidencia fotográfica adjunta' : '')).trim();
-  if (!texto && !tieneFoto) return;
+  const tieneUbicacionGps = Boolean(msg.location && typeof msg.location.latitude === 'number');
+  const texto = (msg.text || msg.caption || (tieneUbicacionGps ? 'Ubicación GPS compartida' : '') || (tieneFoto ? 'Evidencia fotográfica adjunta' : '')).trim();
+  if (!texto && !tieneFoto && !tieneUbicacionGps) return;
 
   const userStr = msg.from?.username
     ? `@${msg.from.username}`
@@ -687,49 +710,91 @@ async function procesarUpdate(u) {
   const textoUpper = texto.toUpperCase();
   const sesionActual = sesionesMemoria[chatId] || { modo: 'SIN_IDENTIFICAR' };
 
-  // Si está en el paso 2 de la denuncia (ESPERANDO_FOTO_OPCIONAL_DENUNCIA)
-  if (sesionActual.modo === 'ESPERANDO_FOTO_OPCIONAL_DENUNCIA') {
-    let fotoUrl = null;
-    if (tieneFoto) {
-      fotoUrl = await extraerFotoDeMensajeTelegram(msg);
+  // PASO 3 DE LA DENUNCIA: ESPERANDO_UBICACION_DENUNCIA (El ciudadano comparte su Ubicación GPS o escribe el sector)
+  if (sesionActual.modo === 'ESPERANDO_UBICACION_DENUNCIA' || (tieneUbicacionGps && sesionActual.borrador_mensaje)) {
+    const tipoObj = TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo] || clasificarMensajePorTexto(sesionActual.borrador_mensaje || '');
+    const textoDenuncia = sesionActual.borrador_mensaje || 'Denuncia ciudadana registrada vía Bot Cheito';
+    const fotoUrl = sesionActual.borrador_foto_url || null;
+
+    let lat = sesionActual.borrador_lat || null;
+    let lng = sesionActual.borrador_lng || null;
+    let sectorTexto = 'Municipio San Diego';
+
+    if (tieneUbicacionGps) {
+      lat = msg.location.latitude;
+      lng = msg.location.longitude;
+      sectorTexto = `📍 Coordenada GPS Exacta del Ciudadano (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+    } else if (texto.includes('Omitir GPS')) {
+      sectorTexto = 'Municipio San Diego (Casco Central)';
+    } else {
+      sectorTexto = texto;
     }
-    const tipoObj = TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo] || clasificarMensajePorTexto(sesionActual.borrador_mensaje || texto);
-    const textoFinal = sesionActual.borrador_mensaje || texto;
-    sesionesMemoria[chatId] = { ...sesionActual, modo: 'IDENTIFICADO', borrador_mensaje: null };
+
+    sesionesMemoria[chatId] = {
+      ...sesionActual,
+      modo: sesionActual.identidad ? 'IDENTIFICADO' : 'SIN_IDENTIFICAR',
+      borrador_mensaje: null,
+      borrador_foto_url: null,
+      borrador_lat: null,
+      borrador_lng: null
+    };
 
     const nuevoTicket = await guardarDenunciaEnSupabase({
       chatId,
       userStr,
       sesionActual,
       tipoDenunciaObj: tipoObj,
-      textoDenuncia: textoFinal,
+      textoDenuncia,
       fotoUrl,
-      lat: msg.location?.latitude || sesionActual.borrador_lat,
-      lng: msg.location?.longitude || sesionActual.borrador_lng,
+      sectorTexto,
+      lat,
+      lng,
       updateId: u.update_id
     });
 
-    await enviarMensajeTelegram(
-      chatId,
-      [
-        `✅ <b>¡CHEITO REGISTRÓ Y ENRUTÓ TU DENUNCIA ${fotoUrl ? 'CON FOTO ' : ''}EN TIEMPO REAL!</b>`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `👤 <b>Contribuyente:</b> ${sesionActual.contribuyente || userStr} ${sesionActual.identidad ? `(<code>${sesionActual.identidad}</code>)` : ''}`,
-        `🎫 <b>N° de Ticket (Guárdalo para consultar cómo va):</b> <code>${nuevoTicket.id}</code>`,
-        `📂 <b>Tipo de Denuncia:</b> ${tipoObj.titulo}`,
-        `🏢 <b>Dirección Asignada:</b> ${tipoObj.direccion_asignada}`,
-        `🚨 <b>Prioridad:</b> ${tipoObj.prioridad}`,
-        `📸 <b>Evidencia Fotográfica:</b> ${fotoUrl ? '✅ Foto guardada y visible en el Módulo de Denuncias del Sistema' : 'Sin foto adjunta'}`,
-        `📍 <b>Punto en el Mapa Master:</b> ${nuevoTicket.lat}, ${nuevoTicket.lng}`,
-        ``,
-        `💡 <i>Guarda tu número de ticket <code>${nuevoTicket.id}</code> para consultar su estatus en el botón <b>"🎫 4. Consultar Estatus de Ticket"</b>.</i>`
-      ].join('\n'),
-      TECLADO_MENU_PRINCIPAL
-    );
+    await enviarConfirmacionDenunciaRegistrada(chatId, sesionActual, userStr, tipoObj, nuevoTicket, tieneUbicacionGps);
     return;
   }
 
-  // Si está agendando una Cita Médica en FUSALUD (ESPERANDO_FECHA_CITA o escribió "CITA ...")
+  // PASO 2 DE LA DENUNCIA: ESPERANDO_FOTO_OPCIONAL_DENUNCIA -> Recibe la foto y pasa al Paso 3 (Ubicación GPS)
+  if (sesionActual.modo === 'ESPERANDO_FOTO_OPCIONAL_DENUNCIA') {
+    let fotoUrl = null;
+    if (tieneFoto) {
+      fotoUrl = await extraerFotoDeMensajeTelegram(msg);
+    }
+
+    // Si en este paso el ciudadano mandó directamente su ubicación GPS en vez de foto, guardamos de una vez
+    if (tieneUbicacionGps) {
+      const tipoObj = TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo] || clasificarMensajePorTexto(sesionActual.borrador_mensaje || '');
+      const nuevoTicket = await guardarDenunciaEnSupabase({
+        chatId,
+        userStr,
+        sesionActual,
+        tipoDenunciaObj: tipoObj,
+        textoDenuncia: sesionActual.borrador_mensaje || 'Denuncia ciudadana',
+        fotoUrl: null,
+        sectorTexto: `📍 Coordenada GPS Exacta del Ciudadano (${msg.location.latitude.toFixed(5)}, ${msg.location.longitude.toFixed(5)})`,
+        lat: msg.location.latitude,
+        lng: msg.location.longitude,
+        updateId: u.update_id
+      });
+      sesionesMemoria[chatId] = { ...sesionActual, modo: 'IDENTIFICADO', borrador_mensaje: null };
+      await enviarConfirmacionDenunciaRegistrada(chatId, sesionActual, userStr, tipoObj, nuevoTicket, true);
+      return;
+    }
+
+    const nuevaSesion = {
+      ...sesionActual,
+      modo: 'ESPERANDO_UBICACION_DENUNCIA',
+      borrador_foto_url: fotoUrl
+    };
+    sesionesMemoria[chatId] = nuevaSesion;
+
+    await enviarMensajeTelegram(chatId, construirMensajePedirUbicacionGps(nuevaSesion), TECLADO_PEDIR_UBICACION_GPS);
+    return;
+  }
+
+  // Si está agendando una Cita Médica en FUSALUD
   if (sesionActual.modo === 'ESPERANDO_FECHA_CITA' || textoUpper.startsWith('CITA ')) {
     const rawTextoCita = textoUpper.startsWith('CITA ') ? texto.slice(5).trim() : texto;
     const matchFecha = rawTextoCita.match(/(\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})/);
@@ -770,7 +835,7 @@ async function procesarUpdate(u) {
   const matchDoc = texto.match(/^(?:ESTADO\s+|CUENTA\s+|SALDO\s+|DEUDA\s+)?([VJGEP][-]?\d{5,10}|\d{6,10})$/i);
   const matchTicketDirecto = texto.match(/^(?:TICKET\s+)?(TG[-]\d+|DEN[-]\d+)$/i);
 
-  // Consulta privada de número de ticket (NO muestra tickets registrados si no coincide)
+  // Consulta privada de número de ticket
   if (sesionActual.modo === 'ESPERANDO_NUMERO_TICKET' || matchTicketDirecto) {
     const codigoBuscado = matchTicketDirecto ? matchTicketDirecto[1] : texto;
     sesionesMemoria[chatId] = { ...sesionActual, modo: sesionActual.identidad ? 'IDENTIFICADO' : 'SIN_IDENTIFICAR' };
@@ -792,7 +857,6 @@ async function procesarUpdate(u) {
     return;
   }
 
-  // Si escribe /start, HOLA, CHEITO -> Paso 1 obligatorio: Cheito pide el número de Cédula o RIF
   if (texto.startsWith('/start') || textoUpper === 'HOLA' || textoUpper === 'CHEITO' || textoUpper === 'BUENOS DIAS' || textoUpper === 'BUENAS TARDES' || textoUpper === 'BUENAS NOCHES') {
     sesionesMemoria[chatId] = { modo: 'ESPERANDO_IDENTIFICACION_INICIAL' };
     await enviarMensajeTelegram(chatId, construirMensajePedirCedulaInicial());
@@ -934,9 +998,7 @@ async function procesarUpdate(u) {
     return;
   }
 
-  // Registro de Denuncia:
-  // Si el ciudadano ya adjuntó una foto junto con el texto en este mismo mensaje, guardamos todo de inmediato.
-  // Si solo envió el texto, Cheito le pregunta si desea adjuntar una FOTO OPCIONAL o enviarla sin foto.
+  // PASO 1 DE LA DENUNCIA: Recibe la descripción (y si ya adjuntó foto en el mismo mensaje, pasa directo a pedir la Ubicación GPS)
   const tipoDenunciaObj =
     sesionActual.modo === 'ESPERANDO_TEXTO_DENUNCIA' && sesionActual.tipo_codigo && TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo]
       ? TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo]
@@ -944,42 +1006,25 @@ async function procesarUpdate(u) {
 
   if (tieneFoto) {
     const fotoUrl = await extraerFotoDeMensajeTelegram(msg);
-    sesionesMemoria[chatId] = { ...sesionActual, modo: 'IDENTIFICADO', borrador_mensaje: null };
-    const nuevoTicket = await guardarDenunciaEnSupabase({
-      chatId,
-      userStr,
-      sesionActual,
-      tipoDenunciaObj,
-      textoDenuncia: texto,
-      fotoUrl,
-      lat: msg.location?.latitude,
-      lng: msg.location?.longitude,
-      updateId: u.update_id
-    });
-
-    await enviarMensajeTelegram(
-      chatId,
-      [
-        `✅ <b>¡CHEITO REGISTRÓ TU DENUNCIA CON FOTO EN TIEMPO REAL!</b>`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `👤 <b>Contribuyente:</b> ${sesionActual.contribuyente || userStr} ${sesionActual.identidad ? `(<code>${sesionActual.identidad}</code>)` : ''}`,
-        `🎫 <b>N° de Ticket (Guárdalo para consultar cómo va):</b> <code>${nuevoTicket.id}</code>`,
-        `📂 <b>Tipo de Denuncia:</b> ${tipoDenunciaObj.titulo}`,
-        `🏢 <b>Dirección Asignada:</b> ${tipoDenunciaObj.direccion_asignada}`,
-        `📸 <b>Evidencia Fotográfica:</b> ✅ Guardada y visible en el Módulo de Denuncias`,
-        `📍 <b>Punto en el Mapa Master:</b> ${nuevoTicket.lat}, ${nuevoTicket.lng}`
-      ].join('\n'),
-      TECLADO_MENU_PRINCIPAL
-    );
+    const nuevaSesion = {
+      ...sesionActual,
+      modo: 'ESPERANDO_UBICACION_DENUNCIA',
+      tipo_codigo: tipoDenunciaObj.codigo,
+      borrador_mensaje: texto,
+      borrador_foto_url: fotoUrl
+    };
+    sesionesMemoria[chatId] = nuevaSesion;
+    await enviarMensajeTelegram(chatId, construirMensajePedirUbicacionGps(nuevaSesion), TECLADO_PEDIR_UBICACION_GPS);
     return;
   }
 
-  // Si solo envió el texto de la denuncia, pasamos al paso de FOTO OPCIONAL
+  // Si solo envió el texto, pasamos al Paso 2: Foto Opcional (y después irá al Paso 3: Ubicación GPS)
   sesionesMemoria[chatId] = {
     ...sesionActual,
     modo: 'ESPERANDO_FOTO_OPCIONAL_DENUNCIA',
     tipo_codigo: tipoDenunciaObj.codigo,
     borrador_mensaje: texto,
+    borrador_foto_url: null,
     borrador_lat: msg.location?.latitude || null,
     borrador_lng: msg.location?.longitude || null
   };
@@ -987,29 +1032,29 @@ async function procesarUpdate(u) {
   await enviarMensajeTelegram(
     chatId,
     [
-      `📸 <b>¿DESEAS ADJUNTAR UNA FOTO A TU DENUNCIA? (OPCIONAL)</b>`,
+      `📸 <b>PASO 2 DE 3 — ¿DESEAS ADJUNTAR UNA FOTO A TU DENUNCIA? (OPCIONAL)</b>`,
       `━━━━━━━━━━━━━━━━━━━━━━`,
       `📝 <b>Detalle recibido:</b> <i>"${texto}"</i>`,
       `🏢 <b>Se enviará a:</b> ${tipoDenunciaObj.direccion_asignada}`,
       ``,
-      `👉 <b>Si tienes una foto:</b> Envíala ahora mismo como imagen aquí en el chat para que se vea en el sistema de denuncias.`,
-      `👉 <b>Si NO deseas montar foto:</b> Toca el botón verde de abajo para finalizar el registro:`
+      `👉 <b>Si tienes una foto:</b> Envíala ahora mismo como imagen aquí en el chat (luego te pediré la <b>Ubicación GPS</b>).`,
+      `👉 <b>Si NO deseas montar foto:</b> Toca el botón de abajo para pasar a compartir la <b>Ubicación GPS de la problemática</b>:`
     ].join('\n'),
     TECLADO_FOTO_OPCIONAL
   );
 }
 
 async function iniciarPolling() {
-  console.log('🤖 Cheito (@Bsistemaprueba_bot) iniciado en Tiempo Real (con Citas FUSALUD, Ticket Privado y Fotos)...');
+  console.log('🤖 Cheito (@Bsistemaprueba_bot) iniciado en Tiempo Real (Con Citas FUSALUD, Ticket Privado, Fotos y Ubicación GPS)...');
   await tgCall('setMyName', { name: 'Cheito - Asistente Municipal' }).catch(() => {});
   await tgCall('setMyDescription', {
-    description: '¡Hola! Soy Cheito 🤖, tu Asistente Virtual de la Alcaldía. Presiona Iniciar, indícame tu Cédula o RIF para saludarte por tu nombre y gestionar tu Estado de Cuenta, Pagos, Denuncias con Foto, Tickets y Citas FUSALUD.'
+    description: '¡Hola! Soy Cheito 🤖, tu Asistente Virtual de la Alcaldía. Presiona Iniciar, indícame tu Cédula o RIF para saludarte por tu nombre y gestionar tu Estado de Cuenta, Pagos, Denuncias con Foto y Ubicación GPS, Tickets y Citas FUSALUD.'
   }).catch(() => {});
   await tgCall('setMyCommands', {
     commands: [
       { command: 'start', description: 'Iniciar conversación con Cheito (Ingresar Cédula/RIF)' },
       { command: 'menu', description: 'Ver menú principal de Cheito' },
-      { command: 'denuncia', description: 'Realizar denuncia por tipo (con foto opcional)' },
+      { command: 'denuncia', description: 'Realizar denuncia con foto opcional y ubicación GPS' },
       { command: 'ticket', description: 'Consultar cómo va mi denuncia por N° de Ticket' },
       { command: 'cita', description: 'Agendar Cita Médica en FUSALUD' },
       { command: 'pagar', description: 'Ver cuentas para pagar y cómo reportar pago' }

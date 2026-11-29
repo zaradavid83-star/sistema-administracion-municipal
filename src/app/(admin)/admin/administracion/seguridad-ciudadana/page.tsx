@@ -294,9 +294,12 @@ export default function SeguridadCiudadanaPage() {
                   <span className="ml-2 text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">{t.direccion_asignada}</span>
                   <p className="text-sm font-bold text-slate-900 mt-1">{t.mensaje}</p>
                   {t.foto_url && (
-                    <img src={t.foto_url} alt="Foto denuncia" className="mt-2 h-24 rounded-lg border border-slate-300 object-cover" />
+                    <a href={t.foto_url} target="_blank" rel="noreferrer" className="inline-block mt-2 group">
+                      <img src={t.foto_url} alt="Foto denuncia" className="h-24 rounded-lg border-2 border-sky-300 object-cover group-hover:scale-105 transition-transform" />
+                      <span className="text-[11px] font-bold text-sky-700 underline block mt-0.5">🔍 Abrir Foto en Grande</span>
+                    </a>
                   )}
-                  <p className="text-xs text-slate-500">Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
+                  <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-max">{t.estatus}</span>
               </div>
