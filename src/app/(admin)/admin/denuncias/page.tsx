@@ -1,13 +1,13 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { DataTable } from '@/components/DataTable';
-import { AlertTriangle, Eye, CheckCircle, XCircle, Bot, RefreshCw } from 'lucide-react';
+import { AlertTriangle, Eye, CheckCircle, XCircle, Bot, RefreshCw, Camera } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 const DENUNCIAS_BASE = [
-  { id: 'DEN-001', fecha: '28/11/2026', usuario: 'Maria Perez', tipo: 'Acumulación de basura', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Casco Central', detalle: 'Solicitud de recolección en calle principal.', estado: 'Abierto' },
-  { id: 'DEN-002', fecha: '27/11/2026', usuario: 'Juan Gomez', tipo: 'Camión no pasó', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Urb. El Morro', detalle: 'Ruta matutina pendiente de paso.', estado: 'Cerrado' },
-  { id: 'DEN-003', fecha: '26/11/2026', usuario: 'Condominio El Sol', tipo: 'Bote ilegal de escombros', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Av. Principal', detalle: 'Bote de desechos vegetales en terreno adyacente.', estado: 'En Revisión' }
+  { id: 'DEN-001', fecha: '28/11/2026', usuario: 'Maria Perez', tipo: 'Acumulación de basura', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Casco Central', detalle: 'Solicitud de recolección en calle principal.', estado: 'Abierto', foto_url: null },
+  { id: 'DEN-002', fecha: '27/11/2026', usuario: 'Juan Gomez', tipo: 'Camión no pasó', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Urb. El Morro', detalle: 'Ruta matutina pendiente de paso.', estado: 'Cerrado', foto_url: null },
+  { id: 'DEN-003', fecha: '26/11/2026', usuario: 'Condominio El Sol', tipo: 'Bote ilegal de escombros', direccion: 'I.A.M.A. (Ambiente y Aseo Urbano)', sector: 'Av. Principal', detalle: 'Bote de desechos vegetales en terreno adyacente.', estado: 'En Revisión', foto_url: null }
 ];
 
 export default function DenunciasPage() {
@@ -34,7 +34,8 @@ export default function DenunciasPage() {
           direccion: t.direccion_asignada || 'I.A.M.A. (Ambiente y Aseo Urbano)',
           sector: `${t.sector || 'San Diego'} (${t.lat}, ${t.lng})`,
           detalle: t.mensaje,
-          estado: t.estatus === 'Atendido / Cerrado' ? 'Cerrado' : 'Abierto'
+          foto_url: t.foto_url || null,
+          estado: (t.estatus || '').includes('Atendido') || (t.estatus || '').includes('Resuelto') ? 'Cerrado' : 'Abierto'
         }));
         setDenuncias([...desdeBot, ...DENUNCIAS_BASE]);
       }
@@ -44,6 +45,8 @@ export default function DenunciasPage() {
 
   useEffect(() => {
     cargarDenuncias();
+    const interval = setInterval(cargarDenuncias, 6000);
+    return () => clearInterval(interval);
   }, []);
 
   const filtradas = filtroDireccion === 'TODAS'
@@ -56,7 +59,27 @@ export default function DenunciasPage() {
     { key: 'usuario', header: 'Reportado por' },
     { key: 'tipo', header: 'Tipo de Denuncia' },
     { key: 'direccion', header: 'Dirección Asignada' },
-    { key: 'sector', header: 'Sector / GPS' },
+    {
+      key: 'foto_url',
+      header: 'Evidencia / Foto',
+      render: (row: any) =>
+        row.foto_url ? (
+          <button
+            onClick={() => setSelectedDenuncia(row)}
+            className="flex items-center gap-2 group text-left"
+            title="Haz clic para ampliar la foto enviada por el ciudadano"
+          >
+            <img
+              src={row.foto_url}
+              alt="Foto denuncia"
+              className="w-12 h-12 object-cover rounded-lg border border-sky-300 shadow-xs group-hover:scale-105 transition-transform"
+            />
+            <span className="text-[11px] font-bold text-sky-700 underline">Ver Foto</span>
+          </button>
+        ) : (
+          <span className="text-xs text-slate-400">Sin foto</span>
+        )
+    },
     {
       key: 'estado',
       header: 'Estado',
@@ -76,7 +99,7 @@ export default function DenunciasPage() {
           <button
             onClick={() => setSelectedDenuncia(row)}
             className="bg-blue-50 text-blue-600 hover:bg-blue-100 p-1.5 rounded transition-colors"
-            title="Ver Detalles"
+            title="Ver Detalles y Foto"
           >
             <Eye className="w-4 h-4" />
           </button>
@@ -101,11 +124,11 @@ export default function DenunciasPage() {
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-slate-700" />
             <h1 className="text-lg font-bold text-slate-800 uppercase tracking-wide">
-              Central de Denuncias Ciudadanas (Portal Web + Bot @Bsistemaprueba_bot)
+              Central de Denuncias Ciudadanas con Evidencia Fotográfica (Portal Web + Bot Cheito @Bsistemaprueba_bot)
             </h1>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Visualización de todas las denuncias clasificadas según su Tipo y Dirección Municipal asignada.
+            Visualización de todas las denuncias recibidas y sus fotografías adjuntas desde el Bot Cheito, clasificadas según su Tipo y Dirección Municipal.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -128,7 +151,7 @@ export default function DenunciasPage() {
             className="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Sincronizar Bot
+            Sincronizar Bot Cheito
           </button>
         </div>
       </div>
@@ -136,10 +159,12 @@ export default function DenunciasPage() {
       <DataTable data={filtradas} columns={columns} itemsPerPage={10} />
 
       {selectedDenuncia && (
-        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg p-6">
-            <div className="flex justify-between items-center mb-4 border-b pb-2">
-              <h3 className="font-bold text-slate-800">Detalle de Denuncia — {selectedDenuncia.id}</h3>
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl p-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-4 border-b pb-3">
+              <h3 className="font-bold text-slate-800 text-base">
+                Expediente de Denuncia — Ticket <span className="font-mono text-indigo-700">{selectedDenuncia.id}</span>
+              </h3>
               <button onClick={() => setSelectedDenuncia(null)} className="text-slate-400 hover:text-slate-600">
                 <XCircle className="w-5 h-5" />
               </button>
@@ -151,10 +176,30 @@ export default function DenunciasPage() {
               <p><strong>Dirección Asignada:</strong> {selectedDenuncia.direccion}</p>
               <p><strong>Sector / Coordenada:</strong> {selectedDenuncia.sector}</p>
               <p><strong>Estado:</strong> {selectedDenuncia.estado}</p>
-              <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                 <p className="font-semibold mb-1">Descripción enviada por el ciudadano:</p>
                 <p className="text-slate-700">{selectedDenuncia.detalle}</p>
               </div>
+
+              {selectedDenuncia.foto_url ? (
+                <div className="mt-4 space-y-2">
+                  <p className="font-bold text-slate-800 flex items-center gap-1.5 text-xs uppercase tracking-wide">
+                    <Camera className="w-4 h-4 text-sky-600" />
+                    Fotografía Adjuntada por el Ciudadano en la Denuncia:
+                  </p>
+                  <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 flex items-center justify-center">
+                    <img
+                      src={selectedDenuncia.foto_url}
+                      alt="Evidencia fotográfica de la denuncia"
+                      className="max-h-80 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-slate-400 italic mt-2">
+                  Esta denuncia fue enviada sin fotografía opcional adjunta.
+                </p>
+              )}
             </div>
             <div className="mt-6 flex justify-end">
               <button onClick={() => setSelectedDenuncia(null)} className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">

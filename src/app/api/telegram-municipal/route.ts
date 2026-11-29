@@ -366,6 +366,9 @@ export async function GET(request: Request) {
 
     if (action === 'consultarTicket') {
       const ticketParam = (url.searchParams.get('ticket') || '').trim().toUpperCase();
+      if (!ticketParam) {
+        return NextResponse.json({ ok: true, encontrado: false, ticket: null });
+      }
       const soloDig = ticketParam.replace(/\D/g, '');
       const { data: cfgT } = await supabase
         .from('sistema_config')
@@ -375,13 +378,12 @@ export async function GET(request: Request) {
       const listaT: any[] = Array.isArray(cfgT?.valor) ? cfgT.valor : [];
       const hallado = listaT.find((t) => {
         const idT = String(t.id || '').toUpperCase();
-        return idT === ticketParam || idT === `TG-${soloDig}` || (soloDig.length >= 2 && idT.endsWith(soloDig));
+        return idT === ticketParam || (soloDig.length >= 2 && (idT === `TG-${soloDig}` || idT === `DEN-${soloDig}`));
       });
       return NextResponse.json({
         ok: true,
         encontrado: Boolean(hallado),
-        ticket: hallado || null,
-        ticketsRecientes: listaT.slice(0, 6)
+        ticket: hallado || null
       });
     }
 
@@ -754,11 +756,12 @@ export async function POST(request: Request) {
         color_hex: tipoObj.color_hex,
         prioridad: tipoObj.prioridad,
         mensaje: body.mensaje,
+        foto_url: body.foto_url || null,
         sector: body.sector || 'Municipio San Diego',
         lat: Number(body.lat) || 10.2585,
         lng: Number(body.lng) || -67.9545,
         fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        estatus: 'Enrutado por Cheito en Tiempo Real'
+        estatus: 'En Revisión Operativa por Dirección'
       };
 
       const actualizados = [nuevo, ...tickets];

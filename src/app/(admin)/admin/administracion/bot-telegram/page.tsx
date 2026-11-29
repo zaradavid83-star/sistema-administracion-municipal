@@ -125,8 +125,19 @@ export default function BotTelegramMunicipalPage() {
     mensaje: '',
     sector: 'Av. Intercomunal San Diego',
     lat: 10.2580,
-    lng: -67.9550
+    lng: -67.9550,
+    foto_url: ''
   });
+
+  const handleFotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFormMsg(prev => ({ ...prev, foto_url: String(reader.result || '') }));
+    };
+    reader.readAsDataURL(file);
+  };
 
   const cargarTickets = async () => {
     setSyncing(true);
@@ -257,7 +268,8 @@ export default function BotTelegramMunicipalPage() {
             </button>
             <button
               onClick={() => {
-                if (tickets[0]?.id && !ticketConsulta) setTicketConsulta(tickets[0].id);
+                setTicketConsulta('');
+                setResultadoTicket(null);
                 setShowSimuladorTicket(true);
               }}
               className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md"
@@ -390,10 +402,20 @@ export default function BotTelegramMunicipalPage() {
                   </span>
                 </div>
                 <p className="text-sm font-bold text-slate-900">{t.mensaje}</p>
+                {t.foto_url && (
+                  <div className="mt-2">
+                    <img
+                      src={t.foto_url}
+                      alt="Evidencia fotográfica de denuncia"
+                      className="h-24 w-auto rounded-xl border border-slate-300 object-cover shadow-xs"
+                    />
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                   <span><b>Dirección Asignada:</b> {t.direccion_asignada}</span>
                   <span><b>GPS:</b> {t.lat}, {t.lng}</span>
                   <span><b>Fecha:</b> {t.fecha_hora}</span>
+                  {t.foto_url && <span className="text-sky-700 font-bold">📸 Con Foto Adjunta</span>}
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -486,29 +508,13 @@ export default function BotTelegramMunicipalPage() {
                   type="text"
                   value={ticketConsulta}
                   onChange={e => setTicketConsulta(e.target.value)}
-                  placeholder="Ej. TG-201"
+                  placeholder="Ingrese su N° de Ticket confidencial (Ej. TG-201)"
                   className="flex-1 border border-slate-300 rounded-xl px-3 py-2 font-bold"
                 />
                 <button type="submit" className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl">
                   {consultandoTicket ? 'Buscando...' : 'Consultar Ticket'}
                 </button>
               </form>
-
-              {tickets.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 items-center text-xs">
-                  <span className="text-slate-500 font-semibold">Tickets disponibles:</span>
-                  {tickets.slice(0, 5).map(t => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setTicketConsulta(t.id)}
-                      className="px-2 py-0.5 bg-slate-100 hover:bg-indigo-100 text-slate-800 rounded font-mono font-bold"
-                    >
-                      {t.id}
-                    </button>
-                  ))}
-                </div>
-              )}
 
               {resultadoTicket && (
                 <div className="bg-slate-900 text-white p-4 rounded-xl text-xs space-y-2 font-mono">
@@ -586,6 +592,18 @@ export default function BotTelegramMunicipalPage() {
                   onChange={e => setFormMsg({ ...formMsg, sector: e.target.value })}
                   className="w-full border border-slate-300 rounded-lg px-3 py-2"
                 />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">5. Adjuntar Foto de la Denuncia (Opcional)</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFotoUpload}
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs"
+                />
+                {formMsg.foto_url && (
+                  <img src={formMsg.foto_url} alt="Vista previa" className="mt-2 h-24 rounded-lg border border-slate-300 object-cover" />
+                )}
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setShowSimuladorDenuncia(false)} className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
