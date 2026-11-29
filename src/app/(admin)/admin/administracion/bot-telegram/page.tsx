@@ -104,6 +104,7 @@ const CATALOGO_TIPOS_DENUNCIA = [
 export default function BotTelegramMunicipalPage() {
   const [tickets, setTickets] = useState<any[]>([]);
   const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
+  const [bandejaEstatus, setBandejaEstatus] = useState<'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS'>('BUZON_ENTRADA');
   const [showSimuladorDenuncia, setShowSimuladorDenuncia] = useState(false);
   const [showSimuladorCuenta, setShowSimuladorCuenta] = useState(false);
   const [showSimuladorTicket, setShowSimuladorTicket] = useState(false);
@@ -182,6 +183,8 @@ export default function BotTelegramMunicipalPage() {
   };
 
   const handleCambiarEstatusTicket = async (id: string, nuevoEstatus: string) => {
+    // Actualizar de inmediato en estado local para que se mueva al instante de bandeja
+    setTickets(prev => prev.map(t => t.id === id ? { ...t, estatus: nuevoEstatus } : t));
     const res = await fetch('/api/telegram-municipal', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -195,6 +198,20 @@ export default function BotTelegramMunicipalPage() {
     if (Array.isArray(res?.tickets)) {
       setTickets(res.tickets);
     }
+  };
+
+  const clasificarEstatusBandeja = (estatusRaw?: string): 'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS' => {
+    const e = (estatusRaw || '').toUpperCase();
+    if (e.includes('CORREGID') || e.includes('ATENDID') || e.includes('RESUELT') || e.includes('CERRAD')) {
+      return 'CORREGIDAS';
+    }
+    if (e.includes('CUADRILLA') || e.includes('PATRULLA') || e.includes('SITIO')) {
+      return 'EN_SITIO';
+    }
+    if (e.includes('REVISI')) {
+      return 'EN_REVISION';
+    }
+    return 'BUZON_ENTRADA';
   };
 
   const handleCrearDenunciaTipificada = async (e: React.FormEvent) => {
@@ -214,10 +231,21 @@ export default function BotTelegramMunicipalPage() {
     setFormMsg({ ...formMsg, mensaje: '' });
   };
 
-  const filtrados = filtroTipo === 'TODOS'
+  const filtradosPorTipo = filtroTipo === 'TODOS'
     ? tickets
     : tickets.filter(t => t.tipo_codigo === filtroTipo || t.direccion_asignada?.includes(filtroTipo));
 
+  const conteoPorBandeja = {
+    BUZON_ENTRADA: filtradosPorTipo.filter(t => clasificarEstatusBandeja(t.estatus) === 'BUZON_ENTRADA').length,
+    EN_REVISION: filtradosPorTipo.filter(t => clasificarEstatusBandeja(t.estatus) === 'EN_REVISION').length,
+    EN_SITIO: filtradosPorTipo.filter(t => clasificarEstatusBandeja(t.estatus) === 'EN_SITIO').length,
+    CORREGIDAS: filtradosPorTipo.filter(t => clasificarEstatusBandeja(t.estatus) === 'CORREGIDAS').length
+  };
+
+  // En la bandeja actual solo salen los que corresponden al estatus elegido (cuando cambias uno de opción, sale del buzón y pasa a su pestaña)
+  const filtrados = filtradosPorTipo.filter(t => clasificarEstatusBandeja(t.estatus) === bandejaEstatus);
+
+  // El mapa en tiempo real muestra las denuncias activas (o las de la bandeja seleccionada)
   const puntosMapa = filtrados.map(t => ({
     id: t.id,
     identidad: t.usuario_telegram,
@@ -377,15 +405,90 @@ export default function BotTelegramMunicipalPage() {
         </div>
       </div>
 
-      {/* BANDEJA CENTRAL DE DENUNCIAS CON ENLACE DIRECTO AL MÓDULO DONDE SE GESTIONA CADA UNA */}
+      {/* BANDEJA CENTRAL DE DENUNCIAS SEPARADA POR ESTATUS (CUANDO CAMBIAS EL ESTATUS SE MUEVE A SU PESTAÑA) */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-          <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
-            Bandeja General de Denuncias Recibidas por Tipo ({filtrados.length})
-          </h3>
+        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
+                Bandeja de Denuncias Separadas según su Estatus ({filtrados.length})
+              </h3>
+              <p className="text-xs text-slate-500">
+                Al cambiar el estatus de una denuncia en el selector de la derecha, se quita automáticamente del buzón actual y pasa a la pestaña de ese estatus.
+              </p>
+            </div>
+          </div>
+
+          {/* 4 Pestañas correspondientes a las 4 opciones del selector de estatus */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setBandejaEstatus('BUZON_ENTRADA')}
+              className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                bandejaEstatus === 'BUZON_ENTRADA'
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <span>🟢 1. Buzón Nuevas (Enrutadas)</span>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] ${bandejaEstatus === 'BUZON_ENTRADA' ? 'bg-white text-emerald-800' : 'bg-slate-100 text-slate-800'}`}>
+                {conteoPorBandeja.BUZON_ENTRADA}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBandejaEstatus('EN_REVISION')}
+              className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                bandejaEstatus === 'EN_REVISION'
+                  ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <span>🟡 2. En Revisión por Dirección</span>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] ${bandejaEstatus === 'EN_REVISION' ? 'bg-slate-950 text-amber-300' : 'bg-slate-100 text-slate-800'}`}>
+                {conteoPorBandeja.EN_REVISION}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBandejaEstatus('EN_SITIO')}
+              className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                bandejaEstatus === 'EN_SITIO'
+                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <span>🔵 3. Cuadrilla / Patrulla en Sitio</span>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] ${bandejaEstatus === 'EN_SITIO' ? 'bg-white text-blue-800' : 'bg-slate-100 text-slate-800'}`}>
+                {conteoPorBandeja.EN_SITIO}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBandejaEstatus('CORREGIDAS')}
+              className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                bandejaEstatus === 'CORREGIDAS'
+                  ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <span>✅ 4. Corregidas / Atendidas</span>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] ${bandejaEstatus === 'CORREGIDAS' ? 'bg-white text-teal-900' : 'bg-slate-100 text-slate-800'}`}>
+                {conteoPorBandeja.CORREGIDAS}
+              </span>
+            </button>
+          </div>
         </div>
         <div className="divide-y divide-slate-100">
-          {filtrados.map((t) => (
+          {filtrados.length === 0 ? (
+            <div className="p-10 text-center text-slate-400 text-xs">
+              No hay denuncias en la bandeja seleccionada. Selecciona otra pestaña arriba para ver las denuncias en ese estatus.
+            </div>
+          ) : (
+            filtrados.map((t) => (
             <div key={t.id} className="p-5 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2">
@@ -440,14 +543,22 @@ export default function BotTelegramMunicipalPage() {
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <select
-                  value={t.estatus || 'En Revisión Operativa por Dirección'}
+                  value={
+                    clasificarEstatusBandeja(t.estatus) === 'CORREGIDAS'
+                      ? 'Corregido / Atendido'
+                      : clasificarEstatusBandeja(t.estatus) === 'EN_SITIO'
+                      ? 'Cuadrilla / Patrulla en el Sitio'
+                      : clasificarEstatusBandeja(t.estatus) === 'EN_REVISION'
+                      ? 'En Revisión Operativa por Dirección'
+                      : 'Enrutado por Cheito en Tiempo Real'
+                  }
                   onChange={(e) => handleCambiarEstatusTicket(t.id, e.target.value)}
-                  className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 bg-white"
+                  className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 bg-white cursor-pointer"
                 >
                   <option value="Enrutado por Cheito en Tiempo Real">🟢 Enrutado en Tiempo Real</option>
                   <option value="En Revisión Operativa por Dirección">🟡 En Revisión por Dirección</option>
                   <option value="Cuadrilla / Patrulla en el Sitio">🔵 Cuadrilla / Patrulla en el Sitio</option>
-                  <option value="Atendido / Resuelto">✅ Atendido / Resuelto</option>
+                  <option value="Corregido / Atendido">✅ Corregido / Atendido</option>
                 </select>
                 <Link
                   href={t.modulo_ruta || '/admin/administracion'}
@@ -457,7 +568,8 @@ export default function BotTelegramMunicipalPage() {
                 </Link>
               </div>
             </div>
-          ))}
+          ))
+          )}
         </div>
       </div>
 

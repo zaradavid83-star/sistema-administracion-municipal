@@ -15,7 +15,24 @@ export default function DenunciasPage() {
   const [selectedDenuncia, setSelectedDenuncia] = useState<any>(null);
   // En el módulo de Aseo Urbano (/admin/denuncias), por defecto mostrar SOLO las que corresponden a Aseo Urbano / I.A.M.A.
   const [filtroDireccion, setFiltroDireccion] = useState<string>('I.A.M.A.');
+  const [bandejaEstatus, setBandejaEstatus] = useState<'ACTIVAS' | 'CORREGIDAS'>('ACTIVAS');
   const [loading, setLoading] = useState(false);
+
+  const handleMarcarCorregida = async (id: string) => {
+    setDenuncias(prev => prev.map(d => d.id === id ? { ...d, estado: 'Cerrado' } : d));
+    if (String(id).startsWith('TG-')) {
+      await fetch('/api/telegram-municipal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'actualizarEstatusTicket',
+          id,
+          estatus: 'Corregido / Atendido',
+          respuesta_oficial: 'Denuncia corregida y atendida por la cuadrilla municipal.'
+        })
+      });
+    }
+  };
 
   const cargarDenuncias = async () => {
     setLoading(true);
@@ -36,7 +53,7 @@ export default function DenunciasPage() {
           sector: `${t.sector || 'San Diego'} (${t.lat}, ${t.lng})`,
           detalle: t.mensaje,
           foto_url: t.foto_url || null,
-          estado: (t.estatus || '').includes('Atendido') || (t.estatus || '').includes('Resuelto') ? 'Cerrado' : 'Abierto'
+          estado: (t.estatus || '').toUpperCase().includes('CORREGID') || (t.estatus || '').toUpperCase().includes('ATENDID') || (t.estatus || '').toUpperCase().includes('RESUELT') ? 'Cerrado' : 'Abierto'
         }));
         setDenuncias([...desdeBot, ...DENUNCIAS_BASE]);
       }
@@ -50,9 +67,13 @@ export default function DenunciasPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const filtradas = filtroDireccion === 'TODAS'
+  const filtradasPorDir = filtroDireccion === 'TODAS'
     ? denuncias
     : denuncias.filter(d => (d.direccion || '').toLowerCase().includes(filtroDireccion.toLowerCase()));
+
+  const filtradas = filtradasPorDir.filter(d =>
+    bandejaEstatus === 'CORREGIDAS' ? d.estado === 'Cerrado' : d.estado !== 'Cerrado'
+  );
 
   const columns = [
     { key: 'id', header: 'Ticket' },
@@ -106,9 +127,9 @@ export default function DenunciasPage() {
           </button>
           {row.estado !== 'Cerrado' && (
             <button
-              onClick={() => setDenuncias(denuncias.map(d => d.id === row.id ? { ...d, estado: 'Cerrado' } : d))}
+              onClick={() => handleMarcarCorregida(row.id)}
               className="bg-emerald-50 text-emerald-600 hover:bg-emerald-100 p-1.5 rounded transition-colors"
-              title="Marcar como Resuelto"
+              title="Marcar como Corregida (Pasa a la pestaña Corregidas)"
             >
               <CheckCircle className="w-4 h-4" />
             </button>
@@ -155,6 +176,27 @@ export default function DenunciasPage() {
             Sincronizar Bot Cheito
           </button>
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setBandejaEstatus('ACTIVAS')}
+          className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
+            bandejaEstatus === 'ACTIVAS' ? 'bg-red-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700'
+          }`}
+        >
+          🔴 Buzón de Denuncias Pendientes ({filtradasPorDir.filter(d => d.estado !== 'Cerrado').length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setBandejaEstatus('CORREGIDAS')}
+          className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
+            bandejaEstatus === 'CORREGIDAS' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700'
+          }`}
+        >
+          ✅ Denuncias Corregidas / Atendidas ({filtradasPorDir.filter(d => d.estado === 'Cerrado').length})
+        </button>
       </div>
 
       <DataTable data={filtradas} columns={columns} itemsPerPage={10} />

@@ -374,7 +374,7 @@ async function guardarDenunciaEnSupabase({ chatId, userStr, sesionActual, tipoDe
     lat: latFinal,
     lng: lngFinal,
     fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
-    estatus: 'En Revisión por Dirección'
+    estatus: 'Enrutado por Cheito en Tiempo Real'
   };
 
   await supabase.from('sistema_config').upsert({

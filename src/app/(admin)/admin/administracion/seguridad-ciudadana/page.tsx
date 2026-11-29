@@ -58,6 +58,30 @@ export default function SeguridadCiudadanaPage() {
 
   // 2. Buzón de Solicitudes del Bot de Telegram @Bsistemaprueba_bot
   const [buzonBot, setBuzonBot] = useState<any[]>([]);
+  const [bandejaEstatusBot, setBuzonEstatusBot] = useState<'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS'>('BUZON_ENTRADA');
+
+  const clasificarEstatusBot = (estatusRaw?: string): 'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS' => {
+    const e = (estatusRaw || '').toUpperCase();
+    if (e.includes('CORREGID') || e.includes('ATENDID') || e.includes('RESUELT') || e.includes('CERRAD')) return 'CORREGIDAS';
+    if (e.includes('CUADRILLA') || e.includes('PATRULLA') || e.includes('SITIO')) return 'EN_SITIO';
+    if (e.includes('REVISI')) return 'EN_REVISION';
+    return 'BUZON_ENTRADA';
+  };
+
+  const handleCambiarEstatusBot = async (id: string, nuevoEstatus: string) => {
+    setBuzonBot(prev => prev.map(t => t.id === id ? { ...t, estatus: nuevoEstatus } : t));
+    const res = await fetch('/api/telegram-municipal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'actualizarEstatusTicket',
+        id,
+        estatus: nuevoEstatus,
+        respuesta_oficial: `Estatus actualizado a "${nuevoEstatus}" por ${ente === 'BOMBEROS_SD' ? 'Cuerpo de Bomberos SD' : 'Policía Municipal (PM)'}.`
+      })
+    }).then(r => r.json());
+    if (Array.isArray(res?.tickets)) setBuzonBot(res.tickets);
+  };
 
   // 3. Talleres, Jornadas de Fumigación y Acciones Preventivas
   const [talleresJornadas, setTalleresJornadas] = useState([
@@ -318,13 +342,34 @@ export default function SeguridadCiudadanaPage() {
               Sincronizar @Bsistemaprueba_bot
             </button>
           </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            {[
+              { id: 'BUZON_ENTRADA', label: '🟢 1. Buzón Nuevas (Enrutadas)', count: buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === 'BUZON_ENTRADA').length, activeClass: 'bg-emerald-600 text-white' },
+              { id: 'EN_REVISION', label: '🟡 2. En Revisión por Dirección', count: buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === 'EN_REVISION').length, activeClass: 'bg-amber-500 text-slate-950' },
+              { id: 'EN_SITIO', label: '🔵 3. Cuadrilla / Patrulla en Sitio', count: buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === 'EN_SITIO').length, activeClass: 'bg-blue-600 text-white' },
+              { id: 'CORREGIDAS', label: '✅ 4. Corregidas / Atendidas', count: buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === 'CORREGIDAS').length, activeClass: 'bg-teal-700 text-white' },
+            ].map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBuzonEstatusBot(b.id as any)}
+                className={`px-3 py-2 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                  bandejaEstatusBot === b.id ? b.activeClass + ' shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <span>{b.label}</span>
+                <span className="px-2 py-0.5 rounded-full bg-black/15 text-[11px]">{b.count}</span>
+              </button>
+            ))}
+          </div>
+
           <div className="divide-y divide-slate-100">
-            {buzonFiltradoPorEnte.length === 0 ? (
+            {buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === bandejaEstatusBot).length === 0 ? (
               <p className="py-6 text-center text-xs text-slate-400">
-                No hay reportes del Bot Cheito pendientes para {ente === 'BOMBEROS_SD' ? 'Cuerpo de Bomberos SD' : 'Policía Municipal (PM)'}.
+                No hay reportes en esta bandeja para {ente === 'BOMBEROS_SD' ? 'Cuerpo de Bomberos SD' : 'Policía Municipal (PM)'}.
               </p>
             ) : (
-              buzonFiltradoPorEnte.map(t => (
+              buzonFiltradoPorEnte.filter(t => clasificarEstatusBot(t.estatus) === bandejaEstatusBot).map(t => (
                 <div key={t.id} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded">{t.id} · {t.usuario_telegram}</span>
@@ -338,7 +383,24 @@ export default function SeguridadCiudadanaPage() {
                     )}
                     <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-max">{t.estatus}</span>
+                  <select
+                    value={
+                      clasificarEstatusBot(t.estatus) === 'CORREGIDAS'
+                        ? 'Corregido / Atendido'
+                        : clasificarEstatusBot(t.estatus) === 'EN_SITIO'
+                        ? 'Cuadrilla / Patrulla en el Sitio'
+                        : clasificarEstatusBot(t.estatus) === 'EN_REVISION'
+                        ? 'En Revisión Operativa por Dirección'
+                        : 'Enrutado por Cheito en Tiempo Real'
+                    }
+                    onChange={(e) => handleCambiarEstatusBot(t.id, e.target.value)}
+                    className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 bg-white cursor-pointer w-max"
+                  >
+                    <option value="Enrutado por Cheito en Tiempo Real">🟢 Enrutado en Tiempo Real</option>
+                    <option value="En Revisión Operativa por Dirección">🟡 En Revisión por Dirección</option>
+                    <option value="Cuadrilla / Patrulla en el Sitio">🔵 Cuadrilla / Patrulla en el Sitio</option>
+                    <option value="Corregido / Atendido">✅ Corregido / Atendido</option>
+                  </select>
                 </div>
               ))
             )}

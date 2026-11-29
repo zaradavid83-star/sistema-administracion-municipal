@@ -709,7 +709,7 @@ export async function POST(request: Request) {
         lat: Number(body.lat) || 10.2585,
         lng: Number(body.lng) || -67.9545,
         fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        estatus: 'En Revisión Operativa por Dirección'
+        estatus: 'Enrutado por Cheito en Tiempo Real'
       };
 
       const actualizados = [nuevo, ...tickets];

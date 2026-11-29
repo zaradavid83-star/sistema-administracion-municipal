@@ -139,6 +139,29 @@ export default function DesarrolloSocialPromotoresPage() {
   // 6. Buzón de Solicitudes del Bot de Telegram @Bsistemaprueba_bot
   const [buzonTelegram, setBuzonTelegram] = useState<any[]>([]);
   const [syncingBot, setSyncingBot] = useState(false);
+  const [bandejaEstatusSocial, setBandejaEstatusSocial] = useState<'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS'>('BUZON_ENTRADA');
+
+  const clasificarEstatusSocial = (estatusRaw?: string): 'BUZON_ENTRADA' | 'EN_REVISION' | 'EN_SITIO' | 'CORREGIDAS' => {
+    const e = (estatusRaw || '').toUpperCase();
+    if (e.includes('CORREGID') || e.includes('ATENDID') || e.includes('RESUELT') || e.includes('CERRAD')) return 'CORREGIDAS';
+    if (e.includes('CUADRILLA') || e.includes('PATRULLA') || e.includes('SITIO')) return 'EN_SITIO';
+    if (e.includes('REVISI')) return 'EN_REVISION';
+    return 'BUZON_ENTRADA';
+  };
+
+  const handleCambiarEstatusSocial = async (id: string, nuevoEstatus: string) => {
+    setBuzonTelegram(prev => prev.map(t => t.id === id ? { ...t, estatus: nuevoEstatus } : t));
+    await fetch('/api/telegram-municipal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'actualizarEstatusTicket',
+        id,
+        estatus: nuevoEstatus,
+        respuesta_oficial: `Estatus actualizado a "${nuevoEstatus}" por Dirección de Desarrollo Social.`
+      })
+    });
+  };
 
   // 7. POA Desarrollo Social
   const [poaSocial, setPoaSocial] = useState([
@@ -543,24 +566,66 @@ export default function DesarrolloSocialPromotoresPage() {
               Actualizar Mensajes de @Bsistemaprueba_bot
             </button>
           </div>
-          <div className="divide-y divide-slate-100">
-            {buzonTelegram.map(t => (
-              <div key={t.id} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded">{t.id} · {t.usuario_telegram}</span>
-                  <span className="ml-2 text-xs font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">{t.direccion_asignada}</span>
-                  <p className="text-sm font-bold text-slate-900 mt-1">{t.mensaje}</p>
-                  {t.foto_url && (
-                    <a href={t.foto_url} target="_blank" rel="noreferrer" className="inline-block mt-2 group">
-                      <img src={t.foto_url} alt="Foto denuncia" className="h-24 rounded-lg border-2 border-sky-300 object-cover group-hover:scale-105 transition-transform" />
-                      <span className="text-[11px] font-bold text-sky-700 underline block mt-0.5">🔍 Abrir Foto en Grande</span>
-                    </a>
-                  )}
-                  <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-max">{t.estatus}</span>
-              </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            {[
+              { id: 'BUZON_ENTRADA', label: '🟢 1. Buzón Nuevas (Enrutadas)', count: buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === 'BUZON_ENTRADA').length, activeClass: 'bg-emerald-600 text-white' },
+              { id: 'EN_REVISION', label: '🟡 2. En Revisión por Dirección', count: buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === 'EN_REVISION').length, activeClass: 'bg-amber-500 text-slate-950' },
+              { id: 'EN_SITIO', label: '🔵 3. Promotor / Cuadrilla en Sitio', count: buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === 'EN_SITIO').length, activeClass: 'bg-blue-600 text-white' },
+              { id: 'CORREGIDAS', label: '✅ 4. Corregidas / Atendidas', count: buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === 'CORREGIDAS').length, activeClass: 'bg-teal-700 text-white' },
+            ].map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBandejaEstatusSocial(b.id as any)}
+                className={`px-3 py-2 rounded-xl text-xs font-black flex items-center justify-between border transition-all ${
+                  bandejaEstatusSocial === b.id ? b.activeClass + ' shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <span>{b.label}</span>
+                <span className="px-2 py-0.5 rounded-full bg-black/15 text-[11px]">{b.count}</span>
+              </button>
             ))}
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === bandejaEstatusSocial).length === 0 ? (
+              <p className="py-6 text-center text-xs text-slate-400">No hay solicitudes en esta bandeja.</p>
+            ) : (
+              buzonTelegram.filter(t => clasificarEstatusSocial(t.estatus) === bandejaEstatusSocial).map(t => (
+                <div key={t.id} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div>
+                    <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded">{t.id} · {t.usuario_telegram}</span>
+                    <span className="ml-2 text-xs font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">{t.direccion_asignada}</span>
+                    <p className="text-sm font-bold text-slate-900 mt-1">{t.mensaje}</p>
+                    {t.foto_url && (
+                      <a href={t.foto_url} target="_blank" rel="noreferrer" className="inline-block mt-2 group">
+                        <img src={t.foto_url} alt="Foto denuncia" className="h-24 rounded-lg border-2 border-sky-300 object-cover group-hover:scale-105 transition-transform" />
+                        <span className="text-[11px] font-bold text-sky-700 underline block mt-0.5">🔍 Abrir Foto en Grande</span>
+                      </a>
+                    )}
+                    <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
+                  </div>
+                  <select
+                    value={
+                      clasificarEstatusSocial(t.estatus) === 'CORREGIDAS'
+                        ? 'Corregido / Atendido'
+                        : clasificarEstatusSocial(t.estatus) === 'EN_SITIO'
+                        ? 'Cuadrilla / Patrulla en el Sitio'
+                        : clasificarEstatusSocial(t.estatus) === 'EN_REVISION'
+                        ? 'En Revisión Operativa por Dirección'
+                        : 'Enrutado por Cheito en Tiempo Real'
+                    }
+                    onChange={(e) => handleCambiarEstatusSocial(t.id, e.target.value)}
+                    className="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 bg-white cursor-pointer w-max"
+                  >
+                    <option value="Enrutado por Cheito en Tiempo Real">🟢 Enrutado en Tiempo Real</option>
+                    <option value="En Revisión Operativa por Dirección">🟡 En Revisión por Dirección</option>
+                    <option value="Cuadrilla / Patrulla en el Sitio">🔵 Promotor / Cuadrilla en el Sitio</option>
+                    <option value="Corregido / Atendido">✅ Corregido / Atendido</option>
+                  </select>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}
