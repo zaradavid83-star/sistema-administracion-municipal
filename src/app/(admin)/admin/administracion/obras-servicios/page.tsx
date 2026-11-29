@@ -113,14 +113,38 @@ export default function ObrasServiciosPage() {
   useEffect(() => {
     const cargar = async () => {
       try {
-        const { data } = await supabase
-          .from('sistema_config')
-          .select('valor')
-          .eq('id', 'municipal_obras_servicios')
-          .maybeSingle();
-        if (Array.isArray(data?.valor) && data.valor.length > 0) {
-          setRegistros(data.valor);
-        }
+        const [{ data }, { data: tgCfg }] = await Promise.all([
+          supabase.from('sistema_config').select('valor').eq('id', 'municipal_obras_servicios').maybeSingle(),
+          supabase.from('sistema_config').select('valor').eq('id', 'municipal_bot_telegram_tickets').maybeSingle()
+        ]);
+        const baseLista: SolicitudObraServicio[] = Array.isArray(data?.valor) && data.valor.length > 0 ? data.valor : REGISTROS_INICIALES;
+        const botTickets: any[] = Array.isArray(tgCfg?.valor) ? tgCfg.valor : [];
+
+        // Mostrar en Control Urbano / Obras SOLO los tickets del Bot Cheito que sean de Control Urbano o Vialidad/Obras
+        const desdeBot: SolicitudObraServicio[] = botTickets
+          .filter((t) => {
+            const cod = String(t.tipo_codigo || '').toUpperCase();
+            const dir = String(t.direccion_asignada || '').toUpperCase();
+            return cod === 'DEN_CONTROL_URBANO' || cod === 'DEN_VIALIDAD_OBRAS' || dir.includes('CONTROL URBANO') || dir.includes('OBRAS');
+          })
+          .map((t) => {
+            const esControlUrbano = String(t.tipo_codigo || '').toUpperCase() === 'DEN_CONTROL_URBANO' || String(t.direccion_asignada || '').toUpperCase().includes('CONTROL URBANO');
+            return {
+              id: t.id,
+              codigo: t.id,
+              area: (esControlUrbano ? 'CONTROL_URBANO' : 'SERVICIOS_PUBLICOS') as AreaOperativa,
+              tipo_tramite: `🤖 [Bot Cheito] ${t.tipo_mensaje}`,
+              solicitante: t.usuario_telegram || 'Ciudadano Telegram',
+              ubicacion: `${t.sector || 'San Diego'} (${t.lat}, ${t.lng})`,
+              fecha: (t.fecha_hora || '').slice(0, 10) || '2026-11-28',
+              inspector_responsable: 'Asignado vía Bot Cheito',
+              estatus: (t.estatus || '').includes('Atendido') ? 'Ejecutado' : 'En Inspección Técnica',
+              observaciones: t.mensaje
+            };
+          });
+
+        const idsExistentes = new Set(baseLista.map(r => r.id));
+        setRegistros([...desdeBot.filter(d => !idsExistentes.has(d.id)), ...baseLista]);
       } catch {}
     };
     cargar();

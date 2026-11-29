@@ -169,7 +169,13 @@ export default function DesarrolloSocialPromotoresPage() {
     try {
       const res = await fetch('/api/telegram-municipal?action=sync').then(r => r.json());
       if (Array.isArray(res?.tickets)) {
-        setBuzonTelegram(res.tickets);
+        // Mostrar en Desarrollo Social ÚNICAMENTE lo que corresponde a Desarrollo Social (sin mezclar Policía, Aseo, Bomberos, etc.)
+        const soloSocial = res.tickets.filter((t: any) => {
+          const cod = String(t.tipo_codigo || '').toUpperCase();
+          const dir = String(t.direccion_asignada || '').toUpperCase();
+          return cod === 'DEN_SOCIAL_INFORMAL' || dir.includes('DESARROLLO SOCIAL');
+        });
+        setBuzonTelegram(soloSocial);
       }
     } catch { }
     setSyncingBot(false);

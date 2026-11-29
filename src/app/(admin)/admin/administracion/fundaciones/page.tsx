@@ -177,6 +177,8 @@ export default function FundacionesMunicipalesPage() {
       } catch {}
     };
     cargar();
+    const interval = setInterval(cargar, 6000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleCrearCita = async (e: React.FormEvent) => {

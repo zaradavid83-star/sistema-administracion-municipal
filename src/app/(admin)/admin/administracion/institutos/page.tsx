@@ -120,14 +120,37 @@ export default function InstitutosDescentralizadosPage() {
   useEffect(() => {
     const cargar = async () => {
       try {
-        const { data } = await supabase
-          .from('sistema_config')
-          .select('valor')
-          .eq('id', 'municipal_institutos_territoriales')
-          .maybeSingle();
-        if (Array.isArray(data?.valor) && data.valor.length > 0) {
-          setPuntos(data.valor);
-        }
+        const [{ data }, { data: tgCfg }] = await Promise.all([
+          supabase.from('sistema_config').select('valor').eq('id', 'municipal_institutos_territoriales').maybeSingle(),
+          supabase.from('sistema_config').select('valor').eq('id', 'municipal_bot_telegram_tickets').maybeSingle()
+        ]);
+        const baseLista: PuntoInstituto[] = Array.isArray(data?.valor) && data.valor.length > 0 ? data.valor : PUNTOS_INICIALES;
+        const botTickets: any[] = Array.isArray(tgCfg?.valor) ? tgCfg.valor : [];
+
+        // Convertir los tickets del Bot Cheito que sean de VIALSANDI o IAMFUCOSANDI para que salgan exclusivamente en su instituto correspondiente
+        const desdeBot: PuntoInstituto[] = botTickets
+          .filter((t) => {
+            const cod = String(t.tipo_codigo || '').toUpperCase();
+            const dir = String(t.direccion_asignada || '').toUpperCase();
+            return cod === 'DEN_VIALIDAD_OBRAS' || cod === 'DEN_ORNATO_PODA' || dir.includes('VIALSANDI') || dir.includes('IAMFUCOSANDI');
+          })
+          .map((t) => {
+            const esOrnato = String(t.tipo_codigo || '').toUpperCase() === 'DEN_ORNATO_PODA' || String(t.direccion_asignada || '').toUpperCase().includes('IAMFUCOSANDI');
+            return {
+              id: t.id,
+              instituto: (esOrnato ? 'IAMFUCOSANDI' : 'VIALSANDI') as InstitutoTab,
+              nombre: `🤖 [Bot Cheito] ${t.mensaje}`,
+              ubicacion: t.sector || 'Municipio San Diego',
+              tipo_o_disciplina: t.tipo_mensaje || (esOrnato ? 'Ornato / Poda' : 'Vialidad / Servicios'),
+              estado_fisico: (t.estatus || '').includes('Atendido') ? 'Óptimo / Operativo' : 'Crítico / Prioritario',
+              lat: Number(t.lat) || 10.258,
+              lng: Number(t.lng) || -67.955,
+              detalle: `Reportado por ${t.usuario_telegram} el ${t.fecha_hora} · Estatus: ${t.estatus}`
+            };
+          });
+
+        const idsExistentes = new Set(baseLista.map(p => p.id));
+        setPuntos([...desdeBot.filter(d => !idsExistentes.has(d.id)), ...baseLista]);
       } catch {}
     };
     cargar();

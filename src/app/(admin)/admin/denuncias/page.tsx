@@ -13,7 +13,8 @@ const DENUNCIAS_BASE = [
 export default function DenunciasPage() {
   const [denuncias, setDenuncias] = useState<any[]>(DENUNCIAS_BASE);
   const [selectedDenuncia, setSelectedDenuncia] = useState<any>(null);
-  const [filtroDireccion, setFiltroDireccion] = useState<string>('TODAS');
+  // En el módulo de Aseo Urbano (/admin/denuncias), por defecto mostrar SOLO las que corresponden a Aseo Urbano / I.A.M.A.
+  const [filtroDireccion, setFiltroDireccion] = useState<string>('I.A.M.A.');
   const [loading, setLoading] = useState(false);
 
   const cargarDenuncias = async () => {

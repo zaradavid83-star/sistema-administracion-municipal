@@ -110,7 +110,29 @@ export default function SeguridadCiudadanaPage() {
     setSyncingBot(true);
     try {
       const res = await fetch('/api/telegram-municipal?action=sync').then(r => r.json());
-      if (Array.isArray(res?.tickets)) setBuzonBot(res.tickets);
+      if (Array.isArray(res?.tickets)) {
+        setBuzonBot(res.tickets);
+        const dePolicia = res.tickets
+          .filter((t: any) => {
+            const cod = String(t.tipo_codigo || '').toUpperCase();
+            const dir = String(t.direccion_asignada || '').toUpperCase();
+            return cod === 'DEN_POLICIA_ORDEN' || cod === 'DEN_POLICIA_FUNCIONARIO' || dir.includes('POLIC');
+          })
+          .map((t: any) => ({
+            id: t.id,
+            tipo_denuncia: t.tipo_mensaje,
+            denunciante: t.usuario_telegram || 'Ciudadano Telegram',
+            funcionario_involucrado: String(t.tipo_codigo) === 'DEN_POLICIA_FUNCIONARIO' ? 'En Investigación Inspectoría ICAP' : 'Patrulla Policial de Cuadrante Asignada',
+            detalle: `${t.mensaje} (${t.sector || 'San Diego'} · GPS: ${t.lat}, ${t.lng})`,
+            foto_url: t.foto_url || null,
+            fecha: t.fecha_hora || 'Hoy',
+            estatus: t.estatus || 'En Actuación Policial'
+          }));
+        setDenunciasPoliciales((prev) => {
+          const baseFijos = prev.filter(p => p.id.startsWith('DP-'));
+          return [...dePolicia, ...baseFijos];
+        });
+      }
     } catch {}
     setSyncingBot(false);
   };
@@ -124,6 +146,16 @@ export default function SeguridadCiudadanaPage() {
     deuda_total: 0,
     facturas_pendientes: 0
   }));
+
+  // Filtrar estrictamente para que en Policía SOLO salgan las de Policía y en Bomberos SOLO salgan las de Bomberos (sin mezclar con otras direcciones)
+  const buzonFiltradoPorEnte = buzonBot.filter((t) => {
+    const cod = String(t.tipo_codigo || '').toUpperCase();
+    const dir = String(t.direccion_asignada || '').toUpperCase();
+    if (ente === 'BOMBEROS_SD') {
+      return cod === 'DEN_BOMBEROS' || dir.includes('BOMBERO');
+    }
+    return cod === 'DEN_POLICIA_ORDEN' || cod === 'DEN_POLICIA_FUNCIONARIO' || dir.includes('POLIC');
+  });
 
   return (
     <div className="space-y-6">
@@ -287,23 +319,29 @@ export default function SeguridadCiudadanaPage() {
             </button>
           </div>
           <div className="divide-y divide-slate-100">
-            {buzonBot.map(t => (
-              <div key={t.id} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded">{t.id} · {t.usuario_telegram}</span>
-                  <span className="ml-2 text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">{t.direccion_asignada}</span>
-                  <p className="text-sm font-bold text-slate-900 mt-1">{t.mensaje}</p>
-                  {t.foto_url && (
-                    <a href={t.foto_url} target="_blank" rel="noreferrer" className="inline-block mt-2 group">
-                      <img src={t.foto_url} alt="Foto denuncia" className="h-24 rounded-lg border-2 border-sky-300 object-cover group-hover:scale-105 transition-transform" />
-                      <span className="text-[11px] font-bold text-sky-700 underline block mt-0.5">🔍 Abrir Foto en Grande</span>
-                    </a>
-                  )}
-                  <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
+            {buzonFiltradoPorEnte.length === 0 ? (
+              <p className="py-6 text-center text-xs text-slate-400">
+                No hay reportes del Bot Cheito pendientes para {ente === 'BOMBEROS_SD' ? 'Cuerpo de Bomberos SD' : 'Policía Municipal (PM)'}.
+              </p>
+            ) : (
+              buzonFiltradoPorEnte.map(t => (
+                <div key={t.id} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div>
+                    <span className="text-xs font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded">{t.id} · {t.usuario_telegram}</span>
+                    <span className="ml-2 text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">{t.direccion_asignada}</span>
+                    <p className="text-sm font-bold text-slate-900 mt-1">{t.mensaje}</p>
+                    {t.foto_url && (
+                      <a href={t.foto_url} target="_blank" rel="noreferrer" className="inline-block mt-2 group">
+                        <img src={t.foto_url} alt="Foto denuncia" className="h-24 rounded-lg border-2 border-sky-300 object-cover group-hover:scale-105 transition-transform" />
+                        <span className="text-[11px] font-bold text-sky-700 underline block mt-0.5">🔍 Abrir Foto en Grande</span>
+                      </a>
+                    )}
+                    <p className="text-xs text-slate-500">Ubicación: {t.sector || 'San Diego'} · Hora: {t.fecha_hora} · GPS: {t.lat}, {t.lng}</p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-max">{t.estatus}</span>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-max">{t.estatus}</span>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}

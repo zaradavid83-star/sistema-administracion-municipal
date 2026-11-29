@@ -279,6 +279,66 @@ export default function DespachoAlcaldeMasterPage() {
           </div>
         </div>
 
+        {/* BARRA DE ACCIONES RÁPIDAS DEL DIRECTOR GENERAL / DESPACHO / PROTOCOLO: VISITA Y PROGRAMAR EVENTOS */}
+        <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 bg-indigo-950/60 px-4 py-3 rounded-xl border border-indigo-400/20">
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-sky-400" />
+            <span className="text-xs font-bold text-sky-200">
+              Gestión Directa de Director General, Despacho y Protocolo:
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => {
+                setMenuTab('CALENDARIO_AUDIENCIAS');
+                setFormAgenda({
+                  ...formAgenda,
+                  tipo: 'Visita al Despacho / Alcalde',
+                  modalidad: 'Programado',
+                  categoria_visitante: 'Concejales / Ministros'
+                });
+                setShowModalAgenda(true);
+              }}
+              className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <UserCheck className="w-4 h-4" />
+              + Registrar / Programar Visita
+            </button>
+            <button
+              onClick={() => {
+                setMenuTab('CALENDARIO_AUDIENCIAS');
+                setFormAgenda({
+                  ...formAgenda,
+                  tipo: 'Evento / Conferencia del Alcalde',
+                  modalidad: 'Programado',
+                  categoria_visitante: 'Comunidad / Gremios'
+                });
+                setShowModalAgenda(true);
+              }}
+              className="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <Calendar className="w-4 h-4" />
+              + Programar Evento del Alcalde
+            </button>
+            <button
+              onClick={() => {
+                setMenuTab('CALENDARIO_AUDIENCIAS');
+                setFormAgenda({
+                  ...formAgenda,
+                  tipo: 'Visita Fuera de lo Programado (Control Despacho)',
+                  modalidad: 'Fuera de lo Programado (Imprevista)',
+                  categoria_visitante: 'Directores Municipales'
+                });
+                setShowModalAgenda(true);
+              }}
+              className="px-3.5 py-2 bg-rose-500 hover:bg-rose-400 text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <Plus className="w-4 h-4" />
+              + Visita Fuera de lo Programado
+            </button>
+          </div>
+        </div>
+
         {/* MENÚ SUPERIOR DEL MÓDULO MASTER (SEGÚN LOGIN MASTER ALCALDE.DOCX) */}
         <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/10">
           {[
@@ -656,13 +716,50 @@ export default function DespachoAlcaldeMasterPage() {
                 Módulo exclusivo para Alcalde, Director General, Director de Despacho y Protocolo: reuniones, conferencias, audiencias y control de visitas fuera de lo programado (concejales, ministros, directores, familiares, etc.).
               </p>
             </div>
-            <button
-              onClick={() => setShowModalAgenda(true)}
-              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
-            >
-              <Plus className="w-4 h-4" />
-              Agendar Evento / Audiencia / Visita Imprevista
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => {
+                  setFormAgenda({
+                    ...formAgenda,
+                    tipo: 'Visita al Despacho / Alcalde',
+                    modalidad: 'Programado'
+                  });
+                  setShowModalAgenda(true);
+                }}
+                className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
+              >
+                <UserCheck className="w-4 h-4" />
+                Registrar Visita
+              </button>
+              <button
+                onClick={() => {
+                  setFormAgenda({
+                    ...formAgenda,
+                    tipo: 'Evento / Conferencia del Alcalde',
+                    modalidad: 'Programado'
+                  });
+                  setShowModalAgenda(true);
+                }}
+                className="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-xs font-black flex items-center gap-1.5"
+              >
+                <Calendar className="w-4 h-4" />
+                Programar Evento
+              </button>
+              <button
+                onClick={() => {
+                  setFormAgenda({
+                    ...formAgenda,
+                    tipo: 'Visita Fuera de lo Programado (Control Despacho)',
+                    modalidad: 'Fuera de lo Programado (Imprevista)'
+                  });
+                  setShowModalAgenda(true);
+                }}
+                className="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
+              >
+                <Plus className="w-4 h-4" />
+                Visita Imprevista
+              </button>
+            </div>
           </div>
 
           <div className="divide-y divide-slate-100">
@@ -712,7 +809,8 @@ export default function DespachoAlcaldeMasterPage() {
                     onChange={e => setFormAgenda({ ...formAgenda, tipo: e.target.value })}
                     className="w-full border border-slate-300 rounded-lg px-3 py-2"
                   >
-                    <option value="Evento / Conferencia del Alcalde">Evento / Conferencia del Alcalde</option>
+                    <option value="Evento / Conferencia del Alcalde">Programar Evento / Conferencia del Alcalde</option>
+                    <option value="Visita al Despacho / Alcalde">Programar Visita al Despacho / Alcalde</option>
                     <option value="Audiencia con el Alcalde">Audiencia con el Alcalde</option>
                     <option value="Visita Fuera de lo Programado (Control Despacho)">Visita Fuera de lo Programado (Chat / Solicitud)</option>
                   </select>
