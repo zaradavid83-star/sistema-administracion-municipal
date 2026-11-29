@@ -153,14 +153,97 @@ const TECLADO_FOTO_OPCIONAL = {
   ]
 };
 
+// Catálogo de Sectores / Zonas del Municipio con coordenadas reales para cuando el ciudadano NO está en el lugar del problema
+const ZONAS_MUNICIPIO = {
+  ZONA_MORRO: { nombre: 'Urb. El Morro I y II', lat: 10.2768, lng: -67.9504 },
+  ZONA_ESMERALDA: { nombre: 'Urb. La Esmeralda', lat: 10.2385, lng: -67.9612 },
+  ZONA_INTERCOMUNAL: { nombre: 'Av. Intercomunal Don Julio Centeno', lat: 10.2545, lng: -67.9585 },
+  ZONA_PUEBLO: { nombre: 'Pueblo de San Diego / Casco Central', lat: 10.2602, lng: -67.9532 },
+  ZONA_TULIPANES: { nombre: 'Urb. Los Tulipanes / Chalets', lat: 10.2465, lng: -67.9570 },
+  ZONA_MONTESERINO: { nombre: 'Sector Monteserino / Valle Verde', lat: 10.2512, lng: -67.9538 },
+  ZONA_YUMA: { nombre: 'Urb. Yuma / Poblado', lat: 10.2650, lng: -67.9562 },
+  ZONA_CASTILLITO: { nombre: 'Zona Industrial Castillito', lat: 10.2310, lng: -67.9645 }
+};
+
+// Opciones claras para indicar dónde es el problema (esté o NO esté en el sitio)
+const TECLADO_OPCIONES_UBICACION = {
+  inline_keyboard: [
+    [
+      { text: '🏘️ El Morro I / II', callback_data: 'SET_ZONA:ZONA_MORRO' },
+      { text: '🏘️ La Esmeralda', callback_data: 'SET_ZONA:ZONA_ESMERALDA' }
+    ],
+    [
+      { text: '🛣️ Av. Intercomunal', callback_data: 'SET_ZONA:ZONA_INTERCOMUNAL' },
+      { text: '🏛️ Pueblo de San Diego', callback_data: 'SET_ZONA:ZONA_PUEBLO' }
+    ],
+    [
+      { text: '🏘️ Los Tulipanes', callback_data: 'SET_ZONA:ZONA_TULIPANES' },
+      { text: '🏘️ Monteserino', callback_data: 'SET_ZONA:ZONA_MONTESERINO' }
+    ],
+    [
+      { text: '🏘️ Urb. Yuma', callback_data: 'SET_ZONA:ZONA_YUMA' },
+      { text: '🏭 Zona Ind. Castillito', callback_data: 'SET_ZONA:ZONA_CASTILLITO' }
+    ],
+    [{ text: '🗺️ ¿Cómo marcar otro punto en el mapa?', callback_data: 'AYUDA_PIN_MAPA' }]
+  ]
+};
+
 const TECLADO_PEDIR_UBICACION_GPS = {
   keyboard: [
-    [{ text: '📍 Enviar mi Ubicación GPS', request_location: true }],
-    [{ text: '⏭️ Omitir GPS' }]
+    [{ text: '📍 Enviar mi Ubicación Actual (Estoy en el sitio)', request_location: true }],
+    [{ text: '⏭️ No estoy en el sitio / Escribir dirección' }]
   ],
   resize_keyboard: true,
   one_time_keyboard: true
 };
+
+// Extrae coordenadas si el usuario pega un link de Google Maps o coordenadas "10.258, -67.955" y geocodifica sectores conocidos
+function extraerUbicacionDeTexto(texto) {
+  const t = (texto || '').trim();
+  // 1. Si pegó coordenadas o un link de Google Maps (@10.258,-67.955 o ?q=10.258,-67.955)
+  const matchCoords = t.match(/(-?\d{1,2}\.\d{3,8})\s*[,;\s]\s*(-?\d{2,3}\.\d{3,8})/);
+  if (matchCoords) {
+    const lat = parseFloat(matchCoords[1]);
+    const lng = parseFloat(matchCoords[2]);
+    if (lat >= 8 && lat <= 12 && lng >= -72 && lng <= -60) {
+      return { lat, lng, sector: `📍 Punto Marcado (${lat.toFixed(4)}, ${lng.toFixed(4)})`, exacto: true };
+    }
+  }
+
+  // 2. Si escribió el nombre de una urbanización o sector conocido, le asignamos las coordenadas de esa zona
+  const lower = t.toLowerCase();
+  if (lower.includes('morro')) return { lat: 10.2768, lng: -67.9504, sector: t };
+  if (lower.includes('esmeralda')) return { lat: 10.2385, lng: -67.9612, sector: t };
+  if (lower.includes('intercomunal') || lower.includes('centeno')) return { lat: 10.2545, lng: -67.9585, sector: t };
+  if (lower.includes('pueblo') || lower.includes('casco')) return { lat: 10.2602, lng: -67.9532, sector: t };
+  if (lower.includes('tulipan') || lower.includes('chalet')) return { lat: 10.2465, lng: -67.9570, sector: t };
+  if (lower.includes('monteserino') || lower.includes('valle verde')) return { lat: 10.2512, lng: -67.9538, sector: t };
+  if (lower.includes('yuma')) return { lat: 10.2650, lng: -67.9562, sector: t };
+  if (lower.includes('castillito') || lower.includes('industrial')) return { lat: 10.2310, lng: -67.9645, sector: t };
+
+  return {
+    lat: Number((10.258 + (Math.random() * 0.02 - 0.01)).toFixed(4)),
+    lng: Number((-67.955 + (Math.random() * 0.015 - 0.007)).toFixed(4)),
+    sector: t
+  };
+}
+
+async function pedirUbicacionDenuncia(chatId) {
+  await enviarMensajeTelegram(
+    chatId,
+    [
+      `📍 <b>¿Dónde es el problema?</b>`,
+      `• <b>Si NO estás en el sitio:</b> Selecciona la zona en los botones, escribe la dirección/link de Google Maps, o toca el clip <b>📎 → Ubicación</b> para mover el pin a cualquier calle.`,
+      `• <b>Si estás en el sitio:</b> Toca el botón de abajo <b>"📍 Enviar mi Ubicación Actual"</b>.`
+    ].join('\n'),
+    TECLADO_OPCIONES_UBICACION
+  );
+  await enviarMensajeTelegram(
+    chatId,
+    `👇 <i> también puedes usar el botón de GPS o escribir la calle exacta:</i>`,
+    TECLADO_PEDIR_UBICACION_GPS
+  );
+}
 
 const TECLADO_CITAS_FUSALUD = {
   inline_keyboard: [
@@ -538,11 +621,49 @@ async function procesarUpdate(u) {
     if (data === 'PASAR_A_UBICACION_SIN_FOTO' || data === 'FINALIZAR_DENUNCIA_SIN_FOTO') {
       const nuevaSesion = { ...sesion, modo: 'ESPERANDO_UBICACION_DENUNCIA', borrador_foto_url: null };
       sesionesMemoria[chatId] = nuevaSesion;
+      await pedirUbicacionDenuncia(chatId);
+      return;
+    }
+
+    if (data === 'AYUDA_PIN_MAPA') {
       await enviarMensajeTelegram(
         chatId,
-        `📍 <b>¿Dónde es el problema?</b>\nToca el botón de abajo para enviar tu ubicación GPS o escribe el sector:`,
-        TECLADO_PEDIR_UBICACION_GPS
+        `🗺️ <b>¿Cómo enviar una ubicación si NO estás en el lugar?</b>\n\n1️⃣ Toca el ícono del clip <b>📎 (Adjuntar)</b> abajo en tu chat de Telegram.\n2️⃣ Elige <b>"Ubicación"</b>.\n3️⃣ Mueve el mapa con el dedo hasta la calle exacta donde está el problema y presiona <b>"Enviar esta ubicación"</b>.\n\n<i>(O simplemente selecciona una de las zonas de arriba o escribe la dirección con puntos de referencia).</i>`
       );
+      return;
+    }
+
+    if (data.startsWith('SET_ZONA:')) {
+      const zonaKey = data.replace('SET_ZONA:', '');
+      const zonaObj = ZONAS_MUNICIPIO[zonaKey] || ZONAS_MUNICIPIO.ZONA_PUEBLO;
+      const tipoObj = TIPOS_DENUNCIA_BOT[sesion.tipo_codigo] || clasificarMensajePorTexto(sesion.borrador_mensaje || '');
+      const textoDenuncia = sesion.borrador_mensaje || 'Denuncia ciudadana';
+      const fotoUrl = sesion.borrador_foto_url || null;
+      const userStr = cb.from?.username
+        ? `@${cb.from.username}`
+        : [cb.from?.first_name, cb.from?.last_name].filter(Boolean).join(' ') || `Chat-${chatId}`;
+
+      sesionesMemoria[chatId] = {
+        ...sesion,
+        modo: sesion.identidad ? 'IDENTIFICADO' : 'SIN_IDENTIFICAR',
+        borrador_mensaje: null,
+        borrador_foto_url: null
+      };
+
+      const nuevoTicket = await guardarDenunciaEnSupabase({
+        chatId,
+        userStr,
+        sesionActual: sesion,
+        tipoDenunciaObj: tipoObj,
+        textoDenuncia,
+        fotoUrl,
+        sectorTexto: zonaObj.nombre,
+        lat: zonaObj.lat,
+        lng: zonaObj.lng,
+        updateId: u.update_id
+      });
+
+      await enviarConfirmacionDenunciaRegistrada(chatId, tipoObj, nuevoTicket);
       return;
     }
 
@@ -582,6 +703,15 @@ async function procesarUpdate(u) {
 
   // Paso Ubicación de Denuncia
   if (sesionActual.modo === 'ESPERANDO_UBICACION_DENUNCIA' || (tieneUbicacionGps && sesionActual.borrador_mensaje)) {
+    if (texto.includes('No estoy en el sitio')) {
+      await enviarMensajeTelegram(
+        chatId,
+        `✍️ <b>Escribe la dirección o sector donde ocurre el problema</b> (o pega un link de Google Maps / usa el clip 📎 → Ubicación para mover el pin en el mapa):`,
+        { remove_keyboard: true }
+      );
+      return;
+    }
+
     const tipoObj = TIPOS_DENUNCIA_BOT[sesionActual.tipo_codigo] || clasificarMensajePorTexto(sesionActual.borrador_mensaje || '');
     const textoDenuncia = sesionActual.borrador_mensaje || 'Denuncia ciudadana';
     const fotoUrl = sesionActual.borrador_foto_url || null;
@@ -595,7 +725,10 @@ async function procesarUpdate(u) {
       lng = msg.location.longitude;
       sectorTexto = `📍 GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
     } else if (!texto.includes('Omitir GPS')) {
-      sectorTexto = texto;
+      const extraido = extraerUbicacionDeTexto(texto);
+      lat = extraido.lat;
+      lng = extraido.lng;
+      sectorTexto = extraido.sector;
     }
 
     sesionesMemoria[chatId] = {
@@ -655,11 +788,7 @@ async function procesarUpdate(u) {
     };
     sesionesMemoria[chatId] = nuevaSesion;
 
-    await enviarMensajeTelegram(
-      chatId,
-      `📍 <b>¿Dónde es el problema?</b>\nToca el botón de abajo para enviar tu ubicación GPS o escribe el sector:`,
-      TECLADO_PEDIR_UBICACION_GPS
-    );
+    await pedirUbicacionDenuncia(chatId);
     return;
   }
 
@@ -838,11 +967,7 @@ async function procesarUpdate(u) {
       borrador_foto_url: fotoUrl
     };
     sesionesMemoria[chatId] = nuevaSesion;
-    await enviarMensajeTelegram(
-      chatId,
-      `📍 <b>¿Dónde es el problema?</b>\nToca el botón de abajo para enviar tu ubicación GPS o escribe el sector:`,
-      TECLADO_PEDIR_UBICACION_GPS
-    );
+    await pedirUbicacionDenuncia(chatId);
     return;
   }
 
