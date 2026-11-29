@@ -8,6 +8,7 @@ require('dotenv').config({ path: '.env.local' });
 const { createClient } = require('@supabase/supabase-js');
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '9294075434:AAEn05Fy1fQay24IyTPLMIW5raVKdJWIiqQ';
+const PUBLIC_APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://sistema-administracion-municipal.vercel.app';
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://mikjixthqdxlynhxecdr.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_G45L3NkAerlI7c7WmMgqAw_PtZ33qt2';
 
@@ -153,15 +154,6 @@ const TECLADO_FOTO_OPCIONAL = {
   ]
 };
 
-const TECLADO_PEDIR_UBICACION_GPS = {
-  keyboard: [
-    [{ text: '📍 Enviar mi Ubicación Actual', request_location: true }],
-    [{ text: '⏭️ Omitir GPS / Escribir dirección' }]
-  ],
-  resize_keyboard: true,
-  one_time_keyboard: true
-};
-
 // Extrae coordenadas si el usuario pega un link de Google Maps o coordenadas "10.258, -67.955"
 function extraerUbicacionDeTexto(texto) {
   const t = (texto || '').trim();
@@ -170,7 +162,7 @@ function extraerUbicacionDeTexto(texto) {
     const lat = parseFloat(matchCoords[1]);
     const lng = parseFloat(matchCoords[2]);
     if (lat >= 8 && lat <= 12 && lng >= -72 && lng <= -60) {
-      return { lat, lng, sector: `📍 Punto Marcado (${lat.toFixed(4)}, ${lng.toFixed(4)})` };
+      return { lat, lng, sector: `📍 Punto Seleccionado (${lat.toFixed(4)}, ${lng.toFixed(4)})` };
     }
   }
   return {
@@ -180,15 +172,41 @@ function extraerUbicacionDeTexto(texto) {
   };
 }
 
-async function pedirUbicacionDenuncia(chatId) {
+// Guarda el borrador en Supabase y muestra el botón "📍 Seleccionar Ubicación en el Mapa" (que abre el mapa en la ubicación del ciudadano para que elija el punto exacto)
+async function pedirUbicacionDenuncia(chatId, sesion, userStr) {
+  try {
+    const { data: cfgB } = await supabase
+      .from('sistema_config')
+      .select('valor')
+      .eq('id', 'municipal_bot_borradores_ubicacion')
+      .maybeSingle();
+    const borradores = (cfgB?.valor && typeof cfgB.valor === 'object') ? cfgB.valor : {};
+    borradores[String(chatId)] = {
+      tipo_codigo: sesion.tipo_codigo,
+      mensaje: sesion.borrador_mensaje,
+      foto_url: sesion.borrador_foto_url || null,
+      identidad: sesion.identidad || null,
+      contribuyente: sesion.contribuyente || null,
+      etiqueta_usuario: sesion.contribuyente ? `${sesion.contribuyente} (${sesion.identidad})` : (userStr || `Chat-${chatId}`)
+    };
+    await supabase.from('sistema_config').upsert({
+      id: 'municipal_bot_borradores_ubicacion',
+      valor: borradores,
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {}
+
+  const urlSelectorMapa = `${PUBLIC_APP_URL}/seleccionar-ubicacion?chat_id=${encodeURIComponent(String(chatId))}`;
+
   await enviarMensajeTelegram(
     chatId,
-    [
-      `📍 <b>¿Dónde es la denuncia?</b>`,
-      `• <b>Para marcar otro lugar:</b> Toca el clip <b>📎 → Ubicación</b>, mueve el mapa hasta el punto exacto y envíalo.`,
-      `• <b>Si estás en el sitio:</b> Toca el botón <b>"📍 Enviar mi Ubicación Actual"</b> (o escribe la dirección).`
-    ].join('\n'),
-    TECLADO_PEDIR_UBICACION_GPS
+    `📍 <b>Selecciona la ubicación de la denuncia:</b>\nToca el botón de abajo; el mapa abrirá en tu ubicación actual y desde ahí puedes mover el pin hasta el punto exacto de la denuncia:`,
+    {
+      inline_keyboard: [
+        [{ text: '📍 Seleccionar Ubicación en el Mapa', web_app: { url: urlSelectorMapa } }],
+        [{ text: '⬅️ Cancelar', callback_data: 'MENU_PRINCIPAL' }]
+      ]
+    }
   );
 }
 
@@ -568,7 +586,10 @@ async function procesarUpdate(u) {
     if (data === 'PASAR_A_UBICACION_SIN_FOTO' || data === 'FINALIZAR_DENUNCIA_SIN_FOTO') {
       const nuevaSesion = { ...sesion, modo: 'ESPERANDO_UBICACION_DENUNCIA', borrador_foto_url: null };
       sesionesMemoria[chatId] = nuevaSesion;
-      await pedirUbicacionDenuncia(chatId);
+      const userStr = cb.from?.username
+        ? `@${cb.from.username}`
+        : [cb.from?.first_name, cb.from?.last_name].filter(Boolean).join(' ') || `Chat-${chatId}`;
+      await pedirUbicacionDenuncia(chatId, nuevaSesion, userStr);
       return;
     }
 
@@ -693,7 +714,7 @@ async function procesarUpdate(u) {
     };
     sesionesMemoria[chatId] = nuevaSesion;
 
-    await pedirUbicacionDenuncia(chatId);
+    await pedirUbicacionDenuncia(chatId, nuevaSesion, userStr);
     return;
   }
 
@@ -872,7 +893,7 @@ async function procesarUpdate(u) {
       borrador_foto_url: fotoUrl
     };
     sesionesMemoria[chatId] = nuevaSesion;
-    await pedirUbicacionDenuncia(chatId);
+    await pedirUbicacionDenuncia(chatId, nuevaSesion, userStr);
     return;
   }
 

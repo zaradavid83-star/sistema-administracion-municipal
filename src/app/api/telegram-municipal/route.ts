@@ -722,6 +722,75 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, ticket: nuevo, tickets: actualizados });
     }
 
+    if (body.action === 'confirmarUbicacionMapa' && body.chat_id) {
+      const chatId = body.chat_id;
+      const lat = Number(body.lat) || 10.2580;
+      const lng = Number(body.lng) || -67.9550;
+      const sectorTexto = body.referencia || `📍 Punto Seleccionado en Mapa (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+
+      const [{ data: cfgTickets }, { data: cfgBorrador }] = await Promise.all([
+        supabase.from('sistema_config').select('valor').eq('id', 'municipal_bot_telegram_tickets').maybeSingle(),
+        supabase.from('sistema_config').select('valor').eq('id', 'municipal_bot_borradores_ubicacion').maybeSingle()
+      ]);
+
+      const tickets: any[] = Array.isArray(cfgTickets?.valor) ? cfgTickets.valor : [];
+      const borradores: Record<string, any> = (cfgBorrador?.valor && typeof cfgBorrador.valor === 'object') ? cfgBorrador.valor : {};
+      const borrador = borradores[String(chatId)] || {};
+
+      const tipoObj = TIPOS_DENUNCIA_BOT[borrador.tipo_codigo] || TIPOS_DENUNCIA_BOT.DEN_SOCIAL_INFORMAL;
+      const nuevoId = `TG-${Date.now().toString().slice(-5)}`;
+
+      const nuevoTicket = {
+        id: nuevoId,
+        chat_id: chatId,
+        usuario_telegram: borrador.etiqueta_usuario || `Chat-${chatId}`,
+        identidad_contribuyente: borrador.identidad || null,
+        nombre_contribuyente: borrador.contribuyente || null,
+        tipo_codigo: tipoObj.codigo,
+        tipo_mensaje: tipoObj.titulo,
+        direccion_asignada: tipoObj.direccion_asignada,
+        modulo_ruta: tipoObj.modulo_ruta,
+        color_hex: tipoObj.color_hex,
+        prioridad: tipoObj.prioridad,
+        mensaje: borrador.mensaje || 'Denuncia ciudadana georreferenciada',
+        foto_url: borrador.foto_url || null,
+        sector: sectorTexto,
+        lat,
+        lng,
+        fecha_hora: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        estatus: 'Enrutado por Cheito en Tiempo Real'
+      };
+
+      const actualizados = [nuevoTicket, ...tickets].slice(0, 120);
+      delete borradores[String(chatId)];
+
+      await Promise.all([
+        supabase.from('sistema_config').upsert({
+          id: 'municipal_bot_telegram_tickets',
+          valor: actualizados,
+          updated_at: new Date().toISOString()
+        }),
+        supabase.from('sistema_config').upsert({
+          id: 'municipal_bot_borradores_ubicacion',
+          valor: borradores,
+          updated_at: new Date().toISOString()
+        })
+      ]);
+
+      await enviarMensajeTelegram(
+        chatId,
+        [
+          `✅ <b>¡Denuncia Registrada!</b>`,
+          `🎫 <b>Ticket:</b> <code>${nuevoTicket.id}</code>`,
+          `🏢 <b>Enviada a:</b> ${tipoObj.direccion_asignada}`,
+          `📍 <b>Ubicación:</b> ${sectorTexto}`
+        ].join('\n'),
+        TECLADO_MENU_PRINCIPAL
+      );
+
+      return NextResponse.json({ ok: true, ticket: nuevoTicket });
+    }
+
     if (body.action === 'actualizarEstatusTicket' && body.id) {
       const { data: cfg } = await supabase
         .from('sistema_config')
